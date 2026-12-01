@@ -1,0 +1,127 @@
+preston_num,latin_name,common_name,guild,source_leaf,year,month,day,doy,preston_prev6wk_temp_f,preston_prev6wk_temp_c,preston_prev6wk_rain_in_day,preston_prev6wk_rain_days,mc_jf_c,mc_jfm_c,mc_fma_c,mc_mam_c
+110,Galanthus nivalis,Snowdrop,Early spring (Jan–Feb),174,1865,2,20,51,33.0,0.56,0.11,25,1.47,1.59,4.68,7.94
+110,Galanthus nivalis,Snowdrop,Early spring (Jan–Feb),174,1866,2,3,34,41.7,5.39,0.16,31,4.53,4.26,5.11,6.67
+110,Galanthus nivalis,Snowdrop,Early spring (Jan–Feb),174,1867,2,6,37,35.2,1.78,0.11,26,3.42,2.89,5.46,6.72
+110,Galanthus nivalis,Snowdrop,Early spring (Jan–Feb),174,1868,2,3,34,36.7,2.61,0.14,15,3.97,4.52,6.05,8.41
+110,Galanthus nivalis,Snowdrop,Early spring (Jan–Feb),174,1869,1,11,11,44.6,7.0,0.17,34,5.78,4.78,6.19,6.95
+110,Galanthus nivalis,Snowdrop,Early spring (Jan–Feb),174,1870,2,11,42,37.1,2.83,0.1,20,2.19,2.65,4.19,7.04
+110,Galanthus nivalis,Snowdrop,Early spring (Jan–Feb),174,1871,2,10,41,33.4,0.78,0.09,26,2.75,3.94,6.68,8.13
+110,Galanthus nivalis,Snowdrop,Early spring (Jan–Feb),174,1872,1,21,21,39.9,4.39,0.15,32,5.55,5.8,6.72,7.37
+110,Galanthus nivalis,Snowdrop,Early spring (Jan–Feb),174,1873,1,24,24,43.4,6.33,0.18,36,2.92,3.56,4.19,6.83
+101,Corylus avellana,Hazel,Early spring (Jan–Feb),170,1865,3,10,69,35.1,1.72,0.08,26,1.47,1.59,4.68,7.94
+101,Corylus avellana,Hazel,Early spring (Jan–Feb),170,1866,2,21,52,40.9,4.94,0.15,29,4.53,4.26,5.11,6.67
+101,Corylus avellana,Hazel,Early spring (Jan–Feb),170,1867,2,15,46,38.0,3.33,0.13,29,3.42,2.89,5.46,6.72
+101,Corylus avellana,Hazel,Early spring (Jan–Feb),170,1868,2,16,47,39.1,3.94,0.15,19,3.97,4.52,6.05,8.41
+101,Corylus avellana,Hazel,Early spring (Jan–Feb),170,1869,1,17,17,43.7,6.5,0.16,31,5.78,4.78,6.19,6.95
+101,Corylus avellana,Hazel,Early spring (Jan–Feb),170,1870,2,10,41,37.5,3.06,0.1,21,2.19,2.65,4.19,7.04
+101,Corylus avellana,Hazel,Early spring (Jan–Feb),170,1871,2,13,44,34.4,1.33,0.09,27,2.75,3.94,6.68,8.13
+101,Corylus avellana,Hazel,Early spring (Jan–Feb),170,1872,1,29,29,40.2,4.56,0.21,34,5.55,5.8,6.72,7.37
+101,Corylus avellana,Hazel,Early spring (Jan–Feb),170,1873,1,24,24,43.4,6.33,0.18,36,2.92,3.56,4.19,6.83
+3,Ranunculus ficaria,Lesser Celandine,Early spring (Jan–Feb),121,1865,3,6,65,34.6,1.44,0.11,28,1.47,1.59,4.68,7.94
+3,Ranunculus ficaria,Lesser Celandine,Early spring (Jan–Feb),121,1866,2,10,41,42.2,5.67,0.17,34,4.53,4.26,5.11,6.67
+3,Ranunculus ficaria,Lesser Celandine,Early spring (Jan–Feb),121,1867,2,9,40,35.1,1.72,0.13,27,3.42,2.89,5.46,6.72
+3,Ranunculus ficaria,Lesser Celandine,Early spring (Jan–Feb),121,1868,2,15,46,39.0,3.89,0.15,19,3.97,4.52,6.05,8.41
+3,Ranunculus ficaria,Lesser Celandine,Early spring (Jan–Feb),121,1869,1,30,30,41.2,5.11,0.14,25,5.78,4.78,6.19,6.95
+3,Ranunculus ficaria,Lesser Celandine,Early spring (Jan–Feb),121,1870,3,1,60,34.0,1.11,0.08,15,2.19,2.65,4.19,7.04
+3,Ranunculus ficaria,Lesser Celandine,Early spring (Jan–Feb),121,1871,2,23,54,37.2,2.89,0.07,25,2.75,3.94,6.68,8.13
+3,Ranunculus ficaria,Lesser Celandine,Early spring (Jan–Feb),121,1872,2,10,41,41.2,5.11,0.19,35,5.55,5.8,6.72,7.37
+3,Ranunculus ficaria,Lesser Celandine,Early spring (Jan–Feb),121,1873,2,17,48,37.4,3.0,0.08,22,2.92,3.56,4.19,6.83
+109,Narcissus pseudonarcissus,Daffodil,Mid spring (Mar),174,1865,4,3,93,36.7,2.61,0.05,19,1.47,1.59,4.68,7.94
+109,Narcissus pseudonarcissus,Daffodil,Mid spring (Mar),174,1866,3,6,65,38.1,3.39,0.11,26,4.53,4.26,5.11,6.67
+109,Narcissus pseudonarcissus,Daffodil,Mid spring (Mar),174,1867,2,22,53,39.4,4.11,0.1,27,3.42,2.89,5.46,6.72
+109,Narcissus pseudonarcissus,Daffodil,Mid spring (Mar),174,1868,2,24,55,40.7,4.83,0.13,20,3.97,4.52,6.05,8.41
+109,Narcissus pseudonarcissus,Daffodil,Mid spring (Mar),174,1869,2,12,43,43.0,6.11,0.13,24,5.78,4.78,6.19,6.95
+109,Narcissus pseudonarcissus,Daffodil,Mid spring (Mar),174,1870,3,25,84,36.8,2.67,0.06,19,2.19,2.65,4.19,7.04
+109,Narcissus pseudonarcissus,Daffodil,Mid spring (Mar),174,1871,3,10,69,41.1,5.06,0.06,22,2.75,3.94,6.68,8.13
+109,Narcissus pseudonarcissus,Daffodil,Mid spring (Mar),174,1872,2,26,57,42.7,5.94,0.14,34,5.55,5.8,6.72,7.37
+109,Narcissus pseudonarcissus,Daffodil,Mid spring (Mar),174,1873,3,10,69,35.4,1.89,0.07,22,2.92,3.56,4.19,6.83
+1,Anemone nemorosa,Wood Anemone,Mid spring (Mar),120,1865,4,6,96,37.3,2.94,0.04,19,1.47,1.59,4.68,7.94
+1,Anemone nemorosa,Wood Anemone,Mid spring (Mar),120,1866,3,18,77,37.0,2.78,0.09,25,4.53,4.26,5.11,6.67
+1,Anemone nemorosa,Wood Anemone,Mid spring (Mar),120,1867,3,11,70,41.1,5.06,0.09,30,3.42,2.89,5.46,6.72
+1,Anemone nemorosa,Wood Anemone,Mid spring (Mar),120,1868,3,2,62,40.8,4.89,0.1,19,3.97,4.52,6.05,8.41
+1,Anemone nemorosa,Wood Anemone,Mid spring (Mar),120,1869,2,27,58,42.4,5.78,0.1,24,5.78,4.78,6.19,6.95
+1,Anemone nemorosa,Wood Anemone,Mid spring (Mar),120,1870,3,20,79,36.0,2.22,0.06,19,2.19,2.65,4.19,7.04
+1,Anemone nemorosa,Wood Anemone,Mid spring (Mar),120,1871,3,12,71,42.1,5.61,0.06,23,2.75,3.94,6.68,8.13
+1,Anemone nemorosa,Wood Anemone,Mid spring (Mar),120,1872,2,29,60,42.9,6.06,0.13,33,5.55,5.8,6.72,7.37
+1,Anemone nemorosa,Wood Anemone,Mid spring (Mar),120,1873,3,9,68,35.4,1.89,0.07,21,2.92,3.56,4.19,6.83
+7,Caltha palustris,Marsh Marigold,Mid spring (Mar),123,1865,4,13,103,39.1,3.94,0.03,13,1.47,1.59,4.68,7.94
+7,Caltha palustris,Marsh Marigold,Mid spring (Mar),123,1866,3,21,80,36.4,2.44,0.08,23,4.53,4.26,5.11,6.67
+7,Caltha palustris,Marsh Marigold,Mid spring (Mar),123,1867,2,27,58,41.7,5.39,0.1,30,3.42,2.89,5.46,6.72
+7,Caltha palustris,Marsh Marigold,Mid spring (Mar),123,1868,3,23,83,42.6,5.89,0.07,26,3.97,4.52,6.05,8.41
+7,Caltha palustris,Marsh Marigold,Mid spring (Mar),123,1869,3,5,64,42.5,5.83,0.11,28,5.78,4.78,6.19,6.95
+7,Caltha palustris,Marsh Marigold,Mid spring (Mar),123,1870,3,20,79,36.0,2.22,0.06,19,2.19,2.65,4.19,7.04
+7,Caltha palustris,Marsh Marigold,Mid spring (Mar),123,1871,4,1,91,43.6,6.44,0.04,13,2.75,3.94,6.68,8.13
+7,Caltha palustris,Marsh Marigold,Mid spring (Mar),123,1872,2,14,45,41.7,5.39,0.17,35,5.55,5.8,6.72,7.37
+7,Caltha palustris,Marsh Marigold,Mid spring (Mar),123,1873,2,27,58,34.3,1.28,0.07,19,2.92,3.56,4.19,6.83
+93,Primula veris,Cowslip,Mid spring (Mar–Apr),166,1865,4,7,97,37.5,3.06,0.04,18,1.47,1.59,4.68,7.94
+93,Primula veris,Cowslip,Mid spring (Mar–Apr),166,1866,4,5,95,38.4,3.56,0.07,26,4.53,4.26,5.11,6.67
+93,Primula veris,Cowslip,Mid spring (Mar–Apr),166,1867,3,30,89,37.4,3.0,0.1,27,3.42,2.89,5.46,6.72
+93,Primula veris,Cowslip,Mid spring (Mar–Apr),166,1868,4,5,96,42.8,6.0,0.07,20,3.97,4.52,6.05,8.41
+93,Primula veris,Cowslip,Mid spring (Mar–Apr),166,1869,3,20,79,40.1,4.5,0.08,26,5.78,4.78,6.19,6.95
+93,Primula veris,Cowslip,Mid spring (Mar–Apr),166,1870,4,3,93,38.3,3.5,0.05,17,2.19,2.65,4.19,7.04
+93,Primula veris,Cowslip,Mid spring (Mar–Apr),166,1871,3,26,85,43.9,6.61,0.04,15,2.75,3.94,6.68,8.13
+93,Primula veris,Cowslip,Mid spring (Mar–Apr),166,1872,3,19,79,44.5,6.94,0.06,23,5.55,5.8,6.72,7.37
+93,Primula veris,Cowslip,Mid spring (Mar–Apr),166,1873,3,26,85,37.8,3.22,0.09,24,2.92,3.56,4.19,6.83
+41,Prunus spinosa,Blackthorn (Sloe),Mid spring (Mar–Apr),140,1865,4,16,106,39.9,4.39,0.02,13,1.47,1.59,4.68,7.94
+41,Prunus spinosa,Blackthorn (Sloe),Mid spring (Mar–Apr),140,1866,3,28,87,36.9,2.72,0.06,22,4.53,4.26,5.11,6.67
+41,Prunus spinosa,Blackthorn (Sloe),Mid spring (Mar–Apr),140,1867,4,7,97,37.5,3.06,0.1,26,3.42,2.89,5.46,6.72
+41,Prunus spinosa,Blackthorn (Sloe),Mid spring (Mar–Apr),140,1868,3,29,89,42.5,5.83,0.08,25,3.97,4.52,6.05,8.41
+41,Prunus spinosa,Blackthorn (Sloe),Mid spring (Mar–Apr),140,1869,2,20,51,42.8,6.0,0.1,22,5.78,4.78,6.19,6.95
+41,Prunus spinosa,Blackthorn (Sloe),Mid spring (Mar–Apr),140,1870,4,16,106,39.8,4.33,0.03,10,2.19,2.65,4.19,7.04
+41,Prunus spinosa,Blackthorn (Sloe),Mid spring (Mar–Apr),140,1871,4,1,91,43.6,6.44,0.04,13,2.75,3.94,6.68,8.13
+41,Prunus spinosa,Blackthorn (Sloe),Mid spring (Mar–Apr),140,1872,3,30,90,43.2,6.22,0.08,22,5.55,5.8,6.72,7.37
+41,Prunus spinosa,Blackthorn (Sloe),Mid spring (Mar–Apr),140,1873,4,10,100,40.9,4.94,0.08,26,2.92,3.56,4.19,6.83
+13,Cardamine pratensis,Cuckoo-flower,Mid spring (Mar–Apr),126,1865,4,20,110,41.6,5.33,0.04,16,1.47,1.59,4.68,7.94
+13,Cardamine pratensis,Cuckoo-flower,Mid spring (Mar–Apr),126,1866,4,22,112,43.4,6.33,0.08,27,4.53,4.26,5.11,6.67
+13,Cardamine pratensis,Cuckoo-flower,Mid spring (Mar–Apr),126,1867,4,18,108,40.3,4.61,0.12,28,3.42,2.89,5.46,6.72
+13,Cardamine pratensis,Cuckoo-flower,Mid spring (Mar–Apr),126,1868,3,31,91,42.6,5.89,0.07,23,3.97,4.52,6.05,8.41
+13,Cardamine pratensis,Cuckoo-flower,Mid spring (Mar–Apr),126,1869,3,25,84,38.8,3.78,0.06,22,5.78,4.78,6.19,6.95
+13,Cardamine pratensis,Cuckoo-flower,Mid spring (Mar–Apr),126,1870,4,14,104,39.2,4.0,0.05,16,2.19,2.65,4.19,7.04
+13,Cardamine pratensis,Cuckoo-flower,Mid spring (Mar–Apr),126,1871,4,1,91,43.6,6.44,0.04,13,2.75,3.94,6.68,8.13
+13,Cardamine pratensis,Cuckoo-flower,Mid spring (Mar–Apr),126,1872,3,12,72,44.6,7.0,0.07,27,5.55,5.8,6.72,7.37
+13,Cardamine pratensis,Cuckoo-flower,Mid spring (Mar–Apr),126,1873,4,11,101,41.1,5.06,0.08,25,2.92,3.56,4.19,6.83
+111,Hyacinthoides non-scripta,Bluebell,Mid spring (Mar–Apr),175,1865,4,16,106,39.9,4.39,0.02,13,1.47,1.59,4.68,7.94
+111,Hyacinthoides non-scripta,Bluebell,Mid spring (Mar–Apr),175,1866,4,13,103,40.5,4.72,0.09,25,4.53,4.26,5.11,6.67
+111,Hyacinthoides non-scripta,Bluebell,Mid spring (Mar–Apr),175,1867,4,9,99,37.8,3.22,0.1,26,3.42,2.89,5.46,6.72
+111,Hyacinthoides non-scripta,Bluebell,Mid spring (Mar–Apr),175,1868,4,5,96,42.8,6.0,0.07,20,3.97,4.52,6.05,8.41
+111,Hyacinthoides non-scripta,Bluebell,Mid spring (Mar–Apr),175,1869,4,9,99,38.5,3.61,0.05,22,5.78,4.78,6.19,6.95
+111,Hyacinthoides non-scripta,Bluebell,Mid spring (Mar–Apr),175,1870,4,22,112,41.7,5.39,0.03,6,2.19,2.65,4.19,7.04
+111,Hyacinthoides non-scripta,Bluebell,Mid spring (Mar–Apr),175,1871,4,14,104,44.0,6.67,0.05,14,2.75,3.94,6.68,8.13
+111,Hyacinthoides non-scripta,Bluebell,Mid spring (Mar–Apr),175,1872,3,31,91,43.3,6.28,0.08,22,5.55,5.8,6.72,7.37
+111,Hyacinthoides non-scripta,Bluebell,Mid spring (Mar–Apr),175,1873,4,17,107,42.1,5.61,0.07,22,2.92,3.56,4.19,6.83
+26,Aesculus hippocastanum,Horse Chestnut,Late spring (May),132,1865,4,25,115,43.7,6.5,0.04,13,1.47,1.59,4.68,7.94
+26,Aesculus hippocastanum,Horse Chestnut,Late spring (May),132,1866,5,5,125,45.4,7.44,0.07,26,4.53,4.26,5.11,6.67
+26,Aesculus hippocastanum,Horse Chestnut,Late spring (May),132,1867,4,27,117,43.8,6.56,0.11,31,3.42,2.89,5.46,6.72
+26,Aesculus hippocastanum,Horse Chestnut,Late spring (May),132,1868,5,6,127,45.5,7.5,0.06,13,3.97,4.52,6.05,8.41
+26,Aesculus hippocastanum,Horse Chestnut,Late spring (May),132,1869,4,26,116,44.0,6.67,0.06,21,5.78,4.78,6.19,6.95
+26,Aesculus hippocastanum,Horse Chestnut,Late spring (May),132,1870,5,12,132,45.3,7.39,0.03,6,2.19,2.65,4.19,7.04
+26,Aesculus hippocastanum,Horse Chestnut,Late spring (May),132,1871,4,26,116,45.4,7.44,0.07,13,2.75,3.94,6.68,8.13
+26,Aesculus hippocastanum,Horse Chestnut,Late spring (May),132,1872,4,30,121,43.7,6.5,0.09,20,5.55,5.8,6.72,7.37
+26,Aesculus hippocastanum,Horse Chestnut,Late spring (May),132,1873,5,3,123,44.6,7.0,0.04,18,2.92,3.56,4.19,6.83
+25,Acer campestre,Field Maple,Late spring (May),132,1865,4,24,114,43.4,6.33,0.04,13,1.47,1.59,4.68,7.94
+25,Acer campestre,Field Maple,Late spring (May),132,1866,5,6,126,45.4,7.44,0.07,26,4.53,4.26,5.11,6.67
+25,Acer campestre,Field Maple,Late spring (May),132,1867,4,28,118,44.1,6.72,0.11,30,3.42,2.89,5.46,6.72
+25,Acer campestre,Field Maple,Late spring (May),132,1868,5,6,127,45.5,7.5,0.06,13,3.97,4.52,6.05,8.41
+25,Acer campestre,Field Maple,Late spring (May),132,1869,4,22,112,42.3,5.72,0.06,20,5.78,4.78,6.19,6.95
+25,Acer campestre,Field Maple,Late spring (May),132,1870,5,12,132,45.3,7.39,0.03,6,2.19,2.65,4.19,7.04
+25,Acer campestre,Field Maple,Late spring (May),132,1871,4,30,120,46.3,7.94,0.09,16,2.75,3.94,6.68,8.13
+25,Acer campestre,Field Maple,Late spring (May),132,1872,5,14,135,45.8,7.67,0.08,22,5.55,5.8,6.72,7.37
+25,Acer campestre,Field Maple,Late spring (May),132,1873,5,15,135,45.2,7.33,0.05,19,2.92,3.56,4.19,6.83
+50,Crataegus monogyna,Hawthorn,Late spring (May),144,1865,5,7,127,48.9,9.39,0.04,16,1.47,1.59,4.68,7.94
+50,Crataegus monogyna,Hawthorn,Late spring (May),144,1866,5,14,134,45.8,7.67,0.08,25,4.53,4.26,5.11,6.67
+50,Crataegus monogyna,Hawthorn,Late spring (May),144,1867,5,7,127,47.5,8.61,0.07,24,3.42,2.89,5.46,6.72
+50,Crataegus monogyna,Hawthorn,Late spring (May),144,1868,5,6,127,45.5,7.5,0.06,13,3.97,4.52,6.05,8.41
+50,Crataegus monogyna,Hawthorn,Late spring (May),144,1869,4,30,120,45.2,7.33,0.04,17,5.78,4.78,6.19,6.95
+50,Crataegus monogyna,Hawthorn,Late spring (May),144,1870,5,14,134,45.8,7.67,0.04,8,2.19,2.65,4.19,7.04
+50,Crataegus monogyna,Hawthorn,Late spring (May),144,1871,5,2,122,46.4,8.0,0.09,16,2.75,3.94,6.68,8.13
+50,Crataegus monogyna,Hawthorn,Late spring (May),144,1872,5,9,130,46.3,7.94,0.08,22,5.55,5.8,6.72,7.37
+50,Crataegus monogyna,Hawthorn,Late spring (May),144,1873,5,10,130,44.6,7.0,0.06,20,2.92,3.56,4.19,6.83
+49,Rosa canina,Dog Rose,Late spring (May–Jun),144,1865,5,22,142,51.4,10.78,0.08,22,1.47,1.59,4.68,7.94
+49,Rosa canina,Dog Rose,Late spring (May–Jun),144,1866,6,9,160,49.4,9.67,0.06,15,4.53,4.26,5.11,6.67
+49,Rosa canina,Dog Rose,Late spring (May–Jun),144,1867,6,1,152,49.5,9.72,0.08,21,3.42,2.89,5.46,6.72
+49,Rosa canina,Dog Rose,Late spring (May–Jun),144,1868,5,23,144,50.5,10.28,0.09,18,3.97,4.52,6.05,8.41
+49,Rosa canina,Dog Rose,Late spring (May–Jun),144,1869,5,23,143,49.1,9.5,0.1,21,5.78,4.78,6.19,6.95
+49,Rosa canina,Dog Rose,Late spring (May–Jun),144,1870,5,30,150,49.3,9.61,0.05,9,2.19,2.65,4.19,7.04
+49,Rosa canina,Dog Rose,Late spring (May–Jun),144,1871,5,26,146,48.8,9.33,0.09,17,2.75,3.94,6.68,8.13
+49,Rosa canina,Dog Rose,Late spring (May–Jun),144,1872,6,3,155,47.9,8.83,0.09,27,5.55,5.8,6.72,7.37
+49,Rosa canina,Dog Rose,Late spring (May–Jun),144,1873,6,13,164,49.6,9.78,0.06,20,2.92,3.56,4.19,6.83

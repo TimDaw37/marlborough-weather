@@ -1,0 +1,301 @@
+year,month_num,month,volume,pages,author,raw_column_order,raw_sign_convention,raw_T,raw_R,raw_S,std_T,std_R,std_S,score_T,score_R,score_S,remark,data_note
+1954,1,Jan,56,18,Reginald Jennings (Marlborough),TRS,better_worse,-,+,+,-,-,+,-1,-1,1,"Cold, dry and sunny with skating in many places at the end.",1954-1955 used '+'=better/'-'=worse; std_R is inverted so '+'=wetter.
+1954,2,Feb,56,18,Reginald Jennings (Marlborough),TRS,better_worse,-,-,+,-,+,+,-1,1,1,Cold and wet generally,1954-1955 used '+'=better/'-'=worse; std_R is inverted so '+'=wetter.
+1954,3,Mar,56,18,Reginald Jennings (Marlborough),TRS,better_worse,+,-,-,+,+,-,1,1,-1,Normal,1954-1955 used '+'=better/'-'=worse; std_R is inverted so '+'=wetter.
+1954,4,Apr,56,18,Reginald Jennings (Marlborough),TRS,better_worse,-,+,+,-,-,+,-1,-1,1,A beautiful month: East winds kept the temperature low,1954-1955 used '+'=better/'-'=worse; std_R is inverted so '+'=wetter.
+1954,5,May,56,18,Reginald Jennings (Marlborough),TRS,better_worse,-,-,-,-,+,-,-1,1,-1,"Generally dull, cold and wet",1954-1955 used '+'=better/'-'=worse; std_R is inverted so '+'=wetter.
+1954,6,Jun,56,18,Reginald Jennings (Marlborough),TRS,better_worse,-,-,-,-,+,-,-1,1,-1,"Generally dull, cold and wet",1954-1955 used '+'=better/'-'=worse; std_R is inverted so '+'=wetter.
+1954,7,Jul,56,18,Reginald Jennings (Marlborough),TRS,better_worse,-,-,-,-,+,-,-1,1,-1,"Generally dull, cold and wet",1954-1955 used '+'=better/'-'=worse; std_R is inverted so '+'=wetter.
+1954,8,Aug,56,18,Reginald Jennings (Marlborough),TRS,better_worse,-,-,-,-,+,-,-1,1,-1,"Generally dull, cold and wet",1954-1955 used '+'=better/'-'=worse; std_R is inverted so '+'=wetter.
+1954,9,Sep,56,18,Reginald Jennings (Marlborough),TRS,better_worse,-,-,+,-,+,+,-1,1,1,"A little better, and saved most of the harvest",1954-1955 used '+'=better/'-'=worse; std_R is inverted so '+'=wetter.
+1954,10,Oct,56,18,Reginald Jennings (Marlborough),TRS,better_worse,+,+,-,+,-,-,1,-1,-1,"A little better than normally, and fewer frosts",1954-1955 used '+'=better/'-'=worse; std_R is inverted so '+'=wetter.
+1954,11,Nov,56,18,Reginald Jennings (Marlborough),TRS,better_worse,+,-,-,+,+,-,1,1,-1,Warm and dull,1954-1955 used '+'=better/'-'=worse; std_R is inverted so '+'=wetter.
+1954,12,Dec,56,18,Reginald Jennings (Marlborough),TRS,better_worse,+,+,-,+,-,-,1,-1,-1,A mild close to the year.,1954-1955 used '+'=better/'-'=worse; std_R is inverted so '+'=wetter.
+1955,1,Jan,56,416,R. A. U. Jennings (Marlborough),TRS,better_worse,-,+,-,-,-,-,-1,-1,-1,Cold and sunless,1954-1955 used '+'=better/'-'=worse; std_R is inverted so '+'=wetter.
+1955,2,Feb,56,416,R. A. U. Jennings (Marlborough),TRS,better_worse,-,+,+,-,-,+,-1,-1,1,"Mild at first, cold at the end.",1954-1955 used '+'=better/'-'=worse; std_R is inverted so '+'=wetter.
+1955,3,Mar,56,416,R. A. U. Jennings (Marlborough),TRS,better_worse,-,+,+,-,-,+,-1,-1,1,"Dry, cold and very sunny.",1954-1955 used '+'=better/'-'=worse; std_R is inverted so '+'=wetter.
+1955,4,Apr,56,416,R. A. U. Jennings (Marlborough),TRS,better_worse,+,+,+,+,-,+,1,-1,1,Beautiful and calm.,1954-1955 used '+'=better/'-'=worse; std_R is inverted so '+'=wetter.
+1955,5,May,56,416,R. A. U. Jennings (Marlborough),TRS,better_worse,-,-,+,-,+,+,-1,1,1,"Cool, uncertain and rather wet.",1954-1955 used '+'=better/'-'=worse; std_R is inverted so '+'=wetter.
+1955,6,Jun,56,416,R. A. U. Jennings (Marlborough),TRS,better_worse,O,O,-,O,O,-,0,0,-1,First half poor : then lovely.,1954-1955 used '+'=better/'-'=worse; std_R is inverted so '+'=wetter.
+1955,7,Jul,56,416,R. A. U. Jennings (Marlborough),TRS,better_worse,+,+,+,+,-,+,1,-1,1,A glorious month.,1954-1955 used '+'=better/'-'=worse; std_R is inverted so '+'=wetter.
+1955,8,Aug,56,416,R. A. U. Jennings (Marlborough),TRS,better_worse,+,+,+,+,-,+,1,-1,1,A glorious month.,1954-1955 used '+'=better/'-'=worse; std_R is inverted so '+'=wetter.
+1955,9,Sep,56,416,R. A. U. Jennings (Marlborough),TRS,better_worse,+,+,+,+,-,+,1,-1,1,Nearly as good.,1954-1955 used '+'=better/'-'=worse; std_R is inverted so '+'=wetter.
+1955,10,Oct,56,416,R. A. U. Jennings (Marlborough),TRS,better_worse,-,+,+,-,-,+,-1,-1,1,"Calm, dry and sunny.",1954-1955 used '+'=better/'-'=worse; std_R is inverted so '+'=wetter.
+1955,11,Nov,56,416,R. A. U. Jennings (Marlborough),TRS,better_worse,+,+,+,+,-,+,1,-1,1,"Calm, warm and sunny.",1954-1955 used '+'=better/'-'=worse; std_R is inverted so '+'=wetter.
+1955,12,Dec,56,416,R. A. U. Jennings (Marlborough),TRS,better_worse,+,O,-,+,O,-,1,0,-1,Dull and mild.,1954-1955 used '+'=better/'-'=worse; std_R is inverted so '+'=wetter.
+1956,1,Jan,57,114,R. A. U. Jennings,TRS,excess_deficiency,O,+,+,O,+,+,0,1,1,Normal,
+1956,2,Feb,57,114,R. A. U. Jennings,TRS,excess_deficiency,-,-,+,-,-,+,-1,-1,1,Very cold,
+1956,3,Mar,57,114,R. A. U. Jennings,TRS,excess_deficiency,O,-,+,O,-,+,0,-1,1,Dry,
+1956,4,Apr,57,114,R. A. U. Jennings,TRS,excess_deficiency,-,-,+,-,-,+,-1,-1,1,A beautiful month,
+1956,5,May,57,114,R. A. U. Jennings,TRS,excess_deficiency,+,-,+,+,-,+,1,-1,1,Another good month,
+1956,6,Jun,57,114,R. A. U. Jennings,TRS,excess_deficiency,-,-,-,-,-,-,-1,-1,-1,Cool and dry,
+1956,7,Jul,57,114,R. A. U. Jennings,TRS,excess_deficiency,O,+,-,O,+,-,0,1,-1,"Dull, with a late warm spell",
+1956,8,Aug,57,114,R. A. U. Jennings,TRS,excess_deficiency,-,+,+,-,+,+,-1,1,1,Cool and wet,
+1956,9,Sep,57,114,R. A. U. Jennings,TRS,excess_deficiency,+,+,-,+,+,-,1,1,-1,"Rather better, and warmer than August",
+1956,10,Oct,57,114,R. A. U. Jennings,TRS,excess_deficiency,-,-,+,-,-,+,-1,-1,1,Still and dry with scarcely any screen frosts,
+1956,11,Nov,57,114,R. A. U. Jennings,TRS,excess_deficiency,-,-,+,-,-,+,-1,-1,1,Very like October,
+1956,12,Dec,57,114,R. A. U. Jennings,TRS,excess_deficiency,+,+,-,+,+,-,1,1,-1,Still and dry; then wet and windy,
+1957,1,Jan,57,137,R. A. U. Jennings,TRS,excess_deficiency,+,-,O,+,-,O,1,-1,0,Mild,
+1957,2,Feb,57,137,R. A. U. Jennings,TRS,excess_deficiency,+,+,+,+,+,+,1,1,1,Mild,
+1957,3,Mar,57,137,R. A. U. Jennings,TRS,excess_deficiency,++,+,-,++,+,-,2,1,-1,Exceptionally warm,
+1957,4,Apr,57,137,R. A. U. Jennings,TRS,excess_deficiency,+,--,+,+,--,+,1,-2,1,The driest since 1899,
+1957,5,May,57,137,R. A. U. Jennings,TRS,excess_deficiency,O,-,+,O,-,+,0,-1,1,Rather cool,
+1957,6,Jun,57,137,R. A. U. Jennings,TRS,excess_deficiency,+,-,++,+,-,++,1,-1,2,A beautiful month,
+1957,7,Jul,57,137,R. A. U. Jennings,TRS,excess_deficiency,+,+,-,+,+,-,1,1,-1,"Cool, except for the first week",
+1957,8,Aug,57,137,R. A. U. Jennings,TRS,excess_deficiency,O,+,O,O,+,O,0,1,0,"Cool, except for the first week",
+1957,9,Sep,57,137,R. A. U. Jennings,TRS,excess_deficiency,-,+,-,-,+,-,-1,1,-1,"Cool, dull, and rather wet",
+1957,10,Oct,57,137,R. A. U. Jennings,TRS,excess_deficiency,+,-,-,+,-,-,1,-1,-1,First half fine and warm,
+1957,11,Nov,57,137,R. A. U. Jennings,TRS,excess_deficiency,O,-,+,O,-,+,0,-1,1,,
+1957,12,Dec,57,137,R. A. U. Jennings,TRS,excess_deficiency,O,O,++,O,O,++,0,0,2,Short cold spell in the middle,
+1958,1,Jan,57,275,R. A. U. Jennings,TRS,excess_deficiency,O,+,O,O,+,O,0,1,0,Normal,
+1958,2,Feb,57,275,R. A. U. Jennings,TRS,excess_deficiency,+,+,-,+,+,-,1,1,-1,Mild and dull,
+1958,3,Mar,57,275,R. A. U. Jennings,TRS,excess_deficiency,-,-,-,-,-,-,-1,-1,-1,Cold and dull,
+1958,4,Apr,57,275,R. A. U. Jennings,TRS,excess_deficiency,-,-,+,-,-,+,-1,-1,1,Very dry and rather cold,
+1958,5,May,57,275,R. A. U. Jennings,TRS,excess_deficiency,O,+,O,O,+,O,0,1,0,Wet after a brief hot spell,
+1958,6,Jun,57,275,R. A. U. Jennings,TRS,excess_deficiency,O,+,-,O,+,-,0,1,-1,Dull and wet,
+1958,7,Jul,57,275,R. A. U. Jennings,TRS,excess_deficiency,+,O,O,+,O,O,1,0,0,One short hot spell,
+1958,8,Aug,57,275,R. A. U. Jennings,TRS,excess_deficiency,O,O,-,O,O,-,0,0,-1,Again disappointing,
+1958,9,Sep,57,275,R. A. U. Jennings,TRS,excess_deficiency,+,++,-,+,++,-,1,2,-1,Fair first half then very wet,
+1958,10,Oct,57,275,R. A. U. Jennings,TRS,excess_deficiency,O,-,O,O,-,O,0,-1,0,Windless,
+1958,11,Nov,57,275,R. A. U. Jennings,TRS,excess_deficiency,+,-,-,+,-,-,1,-1,-1,Excess of fog,
+1958,12,Dec,57,275,R. A. U. Jennings,TRS,excess_deficiency,+,-,-,+,-,-,1,-1,-1,Mild wet and sunless,
+1959,1,Jan,57,432,R. A. U. Jennings,RTS,excess_deficiency,-,+,++,-,+,++,-1,1,2,"Icy, then wet.",
+1959,2,Feb,57,432,R. A. U. Jennings,RTS,excess_deficiency,O,--,+,O,--,+,0,-2,1,Nearly the driest on record.,
+1959,3,Mar,57,432,R. A. U. Jennings,RTS,excess_deficiency,+,+,O,+,+,O,1,1,0,Normal.,
+1959,4,Apr,57,432,R. A. U. Jennings,RTS,excess_deficiency,+,+,+,+,+,+,1,1,1,A good growing month.,
+1959,5,May,57,432,R. A. U. Jennings,RTS,excess_deficiency,+,-,+,+,-,+,1,-1,1,All beautiful.,
+1959,6,Jun,57,432,R. A. U. Jennings,RTS,excess_deficiency,+,O,+,+,O,+,1,0,1,All beautiful.,
+1959,7,Jul,57,432,R. A. U. Jennings,RTS,excess_deficiency,O,-,++,O,-,++,0,-1,2,All beautiful.,
+1959,8,Aug,57,432,R. A. U. Jennings,RTS,excess_deficiency,O,-,++,O,-,++,0,-1,2,All beautiful.,
+1959,9,Sep,57,432,R. A. U. Jennings,RTS,excess_deficiency,+,--,++,+,--,++,1,-2,2,All beautiful.,
+1959,10,Oct,57,432,R. A. U. Jennings,RTS,excess_deficiency,+,-,+,+,-,+,1,-1,1,Dry and sunny.,
+1959,11,Nov,57,432,R. A. U. Jennings,RTS,excess_deficiency,+,+,+,+,+,+,1,1,1,Mild and pleasant.,
+1959,12,Dec,57,432,R. A. U. Jennings,RTS,excess_deficiency,+,+,+,+,+,+,1,1,1,Exceptionally wet.,
+1960,1,Jan,58,71,R. A. U. Jennings,TRS,excess_deficiency,O,++,-,O,++,-,0,2,-1,Mild at first; deep snow in the middle,
+1960,2,Feb,58,71,R. A. U. Jennings,TRS,excess_deficiency,O,O,++,O,O,++,0,0,2,Exceptionally sunny,
+1960,3,Mar,58,71,R. A. U. Jennings,TRS,excess_deficiency,+,-,-,+,-,-,1,-1,-1,Normal,
+1960,4,Apr,58,71,R. A. U. Jennings,TRS,excess_deficiency,+,-,O,+,-,O,1,-1,0,Good on the whole,
+1960,5,May,58,71,R. A. U. Jennings,TRS,excess_deficiency,+,-,O,+,-,O,1,-1,0,The year's best month,
+1960,6,Jun,58,71,R. A. U. Jennings,TRS,excess_deficiency,+,++,++,+,++,++,1,2,2,"Sunny, with a short hot spell",
+1960,7,Jul,58,71,R. A. U. Jennings,TRS,excess_deficiency,-,+,O,-,+,O,-1,1,0,"Cool, wet and otherwise featureless",
+1960,8,Aug,58,71,R. A. U. Jennings,TRS,excess_deficiency,-,+,-,-,+,-,-1,1,-1,Dull and malevolent,
+1960,9,Sep,58,71,R. A. U. Jennings,TRS,excess_deficiency,-,+,O,-,+,O,-1,1,0,A little better,
+1960,10,Oct,58,71,R. A. U. Jennings,TRS,excess_deficiency,+,+++,--,+,+++,--,1,3,-2,"Nearly the ""wettest ever""",
+1960,11,Nov,58,71,R. A. U. Jennings,TRS,excess_deficiency,+,++,O,+,++,O,1,2,0,Floody,
+1960,12,Dec,58,71,R. A. U. Jennings,TRS,excess_deficiency,O,+,O,O,+,O,0,1,0,Mild and wet,
+1961,1,Jan,58,251,R. A. U. Jennings,TRS,excess_deficiency,+,+,-,+,+,-,1,1,-1,"Mild, dull and wet",
+1961,2,Feb,58,251,R. A. U. Jennings,TRS,excess_deficiency,+,+,-,+,+,-,1,1,-1,"Mild, dull, and wet",
+1961,3,Mar,58,251,R. A. U. Jennings,TRS,excess_deficiency,+,-,+,+,-,+,1,-1,1,The best month of the year,
+1961,4,Apr,58,251,R. A. U. Jennings,TRS,excess_deficiency,+,+,-,+,+,-,1,1,-1,Very dull but frost-free,
+1961,5,May,58,251,R. A. U. Jennings,TRS,excess_deficiency,-,-,+,-,-,+,-1,-1,1,Dry but not warm,
+1961,6,Jun,58,251,R. A. U. Jennings,TRS,excess_deficiency,O,-,+,O,-,+,0,-1,1,Dry but not warm,
+1961,7,Jul,58,251,R. A. U. Jennings,TRS,excess_deficiency,-,-,O,-,-,O,-1,-1,0,Dry but not warm,
+1961,8,Aug,58,251,R. A. U. Jennings,TRS,excess_deficiency,-,-,-,-,-,-,-1,-1,-1,A hot spell at the end,
+1961,9,Sep,58,251,R. A. U. Jennings,TRS,excess_deficiency,+,+,-,+,+,-,1,1,-1,Normal,
+1961,10,Oct,58,251,R. A. U. Jennings,TRS,excess_deficiency,O,O,-,O,O,-,0,0,-1,A late first frost,
+1961,11,Nov,58,251,R. A. U. Jennings,TRS,excess_deficiency,O,-,O,O,-,O,0,-1,0,Drier than usual,
+1961,12,Dec,58,251,R. A. U. Jennings,TRS,excess_deficiency,-,O,++,-,O,++,-1,0,2,Sunny and cold,
+1962,1,Jan,58,476,R. A. U. Jennings,RTS,excess_deficiency,+,+,O,+,+,O,1,1,0,Bitter at start then mild and wet,
+1962,2,Feb,58,476,R. A. U. Jennings,RTS,excess_deficiency,O,--,+,O,--,+,0,-2,1,Dry and cold with much frost,
+1962,3,Mar,58,476,R. A. U. Jennings,RTS,excess_deficiency,--,-,+,--,-,+,-2,-1,1,Dry and cold with much frost,
+1962,4,Apr,58,476,R. A. U. Jennings,RTS,excess_deficiency,-,-,O,-,-,O,-1,-1,0,Dry and cold,
+1962,5,May,58,476,R. A. U. Jennings,RTS,excess_deficiency,-,-,-,-,-,-,-1,-1,-1,Dry and cold,
+1962,6,Jun,58,476,R. A. U. Jennings,RTS,excess_deficiency,-,--,++,-,--,++,-1,-2,2,Sunny but seldom warm,
+1962,7,Jul,58,476,R. A. U. Jennings,RTS,excess_deficiency,-,-,-,-,-,-,-1,-1,-1,Poor after a warm start,
+1962,8,Aug,58,476,R. A. U. Jennings,RTS,excess_deficiency,--,++,-,--,++,-,-2,2,-1,Cold and wet,
+1962,9,Sep,58,476,R. A. U. Jennings,RTS,excess_deficiency,-,+,-,-,+,-,-1,1,-1,Cold and wet,
+1962,10,Oct,58,476,R. A. U. Jennings,RTS,excess_deficiency,O,-,+,O,-,+,0,-1,1,Good on the whole,
+1962,11,Nov,58,476,R. A. U. Jennings,RTS,excess_deficiency,-,O,--,-,O,--,-1,0,-2,Dull and cold,
+1962,12,Dec,58,476,R. A. U. Jennings,RTS,excess_deficiency,--,O,+,--,O,+,-2,0,1,Very cold at the end,
+1963,1,Jan,59,211,R. A. U. Jennings,RTS,excess_deficiency,--,--,+,--,--,+,-2,-2,1,The coldest in the last 100 years.,
+1963,2,Feb,59,211,R. A. U. Jennings,RTS,excess_deficiency,--,--,O,--,--,O,-2,-2,0,Nearly as bad.,
+1963,3,Mar,59,211,R. A. U. Jennings,RTS,excess_deficiency,O,++,-,O,++,-,0,2,-1,Wet after the first few days.,
+1963,4,Apr,59,211,R. A. U. Jennings,RTS,excess_deficiency,O,+,-,O,+,-,0,1,-1,Normal but dull.,
+1963,5,May,59,211,R. A. U. Jennings,RTS,excess_deficiency,-,O,O,-,O,O,-1,0,0,Undistinguished.,
+1963,6,Jun,59,211,R. A. U. Jennings,RTS,excess_deficiency,-,++,-,-,++,-,-1,2,-1,"Cold and wet, but with one hot week.",
+1963,7,Jul,59,211,R. A. U. Jennings,RTS,excess_deficiency,-,-,-,-,-,-,-1,-1,-1,Dry and dull; briefly hot at the end.,
+1963,8,Aug,59,211,R. A. U. Jennings,RTS,excess_deficiency,-,+,--,-,+,--,-1,1,-2,Detestable.,
+1963,9,Sep,59,211,R. A. U. Jennings,RTS,excess_deficiency,-,O,-,-,O,-,-1,0,-1,Normal.,
+1963,10,Oct,59,211,R. A. U. Jennings,RTS,excess_deficiency,O,--,-,O,--,-,0,-2,-1,"Mild, dull and dry.",
+1963,11,Nov,59,211,R. A. U. Jennings,RTS,excess_deficiency,+,++,-,+,++,-,1,2,-1,Mild and wet.,
+1963,12,Dec,59,211,R. A. U. Jennings,RTS,excess_deficiency,-,-,-,-,-,-,-1,-1,-1,Mild: very cold: mild.,
+1964,1,Jan,60,176,R. A. U. Jennings,RTS,excess_deficiency,-,--,--,-,--,--,-1,-2,-2,"Cold, dry and dark.",
+1964,2,Feb,60,176,R. A. U. Jennings,RTS,excess_deficiency,O,--,-,O,--,-,0,-2,-1,Dull and dry.,
+1964,3,Mar,60,176,R. A. U. Jennings,RTS,excess_deficiency,-,+,-,-,+,-,-1,1,-1,Bleakly undistinguished.,
+1964,4,Apr,60,176,R. A. U. Jennings,RTS,excess_deficiency,O,+,-,O,+,-,0,1,-1,Sub-average.,
+1964,5,May,60,176,R. A. U. Jennings,RTS,excess_deficiency,+,+,O,+,+,O,1,1,0,Good.,
+1964,6,Jun,60,176,R. A. U. Jennings,RTS,excess_deficiency,O,+,-,O,+,-,0,1,-1,Not enough sunshine.,
+1964,7,Jul,60,176,R. A. U. Jennings,RTS,excess_deficiency,+,---,+,+,---,+,1,-3,1,Three agreeable holiday months.,
+1964,8,Aug,60,176,R. A. U. Jennings,RTS,excess_deficiency,O,--,+,O,--,+,0,-2,1,Three agreeable holiday months.,
+1964,9,Sep,60,176,R. A. U. Jennings,RTS,excess_deficiency,O,--,+,O,--,+,0,-2,1,Three agreeable holiday months.,
+1964,10,Oct,60,176,R. A. U. Jennings,RTS,excess_deficiency,-,--,+,-,--,+,-1,-2,1,Good on the whole.,
+1964,11,Nov,60,176,R. A. U. Jennings,RTS,excess_deficiency,++,-,O,++,-,O,2,-1,0,Warm and dry.,
+1964,12,Dec,60,176,R. A. U. Jennings,RTS,excess_deficiency,O,-,+,O,-,+,0,-1,1,Much ground frost.,
+1965,1,Jan,61,119,R. A. U. Jennings,RTS,excess_deficiency,-,O,O,-,O,O,-1,0,0,Nearly normal,
+1965,2,Feb,61,119,R. A. U. Jennings,RTS,excess_deficiency,-,--,--,-,--,--,-1,-2,-2,"Cold, dark and dry",
+1965,3,Mar,61,119,R. A. U. Jennings,RTS,excess_deficiency,O,O,O,O,O,O,0,0,0,Normal,
+1965,4,Apr,61,119,R. A. U. Jennings,RTS,excess_deficiency,O,-,-,O,-,-,0,-1,-1,Dull and unenterprising,
+1965,5,May,61,119,R. A. U. Jennings,RTS,excess_deficiency,O,-,-,O,-,-,0,-1,-1,Dull and unenterprising,
+1965,6,Jun,61,119,R. A. U. Jennings,RTS,excess_deficiency,--,O,-,--,O,-,-2,0,-1,Cold and changeable,
+1965,7,Jul,61,119,R. A. U. Jennings,RTS,excess_deficiency,--,+,--,--,+,--,-2,1,-2,A nasty-natured month,
+1965,8,Aug,61,119,R. A. U. Jennings,RTS,excess_deficiency,-,O,O,-,O,O,-1,0,0,Ill-tempered,
+1965,9,Sep,61,119,R. A. U. Jennings,RTS,excess_deficiency,--,+,--,--,+,--,-2,1,-2,Unpleasant,
+1965,10,Oct,61,119,R. A. U. Jennings,RTS,excess_deficiency,O,--,O,O,--,O,0,-2,0,Good by comparison with the others,
+1965,11,Nov,61,119,R. A. U. Jennings,RTS,excess_deficiency,-,O,+,-,O,+,-1,0,1,Might have been worse,
+1965,12,Dec,61,119,R. A. U. Jennings,RTS,excess_deficiency,+,++,+,+,++,+,1,2,1,"Wet, warm and fairly sunny",
+1966,1,Jan,62,153-154,T. E. Rogers,TRS,excess_deficiency,--,-,O,--,-,O,-2,-1,0,,
+1966,2,Feb,62,153-154,T. E. Rogers,TRS,excess_deficiency,++,++,-,++,++,-,2,2,-1,,
+1966,3,Mar,62,153-154,T. E. Rogers,TRS,excess_deficiency,O,--,O,O,--,O,0,-2,0,,
+1966,4,Apr,62,153-154,T. E. Rogers,TRS,excess_deficiency,O,++,--,O,++,--,0,2,-2,,
+1966,5,May,62,153-154,T. E. Rogers,TRS,excess_deficiency,O,+,+,O,+,+,0,1,1,,
+1966,6,Jun,62,153-154,T. E. Rogers,TRS,excess_deficiency,O,O,O,O,O,O,0,0,0,,
+1966,7,Jul,62,153-154,T. E. Rogers,TRS,excess_deficiency,-,O,-,-,O,-,-1,0,-1,,
+1966,8,Aug,62,153-154,T. E. Rogers,TRS,excess_deficiency,-,++,O,-,++,O,-1,2,0,,
+1966,9,Sep,62,153-154,T. E. Rogers,TRS,excess_deficiency,O,-,O,O,-,O,0,-1,0,,
+1966,10,Oct,62,153-154,T. E. Rogers,TRS,excess_deficiency,+,++,-,+,++,-,1,2,-1,,
+1966,11,Nov,62,153-154,T. E. Rogers,TRS,excess_deficiency,--,-,O,--,-,O,-2,-1,0,,
+1966,12,Dec,62,153-154,T. E. Rogers,TRS,excess_deficiency,++,O,-,++,O,-,2,0,-1,,
+1967,1,Jan,63,133-134,T. E. Rogers,TRS,excess_deficiency,+,-,O,+,-,O,1,-1,0,,
+1967,2,Feb,63,133-134,T. E. Rogers,TRS,excess_deficiency,++,+,O,++,+,O,2,1,0,,
+1967,3,Mar,63,133-134,T. E. Rogers,TRS,excess_deficiency,++,O,+,++,O,+,2,0,1,,
+1967,4,Apr,63,133-134,T. E. Rogers,TRS,excess_deficiency,O,-,-,O,-,-,0,-1,-1,,
+1967,5,May,63,133-134,T. E. Rogers,TRS,excess_deficiency,O,++,O,O,++,O,0,2,0,,
+1967,6,Jun,63,133-134,T. E. Rogers,TRS,excess_deficiency,O,O,+,O,O,+,0,0,1,,
+1967,7,Jul,63,133-134,T. E. Rogers,TRS,excess_deficiency,++,-,+,++,-,+,2,-1,1,,
+1967,8,Aug,63,133-134,T. E. Rogers,TRS,excess_deficiency,O,-,O,O,-,O,0,-1,0,,
+1967,9,Sep,63,133-134,T. E. Rogers,TRS,excess_deficiency,O,++,--,O,++,--,0,2,-2,,
+1967,10,Oct,63,133-134,T. E. Rogers,TRS,excess_deficiency,++,+++,O,++,+++,O,2,3,0,,
+1967,11,Nov,63,133-134,T. E. Rogers,TRS,excess_deficiency,--,-,+,--,-,+,-2,-1,1,,
+1967,12,Dec,63,133-134,T. E. Rogers,TRS,excess_deficiency,O,O,O,O,O,O,0,0,0,,
+1968,1,Jan,64,151-152,T. E. Rogers,TRS,excess_deficiency,+,O,-,+,O,-,1,0,-1,,
+1968,2,Feb,64,151-152,T. E. Rogers,TRS,excess_deficiency,--,-,O,--,-,O,-2,-1,0,,
+1968,3,Mar,64,151-152,T. E. Rogers,TRS,excess_deficiency,+,-,+,+,-,+,1,-1,1,,
+1968,4,Apr,64,151-152,T. E. Rogers,TRS,excess_deficiency,O,O,O,O,O,O,0,0,0,,
+1968,5,May,64,151-152,T. E. Rogers,TRS,excess_deficiency,--,O,O,--,O,O,-2,0,0,,
+1968,6,Jun,64,151-152,T. E. Rogers,TRS,excess_deficiency,+,+,O,+,+,O,1,1,0,,
+1968,7,Jul,64,151-152,T. E. Rogers,TRS,excess_deficiency,-,+,-,-,+,-,-1,1,-1,,
+1968,8,Aug,64,151-152,T. E. Rogers,TRS,excess_deficiency,O,O,--,O,O,--,0,0,-2,,
+1968,9,Sep,64,151-152,T. E. Rogers,TRS,excess_deficiency,O,++,--,O,++,--,0,2,-2,,
+1968,10,Oct,64,151-152,T. E. Rogers,TRS,excess_deficiency,+++,O,-,+++,O,-,3,0,-1,,
+1968,11,Nov,64,151-152,T. E. Rogers,TRS,excess_deficiency,O,O,O,O,O,O,0,0,0,,
+1968,12,Dec,64,151-152,T. E. Rogers,TRS,excess_deficiency,-,O,O,-,O,O,-1,0,0,,
+1969,1,Jan,65,15-16,T. E. Rogers,TRS,excess_deficiency,O,-,O,O,-,O,0,-1,0,,
+1969,2,Feb,65,15-16,T. E. Rogers,TRS,excess_deficiency,--,-,O,--,-,O,-2,-1,0,,
+1969,3,Mar,65,15-16,T. E. Rogers,TRS,excess_deficiency,--,O,--,--,O,--,-2,0,-2,,
+1969,4,Apr,65,15-16,T. E. Rogers,TRS,excess_deficiency,O,-,++,O,-,++,0,-1,2,,
+1969,5,May,65,15-16,T. E. Rogers,TRS,excess_deficiency,O,++,--,O,++,--,0,2,-2,,
+1969,6,Jun,65,15-16,T. E. Rogers,TRS,excess_deficiency,O,-,++,O,-,++,0,-1,2,,
+1969,7,Jul,65,15-16,T. E. Rogers,TRS,excess_deficiency,+,-,+,+,-,+,1,-1,1,,
+1969,8,Aug,65,15-16,T. E. Rogers,TRS,excess_deficiency,+,-,O,+,-,O,1,-1,0,,
+1969,9,Sep,65,15-16,T. E. Rogers,TRS,excess_deficiency,O,-,--,O,-,--,0,-1,-2,,
+1969,10,Oct,65,15-16,T. E. Rogers,TRS,excess_deficiency,+++,---,++,+++,---,++,3,-3,2,,
+1969,11,Nov,65,15-16,T. E. Rogers,TRS,excess_deficiency,--,O,+,--,O,+,-2,0,1,,
+1969,12,Dec,65,15-16,T. E. Rogers,TRS,excess_deficiency,-,O,O,-,O,O,-1,0,0,,
+1970,1,Jan,66,20-21,T. E. Rogers,TRS,excess_deficiency,O,O,-,O,O,-,0,0,-1,,
+1970,2,Feb,66,20-21,T. E. Rogers,TRS,excess_deficiency,-,O,+,-,O,+,-1,0,1,,
+1970,3,Mar,66,20-21,T. E. Rogers,TRS,excess_deficiency,--,-,O,--,-,O,-2,-1,0,,
+1970,4,Apr,66,20-21,T. E. Rogers,TRS,excess_deficiency,-,O,O,-,O,O,-1,0,0,,
+1970,5,May,66,20-21,T. E. Rogers,TRS,excess_deficiency,++,-,O,++,-,O,2,-1,0,,
+1970,6,Jun,66,20-21,T. E. Rogers,TRS,excess_deficiency,++,--,+,++,--,+,2,-2,1,,
+1970,7,Jul,66,20-21,T. E. Rogers,TRS,excess_deficiency,O,O,O,O,O,O,0,0,0,,
+1970,8,Aug,66,20-21,T. E. Rogers,TRS,excess_deficiency,O,O,O,O,O,O,0,0,0,,
+1970,9,Sep,66,20-21,T. E. Rogers,TRS,excess_deficiency,+,-,O,+,-,O,1,-1,0,,
+1970,10,Oct,66,20-21,T. E. Rogers,TRS,excess_deficiency,O,---,O,O,---,O,0,-3,0,,
+1970,11,Nov,66,20-21,T. E. Rogers,TRS,excess_deficiency,+,+++,O,+,+++,O,1,3,0,,
+1970,12,Dec,66,20-21,T. E. Rogers,TRS,excess_deficiency,O,--,+,O,--,+,0,-2,1,,
+1971,1,Jan,67,20-21,T. E. Rogers,TRS,excess_deficiency,+,++,O,+,++,O,1,2,0,,
+1971,2,Feb,67,20-21,T. E. Rogers,TRS,excess_deficiency,O,--,O,O,--,O,0,-2,0,,
+1971,3,Mar,67,20-21,T. E. Rogers,TRS,excess_deficiency,-,O,O,-,O,O,-1,0,0,,
+1971,4,Apr,67,20-21,T. E. Rogers,TRS,excess_deficiency,O,+,O,O,+,O,0,1,0,,
+1971,5,May,67,20-21,T. E. Rogers,TRS,excess_deficiency,O,-,+,O,-,+,0,-1,1,,
+1971,6,Jun,67,20-21,T. E. Rogers,TRS,excess_deficiency,--,+++,-,--,+++,-,-2,3,-1,,
+1971,7,Jul,67,20-21,T. E. Rogers,TRS,excess_deficiency,++,---,+++,++,---,+++,2,-3,3,,
+1971,8,Aug,67,20-21,T. E. Rogers,TRS,excess_deficiency,O,O,-,O,O,-,0,0,-1,,
+1971,9,Sep,67,20-21,T. E. Rogers,TRS,excess_deficiency,+,--,++,+,--,++,1,-2,2,,
+1971,10,Oct,67,20-21,T. E. Rogers,TRS,excess_deficiency,++,O,++,++,O,++,2,0,2,,
+1971,11,Nov,67,20-21,T. E. Rogers,TRS,excess_deficiency,--,-,O,--,-,O,-2,-1,0,,
+1971,12,Dec,67,20-21,T. E. Rogers,TRS,excess_deficiency,+++,--,-,+++,--,-,3,-2,-1,,
+1972,1,Jan,68,32-33,T. E. Rogers,TRS,excess_deficiency,O,O,-,O,O,-,0,0,-1,,
+1972,2,Feb,68,32-33,T. E. Rogers,TRS,excess_deficiency,+,O,--,+,O,--,1,0,-2,,
+1972,3,Mar,68,32-33,T. E. Rogers,TRS,excess_deficiency,++,++,++,++,++,++,2,2,2,,
+1972,4,Apr,68,32-33,T. E. Rogers,TRS,excess_deficiency,+,++,O,+,++,O,1,2,0,,
+1972,5,May,68,32-33,T. E. Rogers,TRS,excess_deficiency,-,O,-,-,O,-,-1,0,-1,,
+1972,6,Jun,68,32-33,T. E. Rogers,TRS,excess_deficiency,---,O,-,---,O,-,-3,0,-1,,
+1972,7,Jul,68,32-33,T. E. Rogers,TRS,excess_deficiency,O,O,O,O,O,O,0,0,0,,
+1972,8,Aug,68,32-33,T. E. Rogers,TRS,excess_deficiency,O,---,+,O,---,+,0,-3,1,,
+1972,9,Sep,68,32-33,T. E. Rogers,TRS,excess_deficiency,--,--,O,--,--,O,-2,-2,0,,
+1972,10,Oct,68,32-33,T. E. Rogers,TRS,excess_deficiency,+,--,O,+,--,O,1,-2,0,,
+1972,11,Nov,68,32-33,T. E. Rogers,TRS,excess_deficiency,O,O,+,O,O,+,0,0,1,,
+1972,12,Dec,68,32-33,T. E. Rogers,TRS,excess_deficiency,++,++,O,++,++,O,2,2,0,,
+1973,1,Jan,69,44-45,T. E. Rogers,TRS,excess_deficiency,+,--,O,+,--,O,1,-2,0,,
+1973,2,Feb,69,44-45,T. E. Rogers,TRS,excess_deficiency,O,O,O,O,O,O,0,0,0,,
+1973,3,Mar,69,44-45,T. E. Rogers,TRS,excess_deficiency,O,---,+,O,---,+,0,-3,1,,
+1973,4,Apr,69,44-45,T. E. Rogers,TRS,excess_deficiency,-,O,O,-,O,O,-1,0,0,,
+1973,5,May,69,44-45,T. E. Rogers,TRS,excess_deficiency,O,+,O,O,+,O,0,1,0,,
+1973,6,Jun,69,44-45,T. E. Rogers,TRS,excess_deficiency,O,O,O,O,O,O,0,0,0,,
+1973,7,Jul,69,44-45,T. E. Rogers,TRS,excess_deficiency,O,-,O,O,-,O,0,-1,0,,
+1973,8,Aug,69,44-45,T. E. Rogers,TRS,excess_deficiency,++,O,O,++,O,O,2,0,0,,
+1973,9,Sep,69,44-45,T. E. Rogers,TRS,excess_deficiency,++,O,+,++,O,+,2,0,1,,
+1973,10,Oct,69,44-45,T. E. Rogers,TRS,excess_deficiency,-,---,O,-,---,O,-1,-3,0,,
+1973,11,Nov,69,44-45,T. E. Rogers,TRS,excess_deficiency,O,--,+,O,--,+,0,-2,1,,
+1973,12,Dec,69,44-45,T. E. Rogers,TRS,excess_deficiency,++,--,O,++,--,O,2,-2,0,,
+1974,1,Jan,70,13-14,T. E. Rogers,TRS,excess_deficiency,+++,++,O,+++,++,O,3,2,0,,The printed journal Vol. 70 p. 13 literally prints 'O' for all 12 months under Sunshine despite the accompanying text describing April and May as the sunniest since 1959 — almost certainly a typesetter's error in the original publication.
+1974,2,Feb,70,13-14,T. E. Rogers,TRS,excess_deficiency,++,+++,O,++,+++,O,2,3,0,,The printed journal Vol. 70 p. 13 literally prints 'O' for all 12 months under Sunshine despite the accompanying text describing April and May as the sunniest since 1959 — almost certainly a typesetter's error in the original publication.
+1974,3,Mar,70,13-14,T. E. Rogers,TRS,excess_deficiency,O,--,O,O,--,O,0,-2,0,,The printed journal Vol. 70 p. 13 literally prints 'O' for all 12 months under Sunshine despite the accompanying text describing April and May as the sunniest since 1959 — almost certainly a typesetter's error in the original publication.
+1974,4,Apr,70,13-14,T. E. Rogers,TRS,excess_deficiency,O,---,O,O,---,O,0,-3,0,,The printed journal Vol. 70 p. 13 literally prints 'O' for all 12 months under Sunshine despite the accompanying text describing April and May as the sunniest since 1959 — almost certainly a typesetter's error in the original publication.
+1974,5,May,70,13-14,T. E. Rogers,TRS,excess_deficiency,O,--,O,O,--,O,0,-2,0,,The printed journal Vol. 70 p. 13 literally prints 'O' for all 12 months under Sunshine despite the accompanying text describing April and May as the sunniest since 1959 — almost certainly a typesetter's error in the original publication.
+1974,6,Jun,70,13-14,T. E. Rogers,TRS,excess_deficiency,O,O,O,O,O,O,0,0,0,,The printed journal Vol. 70 p. 13 literally prints 'O' for all 12 months under Sunshine despite the accompanying text describing April and May as the sunniest since 1959 — almost certainly a typesetter's error in the original publication.
+1974,7,Jul,70,13-14,T. E. Rogers,TRS,excess_deficiency,O,-,O,O,-,O,0,-1,0,,The printed journal Vol. 70 p. 13 literally prints 'O' for all 12 months under Sunshine despite the accompanying text describing April and May as the sunniest since 1959 — almost certainly a typesetter's error in the original publication.
+1974,8,Aug,70,13-14,T. E. Rogers,TRS,excess_deficiency,-,++,O,-,++,O,-1,2,0,,The printed journal Vol. 70 p. 13 literally prints 'O' for all 12 months under Sunshine despite the accompanying text describing April and May as the sunniest since 1959 — almost certainly a typesetter's error in the original publication.
+1974,9,Sep,70,13-14,T. E. Rogers,TRS,excess_deficiency,--,+++,O,--,+++,O,-2,3,0,,The printed journal Vol. 70 p. 13 literally prints 'O' for all 12 months under Sunshine despite the accompanying text describing April and May as the sunniest since 1959 — almost certainly a typesetter's error in the original publication.
+1974,10,Oct,70,13-14,T. E. Rogers,TRS,excess_deficiency,---,-,O,---,-,O,-3,-1,0,,The printed journal Vol. 70 p. 13 literally prints 'O' for all 12 months under Sunshine despite the accompanying text describing April and May as the sunniest since 1959 — almost certainly a typesetter's error in the original publication.
+1974,11,Nov,70,13-14,T. E. Rogers,TRS,excess_deficiency,+,+,O,+,+,O,1,1,0,,The printed journal Vol. 70 p. 13 literally prints 'O' for all 12 months under Sunshine despite the accompanying text describing April and May as the sunniest since 1959 — almost certainly a typesetter's error in the original publication.
+1974,12,Dec,70,13-14,T. E. Rogers,TRS,excess_deficiency,+++,-,O,+++,-,O,3,-1,0,,The printed journal Vol. 70 p. 13 literally prints 'O' for all 12 months under Sunshine despite the accompanying text describing April and May as the sunniest since 1959 — almost certainly a typesetter's error in the original publication.
+1975,1,Jan,71,14-15,T. E. Rogers,TRS,excess_deficiency,+++,++,O,+++,++,O,3,2,0,,
+1975,2,Feb,71,14-15,T. E. Rogers,TRS,excess_deficiency,+,--,O,+,--,O,1,-2,0,,
+1975,3,Mar,71,14-15,T. E. Rogers,TRS,excess_deficiency,-,+,-,-,+,-,-1,1,-1,,
+1975,4,Apr,71,14-15,T. E. Rogers,TRS,excess_deficiency,+,O,O,+,O,O,1,0,0,,
+1975,5,May,71,14-15,T. E. Rogers,TRS,excess_deficiency,-,-,O,-,-,O,-1,-1,0,,
+1975,6,Jun,71,14-15,T. E. Rogers,TRS,excess_deficiency,O,---,+++,O,---,+++,0,-3,3,,
+1975,7,Jul,71,14-15,T. E. Rogers,TRS,excess_deficiency,++,O,+,++,O,+,2,0,1,,
+1975,8,Aug,71,14-15,T. E. Rogers,TRS,excess_deficiency,+++,-,+,+++,-,+,3,-1,1,,
+1975,9,Sep,71,14-15,T. E. Rogers,TRS,excess_deficiency,O,++,O,O,++,O,0,2,0,,
+1975,10,Oct,71,14-15,T. E. Rogers,TRS,excess_deficiency,O,---,+,O,---,+,0,-3,1,,
+1975,11,Nov,71,14-15,T. E. Rogers,TRS,excess_deficiency,O,-,+,O,-,+,0,-1,1,,
+1975,12,Dec,71,14-15,T. E. Rogers,TRS,excess_deficiency,O,--,O,O,--,O,0,-2,0,,
+1976,1,Jan,72,19-21,T. E. Rogers,TRS,excess_deficiency,++,---,O,++,---,O,2,-3,0,,"1) 1976 prints capital letter 'O' for average (unlike 1977/1978 which print digit '0'). 2) Uses triple symbols '+++' (Jun T, Jul T, Aug S, Oct R) and '---' (Jan R) even though N.B. only mentions +/- and ++/--. 3) The right-hand Sunshine column is lightly inked on the scan: Feb S (36.5 vs 63.4 hrs, -42%) appears as faint '--' and Oct S (57.8 vs 94.5 hrs, -39%) appears as faint '-' (very faint ink). 4) Inches equivalent for yearly average rainfall (826.5mm) is omitted in print."
+1976,2,Feb,72,19-21,T. E. Rogers,TRS,excess_deficiency,+,-,--,+,-,--,1,-1,-2,,"1) 1976 prints capital letter 'O' for average (unlike 1977/1978 which print digit '0'). 2) Uses triple symbols '+++' (Jun T, Jul T, Aug S, Oct R) and '---' (Jan R) even though N.B. only mentions +/- and ++/--. 3) The right-hand Sunshine column is lightly inked on the scan: Feb S (36.5 vs 63.4 hrs, -42%) appears as faint '--' and Oct S (57.8 vs 94.5 hrs, -39%) appears as faint '-' (very faint ink). 4) Inches equivalent for yearly average rainfall (826.5mm) is omitted in print."
+1976,3,Mar,72,19-21,T. E. Rogers,TRS,excess_deficiency,-,-,O,-,-,O,-1,-1,0,,"1) 1976 prints capital letter 'O' for average (unlike 1977/1978 which print digit '0'). 2) Uses triple symbols '+++' (Jun T, Jul T, Aug S, Oct R) and '---' (Jan R) even though N.B. only mentions +/- and ++/--. 3) The right-hand Sunshine column is lightly inked on the scan: Feb S (36.5 vs 63.4 hrs, -42%) appears as faint '--' and Oct S (57.8 vs 94.5 hrs, -39%) appears as faint '-' (very faint ink). 4) Inches equivalent for yearly average rainfall (826.5mm) is omitted in print."
+1976,4,Apr,72,19-21,T. E. Rogers,TRS,excess_deficiency,--,--,O,--,--,O,-2,-2,0,,"1) 1976 prints capital letter 'O' for average (unlike 1977/1978 which print digit '0'). 2) Uses triple symbols '+++' (Jun T, Jul T, Aug S, Oct R) and '---' (Jan R) even though N.B. only mentions +/- and ++/--. 3) The right-hand Sunshine column is lightly inked on the scan: Feb S (36.5 vs 63.4 hrs, -42%) appears as faint '--' and Oct S (57.8 vs 94.5 hrs, -39%) appears as faint '-' (very faint ink). 4) Inches equivalent for yearly average rainfall (826.5mm) is omitted in print."
+1976,5,May,72,19-21,T. E. Rogers,TRS,excess_deficiency,+,-,O,+,-,O,1,-1,0,,"1) 1976 prints capital letter 'O' for average (unlike 1977/1978 which print digit '0'). 2) Uses triple symbols '+++' (Jun T, Jul T, Aug S, Oct R) and '---' (Jan R) even though N.B. only mentions +/- and ++/--. 3) The right-hand Sunshine column is lightly inked on the scan: Feb S (36.5 vs 63.4 hrs, -42%) appears as faint '--' and Oct S (57.8 vs 94.5 hrs, -39%) appears as faint '-' (very faint ink). 4) Inches equivalent for yearly average rainfall (826.5mm) is omitted in print."
+1976,6,Jun,72,19-21,T. E. Rogers,TRS,excess_deficiency,+++,-,++,+++,-,++,3,-1,2,,"1) 1976 prints capital letter 'O' for average (unlike 1977/1978 which print digit '0'). 2) Uses triple symbols '+++' (Jun T, Jul T, Aug S, Oct R) and '---' (Jan R) even though N.B. only mentions +/- and ++/--. 3) The right-hand Sunshine column is lightly inked on the scan: Feb S (36.5 vs 63.4 hrs, -42%) appears as faint '--' and Oct S (57.8 vs 94.5 hrs, -39%) appears as faint '-' (very faint ink). 4) Inches equivalent for yearly average rainfall (826.5mm) is omitted in print."
+1976,7,Jul,72,19-21,T. E. Rogers,TRS,excess_deficiency,+++,--,++,+++,--,++,3,-2,2,,"1) 1976 prints capital letter 'O' for average (unlike 1977/1978 which print digit '0'). 2) Uses triple symbols '+++' (Jun T, Jul T, Aug S, Oct R) and '---' (Jan R) even though N.B. only mentions +/- and ++/--. 3) The right-hand Sunshine column is lightly inked on the scan: Feb S (36.5 vs 63.4 hrs, -42%) appears as faint '--' and Oct S (57.8 vs 94.5 hrs, -39%) appears as faint '-' (very faint ink). 4) Inches equivalent for yearly average rainfall (826.5mm) is omitted in print."
+1976,8,Aug,72,19-21,T. E. Rogers,TRS,excess_deficiency,+,--,+++,+,--,+++,1,-2,3,,"1) 1976 prints capital letter 'O' for average (unlike 1977/1978 which print digit '0'). 2) Uses triple symbols '+++' (Jun T, Jul T, Aug S, Oct R) and '---' (Jan R) even though N.B. only mentions +/- and ++/--. 3) The right-hand Sunshine column is lightly inked on the scan: Feb S (36.5 vs 63.4 hrs, -42%) appears as faint '--' and Oct S (57.8 vs 94.5 hrs, -39%) appears as faint '-' (very faint ink). 4) Inches equivalent for yearly average rainfall (826.5mm) is omitted in print."
+1976,9,Sep,72,19-21,T. E. Rogers,TRS,excess_deficiency,O,++,O,O,++,O,0,2,0,,"1) 1976 prints capital letter 'O' for average (unlike 1977/1978 which print digit '0'). 2) Uses triple symbols '+++' (Jun T, Jul T, Aug S, Oct R) and '---' (Jan R) even though N.B. only mentions +/- and ++/--. 3) The right-hand Sunshine column is lightly inked on the scan: Feb S (36.5 vs 63.4 hrs, -42%) appears as faint '--' and Oct S (57.8 vs 94.5 hrs, -39%) appears as faint '-' (very faint ink). 4) Inches equivalent for yearly average rainfall (826.5mm) is omitted in print."
+1976,10,Oct,72,19-21,T. E. Rogers,TRS,excess_deficiency,+,+++,-,+,+++,-,1,3,-1,,"1) 1976 prints capital letter 'O' for average (unlike 1977/1978 which print digit '0'). 2) Uses triple symbols '+++' (Jun T, Jul T, Aug S, Oct R) and '---' (Jan R) even though N.B. only mentions +/- and ++/--. 3) The right-hand Sunshine column is lightly inked on the scan: Feb S (36.5 vs 63.4 hrs, -42%) appears as faint '--' and Oct S (57.8 vs 94.5 hrs, -39%) appears as faint '-' (very faint ink). 4) Inches equivalent for yearly average rainfall (826.5mm) is omitted in print."
+1976,11,Nov,72,19-21,T. E. Rogers,TRS,excess_deficiency,O,O,O,O,O,O,0,0,0,,"1) 1976 prints capital letter 'O' for average (unlike 1977/1978 which print digit '0'). 2) Uses triple symbols '+++' (Jun T, Jul T, Aug S, Oct R) and '---' (Jan R) even though N.B. only mentions +/- and ++/--. 3) The right-hand Sunshine column is lightly inked on the scan: Feb S (36.5 vs 63.4 hrs, -42%) appears as faint '--' and Oct S (57.8 vs 94.5 hrs, -39%) appears as faint '-' (very faint ink). 4) Inches equivalent for yearly average rainfall (826.5mm) is omitted in print."
+1976,12,Dec,72,19-21,T. E. Rogers,TRS,excess_deficiency,-,O,++,-,O,++,-1,0,2,,"1) 1976 prints capital letter 'O' for average (unlike 1977/1978 which print digit '0'). 2) Uses triple symbols '+++' (Jun T, Jul T, Aug S, Oct R) and '---' (Jan R) even though N.B. only mentions +/- and ++/--. 3) The right-hand Sunshine column is lightly inked on the scan: Feb S (36.5 vs 63.4 hrs, -42%) appears as faint '--' and Oct S (57.8 vs 94.5 hrs, -39%) appears as faint '-' (very faint ink). 4) Inches equivalent for yearly average rainfall (826.5mm) is omitted in print."
+1977,1,Jan,73,19-21,T. E. Rogers,TRS,excess_deficiency,-,O,O,-,O,O,-1,0,0,,Prints digit '0' for average; uses '+++' for Feb Rainfall and Nov Sunshine even though N.B. only lists + and ++.
+1977,2,Feb,73,19-21,T. E. Rogers,TRS,excess_deficiency,++,+++,O,++,+++,O,2,3,0,,Prints digit '0' for average; uses '+++' for Feb Rainfall and Nov Sunshine even though N.B. only lists + and ++.
+1977,3,Mar,73,19-21,T. E. Rogers,TRS,excess_deficiency,++,++,-,++,++,-,2,2,-1,,Prints digit '0' for average; uses '+++' for Feb Rainfall and Nov Sunshine even though N.B. only lists + and ++.
+1977,4,Apr,73,19-21,T. E. Rogers,TRS,excess_deficiency,-,-,O,-,-,O,-1,-1,0,,Prints digit '0' for average; uses '+++' for Feb Rainfall and Nov Sunshine even though N.B. only lists + and ++.
+1977,5,May,73,19-21,T. E. Rogers,TRS,excess_deficiency,O,O,+,O,O,+,0,0,1,,Prints digit '0' for average; uses '+++' for Feb Rainfall and Nov Sunshine even though N.B. only lists + and ++.
+1977,6,Jun,73,19-21,T. E. Rogers,TRS,excess_deficiency,--,++,--,--,++,--,-2,2,-2,,Prints digit '0' for average; uses '+++' for Feb Rainfall and Nov Sunshine even though N.B. only lists + and ++.
+1977,7,Jul,73,19-21,T. E. Rogers,TRS,excess_deficiency,O,--,O,O,--,O,0,-2,0,,Prints digit '0' for average; uses '+++' for Feb Rainfall and Nov Sunshine even though N.B. only lists + and ++.
+1977,8,Aug,73,19-21,T. E. Rogers,TRS,excess_deficiency,O,++,O,O,++,O,0,2,0,,Prints digit '0' for average; uses '+++' for Feb Rainfall and Nov Sunshine even though N.B. only lists + and ++.
+1977,9,Sep,73,19-21,T. E. Rogers,TRS,excess_deficiency,O,--,-,O,--,-,0,-2,-1,,Prints digit '0' for average; uses '+++' for Feb Rainfall and Nov Sunshine even though N.B. only lists + and ++.
+1977,10,Oct,73,19-21,T. E. Rogers,TRS,excess_deficiency,+,O,O,+,O,O,1,0,0,,Prints digit '0' for average; uses '+++' for Feb Rainfall and Nov Sunshine even though N.B. only lists + and ++.
+1977,11,Nov,73,19-21,T. E. Rogers,TRS,excess_deficiency,O,O,+++,O,O,+++,0,0,3,,Prints digit '0' for average; uses '+++' for Feb Rainfall and Nov Sunshine even though N.B. only lists + and ++.
+1977,12,Dec,73,19-21,T. E. Rogers,TRS,excess_deficiency,++,O,O,++,O,O,2,0,0,,Prints digit '0' for average; uses '+++' for Feb Rainfall and Nov Sunshine even though N.B. only lists + and ++.
+1978,1,Jan,74,21-22,T. E. Rogers,TRS,excess_deficiency,O,++,+,O,++,+,0,2,1,,Prints digit '0' for average; uses '---' for Sep and Oct Rainfall even though N.B. only lists - and --.
+1978,2,Feb,74,21-22,T. E. Rogers,TRS,excess_deficiency,--,O,O,--,O,O,-2,0,0,,Prints digit '0' for average; uses '---' for Sep and Oct Rainfall even though N.B. only lists - and --.
+1978,3,Mar,74,21-22,T. E. Rogers,TRS,excess_deficiency,++,O,+,++,O,+,2,0,1,,Prints digit '0' for average; uses '---' for Sep and Oct Rainfall even though N.B. only lists - and --.
+1978,4,Apr,74,21-22,T. E. Rogers,TRS,excess_deficiency,--,O,--,--,O,--,-2,0,-2,,Prints digit '0' for average; uses '---' for Sep and Oct Rainfall even though N.B. only lists - and --.
+1978,5,May,74,21-22,T. E. Rogers,TRS,excess_deficiency,+,-,O,+,-,O,1,-1,0,,Prints digit '0' for average; uses '---' for Sep and Oct Rainfall even though N.B. only lists - and --.
+1978,6,Jun,74,21-22,T. E. Rogers,TRS,excess_deficiency,O,-,-,O,-,-,0,-1,-1,,Prints digit '0' for average; uses '---' for Sep and Oct Rainfall even though N.B. only lists - and --.
+1978,7,Jul,74,21-22,T. E. Rogers,TRS,excess_deficiency,-,++,-,-,++,-,-1,2,-1,,Prints digit '0' for average; uses '---' for Sep and Oct Rainfall even though N.B. only lists - and --.
+1978,8,Aug,74,21-22,T. E. Rogers,TRS,excess_deficiency,-,--,O,-,--,O,-1,-2,0,,Prints digit '0' for average; uses '---' for Sep and Oct Rainfall even though N.B. only lists - and --.
+1978,9,Sep,74,21-22,T. E. Rogers,TRS,excess_deficiency,O,---,+,O,---,+,0,-3,1,,Prints digit '0' for average; uses '---' for Sep and Oct Rainfall even though N.B. only lists - and --.
+1978,10,Oct,74,21-22,T. E. Rogers,TRS,excess_deficiency,++,---,O,++,---,O,2,-3,0,,Prints digit '0' for average; uses '---' for Sep and Oct Rainfall even though N.B. only lists - and --.
+1978,11,Nov,74,21-22,T. E. Rogers,TRS,excess_deficiency,++,--,+,++,--,+,2,-2,1,,Prints digit '0' for average; uses '---' for Sep and Oct Rainfall even though N.B. only lists - and --.
+1978,12,Dec,74,21-22,T. E. Rogers,TRS,excess_deficiency,O,++,O,O,++,O,0,2,0,,Prints digit '0' for average; uses '---' for Sep and Oct Rainfall even though N.B. only lists - and --.

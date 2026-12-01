@@ -1,0 +1,1372 @@
+"""Build the interactive page: docs/index.html (and the copy in web/).
+
+The page leads with the WANHM weather reports (1954–1978), then the 160-year evidence, the trend views and a grouped list of every
+public file (taken from git when available). Reads data/ and articles/; writes docs/index.html and web/marlborough_160yr_climate_explorer.html.
+Usage: python scripts/build_interactive_web_explorer.py
+"""
+import os, csv, json, re
+
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA_DIR = os.path.join(BASE, 'data')
+WEB_DIR = os.path.join(BASE, 'web')
+os.makedirs(WEB_DIR, exist_ok=True)
+
+# 1. Load verified datasets to bake into the self-contained interactive HTML explorer (web/ & docs/index.html)
+import glob
+MASTER_FP = sorted(glob.glob(os.path.join(DATA_DIR, 'marlborough_master_1865_*_annual.csv')))[-1]
+TRENDS = json.load(open(os.path.join(DATA_DIR, 'marlborough_trends_summary.json'), encoding='utf-8'))
+OVL = json.load(open(os.path.join(DATA_DIR, 'haduk_college_overlap_stats.json'), encoding='utf-8'))
+LAST = TRENDS['series_end']
+
+master_rows = []
+with open(MASTER_FP, newline='', encoding='utf-8') as f:
+    for r in csv.DictReader(f):
+        yr = int(r['year'])
+        master_rows.append({
+            'y': yr,
+            'tp': float(r['mean_temp_c_raw']) if r['mean_temp_c_raw'] else None,
+            'td': float(r['mean_temp_c_hom_college_1984']) if r['mean_temp_c_hom_college_1984'] else None,
+            'ts': r['temp_source'],
+            'r': float(r['rain_mm_college_equiv']) if r['rain_mm_college_equiv'] else None,
+            'rs': r['rain_source'],
+            'hc': float(r['hadcet_c']) if r['hadcet_c'] else None,
+            'hs': float(r['hadseep_mm']) if r['hadseep_mm'] else None,
+            'n': r['notes'],
+        })
+
+wan_mo = []
+with open(os.path.join(DATA_DIR, 'wanham_monthly_anomalies_1954_1978.csv'), newline='', encoding='utf-8') as f:
+    for r in csv.DictReader(f):
+        wan_mo.append({
+            'y': int(r['year']),
+            'm': int(r['month_num']),
+            'mn': r['month'],
+            't': int(r['score_T']) if r['score_T'] != '' else None,
+            'r': int(r['score_R']) if r['score_R'] != '' else None,
+            's': int(r['score_S']) if r['score_S'] != '' else None,
+            'ts': r.get('raw_T', ''),
+            'rs': r.get('raw_R', ''),
+            'ss': r.get('raw_S', ''),
+            'g': r.get('gloss', '') or r.get('notes', ''),
+            'au': r.get('author', ''),
+        })
+
+wan_prose = {}
+with open(os.path.join(DATA_DIR, 'wanham_prose_extremes_1954_1978.csv'), newline='', encoding='utf-8') as f:
+    for r in csv.DictReader(f):
+        yr = int(r['year'])
+        wan_prose[yr] = {
+            'vol': r.get('volume', ''),
+            'au': r.get('author', ''),
+            'hl': ' | '.join(f"{lbl}: {r[k]}" for lbl, k in (('Temperatures', 'temp_mentions'), ('Rainfall', 'rain_mentions'), ('Sunshine', 'sun_mentions'), ('Records', 'record_comparisons')) if r.get(k)),
+        }
+
+preston_sum = json.load(open(os.path.join(DATA_DIR, 'preston_phenology_summary.json'), encoding='utf-8'))
+preston_rows = []
+with open(os.path.join(DATA_DIR, 'preston_phenology_1865_1873.csv'), newline='', encoding='utf-8') as f:
+    for r in csv.DictReader(f):
+        preston_rows.append({
+            'num': int(r['preston_num']),
+            'sp': r['common_name'],
+            'lat': r['latin_name'],
+            'y': int(r['year']),
+            'm': int(r['month']),
+            'd': int(r['day']),
+            'doy': int(r['doy']),
+            'jf': float(r['mc_jf_c']),
+            'jfm': float(r['mc_jfm_c']),
+            'fma': float(r['mc_fma_c']),
+            'mam': float(r['mc_mam_c']),
+            't6c': float(r['preston_prev6wk_temp_c']),
+        })
+
+payload = {
+    'master': master_rows,
+    'wanham': wan_mo,
+    'prose': wan_prose,
+    'preston_sum': preston_sum,
+    'preston_rows': preston_rows,
+}
+
+
+# 1b. Trend views, WANHM year index, and the grouped contents of every public file
+import ast, subprocess
+TV = json.load(open(os.path.join(DATA_DIR, 'marlborough_trend_views.json'), encoding='utf-8'))
+payload['tv'] = TV
+GH = 'https://github.com/TimDaw37/marlborough-weather/blob/main/'
+SUMMARIES = 'articles/wanham_weather_1954_1978_summaries.md'
+
+EN = '\u2013'
+wan_years = []
+_txt = open(os.path.join(BASE, SUMMARIES), encoding='utf-8').read()
+for m in re.finditer(r'^## (\d{4})\s*\n\s*\n\*\*(.+?)\*\* \u2014 (.+?), WANHM Vol\. (\d+), (?:pp?)\. ([\d\u2013\-]+)\.?\s*\[Scan[^\]]*\]\((https://archive\.org/[^)]+)\)', _txt, re.M):
+    wan_years.append(dict(year=int(m.group(1)), author=re.sub(r'\s*\(.*\)', '', m.group(3)), vol=m.group(4), pp=m.group(5), scan=m.group(6)))
+assert len(wan_years) == 25, len(wan_years)
+WAN_TABLE = ''.join(
+    f'<tr><td><strong>{w["year"]}</strong></td><td>{w["author"]}</td><td>Vol. {w["vol"]}, {"pp" if EN in w["pp"] else "p"}. {w["pp"]}</td>'
+    f'<td><a href="{GH}{SUMMARIES}#{w["year"]}">Summary</a></td><td><a href="{w["scan"]}">Scan</a></td></tr>' for w in wan_years)
+VOLS = sorted({int(w['vol']) for w in wan_years})
+
+def public_files():
+    try:
+        out = subprocess.run(['git', 'ls-files', '--cached', '--others', '--exclude-standard'], cwd=BASE,
+                             capture_output=True, text=True, check=True).stdout.split('\n')
+        files = [f.strip() for f in out if f.strip()]
+    except Exception as e:  # fallback: walk, leaving out ignored folders
+        print('git not available, walking folders instead:', e)
+        files = []
+        for dp, dn, fn in os.walk(BASE):
+            rel = os.path.relpath(dp, BASE).replace('\\', '/')
+            if rel.startswith(('.git', 'data/private')) or rel.startswith('data/midas_') and rel.count('/') >= 1 and not rel.endswith('.csv'):
+                dn[:] = []; continue
+            for f in fn:
+                files.append(f if rel == '.' else rel + '/' + f)
+    return sorted({f for f in files if os.path.isfile(os.path.join(BASE, f))})
+
+DESC = {
+    SUMMARIES: 'Year-by-year summaries of the 25 reports, with scan links (start here)',
+    'data/wanham_monthly_anomalies_1954_1978.csv': 'Monthly temperature, rainfall and sunshine symbols (\u22123 to +3) for 300 months',
+    'data/wanham_annual_totals_1966_1978.csv': 'Annual temperature, rainfall and sunshine as printed, with printed averages',
+    'data/wanham_prose_extremes_1954_1978.csv': 'Numbers and short labels taken from the reports (extremes and records); no report text',
+    'data/wanham_weather_1954_1978.json': 'The WANHM tables as structured JSON (numeric; no narrative text)',
+    'data/wanham_marlborough_deviations_1968_1977.csv': 'Annual deviations from the printed averages, 1968\u20131977',
+    'data/wanham_marlborough_rainfall_1969_1976.csv': 'Annual rainfall 1969\u20131976 as printed in the 1976 report',
+    'data/wanham_monthly_numeric_1976_1978.csv': 'Monthly figures printed in the 1976\u20131978 reports',
+    'charts/fig1_wanham_monthly_heatmap_1954_1978.png': 'Heatmap of the monthly symbols, 1954\u20131978',
+    'charts/fig2_wanham_validation_calibration.png': 'WANHM symbols checked against measured values',
+    'data/validation_analysis_results.json': 'Statistics from the check of WANHM symbols against measurements',
+    'README.md': 'Overview, key files and how to reproduce',
+    'WANHM_Weather_Records_Report.md': 'The full report: sources, methods, findings and caveats',
+    'METHODS.md': 'Methods in one place: sources, series rules, trend views, reproduction',
+    'DATA_DICTIONARY.md': 'Every data file and its columns',
+    'CHANGELOG.md': 'What changed and when',
+    'VERIFY_SAMPLES.md': 'Spot checks of values against the original sources',
+    'VERIFY_SAMPLES_auto.json': 'The same spot checks, machine-readable',
+    'CEDA_MIDAS_00891_Marlborough_Bug_Report.md': 'Report of three rainfall ingestion defects in MIDAS station 00891',
+    'marlborough_college_nhs_survey.md': 'Survey of the Marlborough College Natural History Society reports',
+    'PRE_PUBLISH_VERIFICATION.md': 'Checklist and record of the checks made before publication',
+    'LICENSE': 'MIT for code; CC BY 4.0 for our data and text; source licences noted',
+    'CITATION.cff': 'How to cite this archive',
+    'requirements.txt': 'Python packages used by the scripts',
+    '.gitignore': 'Files kept out of the repository',
+    'docs/.nojekyll': 'GitHub Pages setting',
+    'docs/index.html': 'This page (served by GitHub Pages)',
+    'web/marlborough_160yr_climate_explorer.html': 'Copy of this page',
+    'data/marlborough_master_1865_2025_annual.csv': 'Master annual series 1865\u20132025: temperature, rainfall, sources, HadCET and HadSEEP',
+    'data/marlborough_college_1865_1993_annual.csv': 'College-only annual series 1865\u20131993 (before HadUK-Grid)',
+    'data/marlborough_trends_summary.json': 'Linear trends, normals and method',
+    'data/marlborough_trend_views.json': 'Five trend views: breakpoint years, segment means, hinge, CO2 R\u00b2, fitted curves',
+    'data/haduk_grid_marlborough_1km_monthly_1961_2025.csv': 'Met Office HadUK-Grid monthly values for the College 1 km cell (OGL)',
+    'data/haduk_college_overlap_stats.json': 'Offsets that join HadUK-Grid to the College record (overlap 1961\u20131993)',
+    'data/lyneham_calibration_results.json': 'Calibration of RAF Lyneham against the College',
+    'data/marlborough_college_1865_1883.json': 'Victorian MCNHS tables as structured JSON',
+    'data/marlborough_college_1865_1883_annual.csv': 'Victorian annual values, 1865\u20131883',
+    'data/marlborough_college_1865_1883_monthly.csv': 'Victorian monthly values, 1865\u20131883',
+    'data/marlborough_college_1865_1883_validation.json': 'Internal checks on the Victorian tables',
+    'data/marlborough_college_nhs_survey.json': 'Index of the MCNHS reports surveyed',
+    'data/preston_phenology_1865_1873.csv': 'Preston flowering dates with matching College temperatures',
+    'data/preston_phenology_summary.json': 'Preston phenology: species slopes and the spring composite',
+    'data/midas_marlborough_annual_1875_1996.csv': 'Annual values derived from MIDAS 00891',
+    'data/midas_marlborough_monthly_1875_1996.csv': 'Monthly values derived from MIDAS 00891',
+    'data/midas_master_analysis_results.json': 'Numbers behind the MIDAS 1960 rainfall defect',
+    'data/midas_marlborough_rural_neighbour_annual.csv': 'College against six rural MIDAS neighbours, annual',
+    'data/midas_marlborough_fixed_effects_rural_1921_1996.csv': 'College against the rural composite, 1921\u20131996',
+    'data/midas_rural_neighbours_audit.json': 'Rural-neighbour audit results',
+    'data/mwr_marlborough_1884_1885_monthly.csv': 'Met Office Monthly Weather Report values, 1884\u20131885',
+    'data/mwr_marlborough_1905_1920_annual.csv': 'Met Office Monthly Weather Report annual values, 1905\u20131920',
+    'data/reference/co2_annual_1865_2025.csv': 'Annual CO2: Law Dome ice core to 1958, NOAA Mauna Loa from 1959',
+    'data/reference/hadcet_monthly.txt': 'Met Office HadCET monthly (OGL)',
+    'data/reference/HadEWP_monthly_totals.txt': 'Met Office HadUKP England and Wales rainfall (OGL)',
+    'data/reference/HadSEEP_monthly_totals.txt': 'Met Office HadUKP south-east England rainfall (OGL)',
+    'data/reference/HadSWEP_monthly_totals.txt': 'Met Office HadUKP south-west England rainfall (OGL)',
+    'data/reference/HadCEP_monthly_totals.txt': 'Met Office HadUKP central England rainfall (OGL)',
+    'data/reference/ghcn_lyneham_UKE00102158.csv': 'NOAA GHCN daily data for RAF Lyneham (public NOAA data)',
+    'data/reference/lyneham_monthly_1960_2026.csv': 'Monthly Lyneham series derived from GHCN',
+    'data/reference_midas_meta/rain_station-metadata.csv': 'MIDAS Open rainfall station metadata (OGL)',
+    'data/reference_midas_meta/temp_station-metadata.csv': 'MIDAS Open temperature station metadata (OGL)',
+    'charts/fig5_marlborough_1865_2025.png': 'Annual temperature and rainfall, 1865\u20132025',
+    'charts/fig6_preston_phenology_1865_1873.png': 'Preston flowering dates against temperature',
+    'charts/fig7_rural_uhi_homogenization_1921_1996.png': 'College against the rural composite',
+    'charts/fig8_marlborough_warming_rates.png': 'Warming rates for several periods',
+    'charts/fig9_marlborough_trend_views.png': 'Five trend views, each compared with HadCET',
+}
+
+SCRIPT_DESC = {
+    'scripts/archival_extraction/audit_extensions_1_2_3.py': 'Checks the Rainfall Rescue, MIDAS and Monthly Weather Report extensions (needs the raw MIDAS files)',
+    'scripts/archival_extraction/check_ia_mcnhs_and_fetch_preston.py': 'Lists the MCNHS volumes on the Internet Archive and fetches the Preston pages',
+    'scripts/archival_extraction/check_ia_remaining_years.py': 'Checks Internet Archive file lists for the remaining MCNHS volumes',
+    'scripts/archival_extraction/download_mwr_1884_1920.py': 'Downloads Monthly Weather Report page images, 1884\u20131920, from the Met Office library',
+    'scripts/archival_extraction/extract_mwr_1917_1918_and_1884_1886.py': 'Helper: renders Monthly Weather Report pages for 1884\u201386 and 1917\u201318 for transcription',
+    'scripts/archival_extraction/extract_mwr_annual_batch1.py': 'Helper: renders MWR annual-summary pages for transcription (batch 1)',
+    'scripts/archival_extraction/extract_mwr_annual_batch2.py': 'Helper: renders MWR annual-summary pages for transcription (batch 2)',
+    'scripts/archival_extraction/find_mwr_marlborough_pages.py': 'Helper: thumbnails to find the Marlborough page in each MWR annual summary',
+    'scripts/archival_extraction/map_preston_and_ia_search.py': 'Maps Preston\u2019s pages in the MCNHS report and searches the Internet Archive text',
+    'scripts/archival_extraction/probe_ia_mcnhs_contents.py': 'Probes the contents of the MCNHS volumes on the Internet Archive',
+    'scripts/analyze_preston_phenology.py': 'Preston\u2019s flowering dates against College temperature: builds the phenology CSV and summary',
+    'scripts/analyze_rural_neighbours.py': 'Six rural MIDAS neighbours: fixed-effects comparison with the College (needs the raw MIDAS files)',
+    'scripts/audit_midas_rain_forensic.py': 'Compares MIDAS rainfall with the Ten-Year Sheets month by month (finds the three defects)',
+    'scripts/audit_mildenhall_calibration.py': 'Calibrates the Marlborough\u2013Mildenhall gauge against the College (ratio 1.0476)',
+    'scripts/build_datasets.py': 'Builds the WANHM datasets from the transcribed reports (those inputs are held locally, not in the repository)',
+    'scripts/fetch_reference_hadobs.py': 'Downloads the Met Office HadCET and HadUKP reference series',
+    'scripts/generate_charts.py': 'Draws figures 1 and 2 (WANHM heatmap and validation)',
+    'scripts/plot_fig6_preston_phenology.py': 'Draws figure 6 (Preston phenology)',
+    'scripts/plot_fig7_rural_uhi.py': 'Draws figure 7 (College against the rural composite)',
+    'scripts/validate_datasets.py': 'Consistency checks across the data files and summaries',
+    'scripts/build_interactive_web_explorer.py': 'Builds this page (docs/index.html and web/)',
+}
+
+def py_desc(p):
+    try:
+        d = ast.get_docstring(ast.parse(open(os.path.join(BASE, p), encoding='utf-8').read()))
+        if d:
+            first = ' '.join(d.strip().split('\n\n')[0].split())
+            first = re.sub(r'^[\w./]+\.py\s*[\u2014\-:]+\s*', '', first)
+            return (first[:150] + '\u2026') if len(first) > 150 else first
+    except Exception:
+        pass
+    return 'Script'
+
+def desc_of(p):
+    if p in DESC: return DESC[p]
+    if p.startswith('data/reference/rainfall_rescue/'): return 'Rainfall Rescue transcription (CC BY 4.0), Ten-Year Sheet'
+    if p.startswith('data/reference_midas_meta/capabilities/'): return 'MIDAS Open capability file for one station (OGL)'
+    if p in SCRIPT_DESC: return SCRIPT_DESC[p]
+    if p.endswith('.py'): return py_desc(p)
+    return ''
+
+def group_of(p):
+    n = os.path.basename(p)
+    if p.startswith('articles/') or n.startswith('wanham') or p in ('charts/fig1_wanham_monthly_heatmap_1954_1978.png', 'charts/fig2_wanham_validation_calibration.png', 'data/validation_analysis_results.json'): return 'wan'
+    if p in ('LICENSE', 'CITATION.cff'): return 'lic'
+    if p.endswith('.md') and '/' not in p or p == 'VERIFY_SAMPLES_auto.json': return 'doc'
+    if p.startswith('charts/'): return 'chart'
+    if p.startswith('scripts/'): return 'script'
+    if p.startswith('data/reference/rainfall_rescue/'): return 'rr'
+    if p.startswith('data/reference_midas_meta/'): return 'meta'
+    if p.startswith('data/reference/'): return 'ref'
+    if p.startswith(('docs/', 'web/')) or p in ('requirements.txt', '.gitignore'): return 'site'
+    if n.startswith(('marlborough_master', 'marlborough_college_1865_1993', 'marlborough_trend', 'haduk_', 'lyneham_')): return 'series'
+    if n.startswith(('marlborough_college_1865_1883', 'marlborough_college_nhs', 'preston_')): return 'vic'
+    if n.startswith(('midas_', 'mwr_')): return 'midas'
+    return 'other'
+
+GROUPS = [
+    ('wan', 'WANHM weather reports, 1954\u20131978 (key source)', 'Summaries, data tables and charts for the 25 annual reports.', True),
+    ('doc', 'Reports, methods and documentation', '', True),
+    ('lic', 'Licence and citation', '', True),
+    ('series', 'The Marlborough series, 1865\u20132025, and trends', 'The assembled annual series, trend results and the HadUK-Grid join.', True),
+    ('chart', 'Charts', 'Static figures (PNG).', True),
+    ('vic', 'Victorian records and Preston\u2019s phenology (1865\u20131883)', '', True),
+    ('midas', 'MIDAS, Monthly Weather Reports and rural neighbours', 'Derived tables only. The raw MIDAS daily files are not redistributed; the downloaders fetch them.', True),
+    ('script', 'Scripts', 'Everything needed to rebuild the derived files. Downloaders fetch from CEDA, the Internet Archive and Rainfall Rescue themselves.', True),
+    ('ref', 'Reference data (third-party, open-licensed)', 'Met Office HadCET and HadUKP (OGL v3), NOAA GHCN Lyneham, annual CO2 (Law Dome and NOAA Mauna Loa).', True),
+    ('rr', 'Rainfall Rescue transcriptions (CC BY 4.0)', 'Hawkins et al. (2022), Marlborough College and Marlborough Mildenhall Ten-Year Sheets.', False),
+    ('meta', 'MIDAS Open station metadata (OGL v3)', 'Station lists and per-station capability files used to choose the rural neighbours.', False),
+    ('site', 'This page and housekeeping', '', True),
+    ('other', 'Other files', '', True),
+]
+
+def _sz(n):
+    return f'{n/1024:.0f} KB' if n < 1024 * 1024 else f'{n/1048576:.1f} MB'
+
+_files = public_files()
+_by = {}
+for p in _files:
+    _by.setdefault(group_of(p), []).append(p)
+_parts = []
+for key, title, intro, openit in GROUPS:
+    fl = _by.get(key, [])
+    if not fl: continue
+    items = ''.join(
+        f'<li><a href="{GH}{p}">{p}</a> <span class="sz">{_sz(os.path.getsize(os.path.join(BASE, p)))}</span>'
+        + (f' \u2014 {desc_of(p)}' if desc_of(p) else '') + '</li>' for p in fl)
+    _parts.append(f'<details class="cg"{" open" if openit else ""}><summary><strong>{title}</strong> <span class="sz">{len(fl)} file{"s" if len(fl)!=1 else ""}</span></summary>'
+                  + (f'<p class="cg-intro">{intro}</p>' if intro else '') + f'<ul>{items}</ul></details>')
+CONTENTS_HTML = '\n'.join(_parts)
+N_FILES = len(_files)
+N_BYTES = sum(os.path.getsize(os.path.join(BASE, p)) for p in _files)
+
+HTML = r"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>A Wiltshire Weather Archive</title>
+<style>
+  :root {
+    --bg: #faf8f4;
+    --surface: #ffffff;
+    --ink: #1b2430;
+    --muted: #5a6577;
+    --border: #e2dcd2;
+    --navy: #1b4965;
+    --plum: #7b2cbf;
+    --teal: #0a9396;
+    --amber: #ca6702;
+    --crimson: #9b2226;
+    --sage: #2d6a4f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.55;
+  }
+  header {
+    background: linear-gradient(135deg, #16384f 0%, #1b4965 55%, #245f73 100%);
+    color: #fff;
+    padding: 2.2rem 1.5rem 1.8rem;
+    border-bottom: 4px solid var(--amber);
+  }
+  .wrap { max-width: 1200px; margin: 0 auto; }
+  header .kicker {
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.76rem;
+    color: #f4d58d;
+    font-weight: 700;
+    margin-bottom: 0.45rem;
+  }
+  header h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.6rem, 3vw, 2.35rem);
+    margin: 0 0 0.6rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  header p.subtitle {
+    max-width: 880px;
+    margin: 0;
+    color: #dbe8f0;
+    font-size: 0.98rem;
+  }
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 0.85rem;
+    margin: -1.1rem auto 1.4rem;
+    padding: 0 1.5rem;
+    max-width: 1200px;
+  }
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+    box-shadow: 0 4px 14px rgba(27,36,48,0.06);
+  }
+  .kpi .lbl { font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+  .kpi .val { font-size: 1.45rem; font-weight: 800; color: var(--navy); margin: 0.15rem 0; font-variant-numeric: tabular-nums; }
+  .kpi .sub { font-size: 0.78rem; color: var(--muted); }
+  nav.tabs {
+    max-width: 1200px;
+    margin: 0 auto 1.2rem;
+    padding: 0 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  nav.tabs button {
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    padding: 0.7rem 1.05rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  nav.tabs button:hover { color: var(--navy); }
+  nav.tabs button.active {
+    color: var(--navy);
+    border-bottom-color: var(--amber);
+    background: rgba(255,255,255,0.65);
+  }
+  main { max-width: 1200px; margin: 0 auto 3rem; padding: 0 1.5rem; }
+  section.panel { display: none; }
+  section.panel.active { display: block; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem 1.4rem;
+    margin-bottom: 1.2rem;
+    box-shadow: 0 2px 8px rgba(27,36,48,0.04);
+  }
+  .card h2 {
+    font-family: Georgia, serif;
+    font-size: 1.25rem;
+    margin: 0 0 0.35rem;
+    color: var(--navy);
+  }
+  .card p.desc { margin: 0 0 1rem; color: var(--muted); font-size: 0.9rem; }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding: 0.7rem 0.9rem;
+    background: #f5f2ec;
+    border-radius: 8px;
+    font-size: 0.85rem;
+  }
+  .controls button.pill {
+    border: 1px solid #cfc6b8;
+    background: #fff;
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 0.32rem 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .controls button.pill.active, .controls button.pill:hover {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+  .controls label { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 600; color: var(--ink); }
+  .controls select, .controls input[type="number"] {
+    padding: 0.28rem 0.45rem;
+    border: 1px solid #cfc6b8;
+    border-radius: 6px;
+    font-size: 0.83rem;
+    background: #fff;
+  }
+  .live-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 0.65rem;
+    margin-bottom: 1rem;
+  }
+  .stat-box {
+    background: #f8f6f2;
+    border-left: 3px solid var(--navy);
+    padding: 0.55rem 0.75rem;
+    border-radius: 4px;
+  }
+  .stat-box .s-lbl { font-size: 0.72rem; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .stat-box .s-val { font-size: 1.08rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+  svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
+  .tooltip {
+    position: fixed;
+    pointer-events: none;
+    background: rgba(20, 32, 46, 0.95);
+    color: #fff;
+    padding: 0.65rem 0.85rem;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    max-width: 310px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    opacity: 0;
+    transition: opacity 0.1s;
+    z-index: 999;
+    line-height: 1.45;
+  }
+  .legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.95rem;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 0.55rem;
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 0.35rem; }
+  .swatch { width: 11px; height: 11px; border-radius: 2px; display: inline-block; }
+  /* Heatmap */
+  .hm-grid { overflow-x: auto; }
+  table.hm { border-collapse: collapse; width: 100%; min-width: 680px; font-size: 0.78rem; }
+  table.hm th { padding: 0.35rem 0.3rem; color: var(--muted); font-weight: 700; text-align: center; }
+  table.hm td.yr { font-weight: 700; color: var(--navy); padding: 0.25rem 0.45rem; white-space: nowrap; }
+  table.hm td.cell {
+    text-align: center;
+    padding: 0.3rem 0.15rem;
+    border: 1px solid #fff;
+    cursor: pointer;
+    font-weight: 700;
+    border-radius: 3px;
+  }
+  table.hm td.cell:hover { outline: 2px solid var(--ink); z-index: 2; position: relative; }
+  .detail-box {
+    margin-top: 1rem;
+    background: #f5f2ec;
+    border-left: 4px solid var(--amber);
+    padding: 0.9rem 1.1rem;
+    border-radius: 6px;
+    font-size: 0.88rem;
+  }
+  .detail-box h3 { margin: 0 0 0.35rem; font-family: Georgia, serif; color: var(--navy); font-size: 1.05rem; }
+  /* Tables */
+  table.data { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+  table.data th, table.data td { padding: 0.5rem 0.65rem; border-bottom: 1px solid var(--border); text-align: left; }
+  table.data th { background: #f5f2ec; color: var(--navy); font-weight: 700; }
+  table.data tr:hover td { background: #faf8f3; }
+  .num { text-align: right !important; font-variant-numeric: tabular-nums; }
+  .badge { display: inline-block; padding: 0.12rem 0.45rem; border-radius: 4px; font-size: 0.73rem; font-weight: 700; }
+  .b-red { background: #fde8e8; color: #9b2226; }
+  .b-green { background: #e3f5ec; color: #2d6a4f; }
+  .dl-row { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 0.7rem; }
+  .btn-dl {
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    padding: 0.55rem 1rem;
+    border-radius: 7px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-dl:hover { background: #123347; }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.8rem;
+    padding: 1.5rem 1rem 2.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Hero and contents */
+  header.hero { padding: 2.6rem 1.5rem 2.2rem; }
+  header.hero h1 { font-size: clamp(1.9rem, 4vw, 2.9rem); margin-bottom: 0.35rem; }
+  header.hero p.subtitle {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.2rem, 2.2vw, 1.65rem);
+    color: #f4d58d;
+    margin: 0 0 1.15rem;
+    font-weight: 400;
+    line-height: 1.3;
+  }
+  header.hero .leads {
+    line-height: 1.75;
+  }
+  header.hero p.lead,
+  header.hero p.lead2 {
+    max-width: 54rem;
+    margin: 0 0 0.9rem;
+    color: #eaf2f7;
+    font-size: 1.05rem;
+    font-weight: 400;
+    font-style: normal;
+    font-family: inherit;
+    line-height: 1.75;
+  }
+  header.hero p.lead em,
+  header.hero p.lead strong,
+  header.hero p.lead i,
+  header.hero p.lead b,
+  header.hero p.lead2 em,
+  header.hero p.lead2 strong,
+  header.hero p.lead2 i,
+  header.hero p.lead2 b {
+    font-size: 1em;
+    font-family: inherit;
+    line-height: inherit;
+  }
+  header.hero p.lead + p.lead { margin-top: 0; }
+  @media (min-width: 900px) {
+    header.hero .leads { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2.25rem; align-items: start; }
+    header.hero .leads p.lead,
+    header.hero .leads p.lead2 { max-width: none; margin: 0; line-height: 1.75; }
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+  a.btn-hero { display: inline-block; padding: 0.7rem 1.25rem; border-radius: 8px; font-weight: 700; font-size: 0.98rem; text-decoration: none; background: #f4d58d; color: #16384f; border: 2px solid #f4d58d; }
+  a.btn-hero:hover { background: #fff; border-color: #fff; }
+  a.btn-hero.alt { background: transparent; color: #fff; border-color: rgba(255,255,255,0.6); }
+  a.btn-hero.alt:hover { background: rgba(255,255,255,0.14); }
+  .tabs-label { max-width: 1200px; margin: 0 auto 0.3rem; padding: 0 1.5rem; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
+  .kpi-strip.inner { margin: 0 0 1.2rem; padding: 0; }
+  .contents { max-width: 1200px; margin: 0 auto 2.5rem; padding: 0 1.5rem; }
+  .contents h2 { font-family: Georgia, serif; color: var(--navy); margin: 0 0 0.3rem; }
+  details.cg { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 0.7rem 1.1rem; margin-bottom: 0.7rem; }
+  details.cg summary { cursor: pointer; color: var(--navy); }
+  details.cg ul { margin: 0.5rem 0 0.2rem; padding-left: 1.1rem; font-size: 0.86rem; }
+  details.cg li { margin: 0.18rem 0; }
+  details.cg li a { word-break: break-all; }
+  .cg-intro { margin: 0.4rem 0 0; color: var(--muted); font-size: 0.86rem; }
+  .sz { color: var(--muted); font-size: 0.76rem; font-weight: 400; }
+  .tv-wrap { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 0.8rem; }
+  .tv-wrap.with-sc { grid-template-columns: 1.5fr 1fr; align-items: start; }
+  #tvNote p { margin: 0.35rem 0; }
+  #tvNote .lim { color: #6b4a10; }
+  details.tv-cmp { margin-top: 0.8rem; font-size: 0.86rem; }
+  details.tv-cmp summary { cursor: pointer; font-weight: 700; color: var(--navy); }
+
+  /* Layout polish */
+  .wrap, .kpi-strip, nav.tabs, main, .contents, footer .wrap { max-width: 1120px; }
+  header.hero { padding: 1.6rem 1.5rem 1.7rem; }
+  #series h2 { margin-bottom: 0.2rem; }
+  #series p.desc { margin-bottom: 0.7rem; }
+  #series .controls { padding: 0.5rem 0.7rem; margin-bottom: 0.7rem; }
+  #series .live-stats { margin-bottom: 0.55rem; }
+  @media (min-width: 1100px) {
+    .kpi-strip { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  }
+  .kpi-strip { margin: -1.15rem auto 0; position: relative; z-index: 2; }
+  .kpi-strip.inner { margin: 0 0 1.15rem; padding: 0; }
+  main { margin-top: 1.25rem; }
+  .chart-frame {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.35rem 0.15rem 0.15rem;
+    margin: 0.15rem 0 0.2rem;
+    overflow-x: auto;
+  }
+  svg.chart { max-width: 100%; }
+  #svgTemp { min-height: 280px; }
+  #svgRain { min-height: 220px; }
+  @media (max-width: 700px) {
+    #svgTemp, #svgRain { min-width: 680px; min-height: 0; }
+  }
+  .tabs-label { max-width: 1120px; margin: 1.6rem auto 0.25rem; padding: 0 1.5rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
+  .contents { max-width: 1120px; margin: 0 auto 2.5rem; padding: 0 1.5rem; }
+  .contents h2 { font-family: Georgia, serif; color: var(--navy); margin: 0 0 0.3rem; }
+  .contents > p.desc { margin: 0 0 1rem; color: var(--muted); font-size: 0.9rem; }
+  footer { text-align: left; }
+  footer .wrap { margin: 0 auto; max-width: 1120px; }
+  .hm-grid { -webkit-overflow-scrolling: touch; }
+  table.data { font-variant-numeric: tabular-nums; }
+  @media (min-width: 900px) {
+    #svgTemp { min-height: 360px; }
+    #svgRain { min-height: 270px; }
+  }
+  @media (max-width: 700px) {
+    header.hero { padding: 1.5rem 1.1rem 1.8rem; }
+    header.hero h1 { font-size: 1.75rem; }
+    header.hero p.subtitle { font-size: 1.15rem; margin-bottom: 0.85rem; }
+    header.hero p.lead, header.hero p.lead2 { font-size: 1.05rem; max-width: none; }
+    .hero-actions { gap: 0.5rem; }
+    a.btn-hero { padding: 0.55rem 0.9rem; font-size: 0.9rem; }
+    .kpi-strip { margin: 0.85rem auto 0; padding: 0 1.1rem; grid-template-columns: 1fr 1fr; gap: 0.55rem; }
+    .kpi { padding: 0.7rem 0.75rem; }
+    .kpi .val { font-size: 1.15rem; }
+    main, .contents, nav.tabs, .tabs-label, footer .wrap { padding-left: 1.1rem; padding-right: 1.1rem; }
+    main { margin-top: 0.9rem; }
+    .card { padding: 1rem 0.95rem; }
+    .controls { font-size: 0.8rem; padding: 0.55rem 0.6rem; }
+    .live-stats { grid-template-columns: 1fr 1fr; }
+    #svgTemp { min-height: 230px; }
+    #svgRain { min-height: 180px; }
+    .tv-wrap.with-sc { grid-template-columns: 1fr; }
+    .legend-row { font-size: 0.72rem; gap: 0.45rem 0.7rem; }
+    table.data { font-size: 0.78rem; }
+    table.data th, table.data td { padding: 0.4rem 0.45rem; }
+    #prestonGrid { display: block !important; }
+    #prestonGrid svg { margin-bottom: 0.8rem; }
+    .tabs-label { margin-top: 1.2rem; }
+    footer { padding: 1.2rem 0 2rem; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>A Wiltshire Weather Archive</h1>
+    <p class="subtitle">Marlborough, 1865–__LAST__</p>
+    <div class="leads">
+    <p class="lead">This page brings together the Marlborough weather record from several archives: the Marlborough College observations, held as Met Office MIDAS Open at CEDA; the Met Office <em>Monthly Weather Report</em>; the Met Office Ten Year Rainfall Sheets, via <em>Rainfall Rescue</em>; Met Office HadUK-Grid; neighbouring rural stations and RAF Lyneham; Central England Temperature (HadCET); and the Victorian <em>Report of the Marlborough College Natural History Society</em>, from Internet Archive scans.</p>
+    <p class="lead">The key source, and the one not previously brought together, is the set of 25 annual weather reports printed in the <em>Wiltshire Archaeological and Natural History Magazine</em> (WANHM) for 1954–1978, written for the Wiltshire Archaeological and Natural History Society (WANHS) by <strong>R. A. U. Jennings</strong> (1954–1965) and <strong>T. E. Rogers</strong> (1966–1978). They were read from the Internet Archive page scans. Each sets the year against the average and describes it month by month, including the freeze of early 1963 and the drought of 1976. Year-by-year summaries, with links to the scans, are below; the scans are the authority.</p>
+    </div>
+    <div class="hero-actions">
+      <a class="btn-hero" href="__GH__articles/wanham_weather_1954_1978_summaries.md">Read the year-by-year summaries</a>
+      <a class="btn-hero alt" href="#wanham-years">Go to the page scans</a>
+      <a class="btn-hero alt" href="#contents">All files in this repository (__NFILES__)</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- 160-year series: visible on first load, not behind a tab -->
+  <section id="tab-explorer" class="series">
+    <div class="card" id="series">
+      <h2>Marlborough annual temperature, 1865–__LAST__</h2>
+      <p class="desc">Hover a point for its source and value. Choose a period, or a trend view (the default is the smooth curve and 30-year mean).</p>
+      <div class="controls">
+        <button class="pill active" data-range="1865,__LAST__">All years (1865–__LAST__)</button>
+        <button class="pill" data-range="1865,1885">Preston Victorian (1865–1885)</button>
+        <button class="pill" data-range="1905,1920">Edwardian &amp; WWI (1905–1920)</button>
+        <button class="pill" data-range="1954,1978">WANHM Era (1954–1978)</button>
+        <button class="pill" data-range="1994,__LAST__">HadUK-Grid years (1994–__LAST__)</button>
+        
+        <label>From <input id="yrStart" type="number" min="1865" max="__LASTM1__" value="1865" style="width:68px"></label>
+        <label>To <input id="yrEnd" type="number" min="1866" max="__LAST__" value="__LAST__" style="width:68px"></label>
+        <label><input id="chkWmo30" type="checkbox" checked> 30-Yr WMO Normal</label>
+        <label><input id="chkHadCET" type="checkbox" checked> HadCET (shifted by the mean difference)</label>
+        <label>Trend view
+          <select id="trendView">
+            <option value="linear">a. Single straight line</option>
+            <option value="smooth" selected>b. Smooth curve (LOESS, 30-year mean)</option>
+            <option value="steps">c. Step changes (flat segments)</option>
+            <option value="hinge">d. Hinge (two lines, one bend)</option>
+            <option value="co2">e. CO₂ overlay (R²)</option>
+            <option value="none">None</option>
+          </select>
+        </label>
+        <label><input id="chkTvCet" type="checkbox"> Same view for HadCET</label>
+      </div>
+      <div class="live-stats" id="liveStats"></div>
+      <div class="chart-frame"><svg id="svgTemp" class="chart" viewBox="0 0 1120 330" role="img" aria-label="Marlborough annual mean temperature, 1865 to __LAST__"></svg></div>
+      <div class="legend-row">
+        <span class="legend-item"><span class="swatch" style="background:#1b4965"></span>1865–1883 Victorian MCNHS</span>
+        <span class="legend-item"><span class="swatch" style="background:#7b2cbf"></span>1884–85 &amp; 1905–20 Met Office MWR</span>
+        <span class="legend-item"><span class="swatch" style="background:#0a9396"></span>1889–1993 CEDA MIDAS + WANHM</span>
+        
+        <span class="legend-item"><span class="swatch" style="background:#16384f;height:4px"></span>30-Yr Trailing WMO Normal</span>
+        <span class="legend-item"><span class="swatch" style="background:#d1495b"></span>1994–__LAST__ Met Office HadUK-Grid, adjusted to Marlborough College</span>
+      </div>
+      <div class="tv-wrap" id="tvWrap">
+        <div id="tvNote" class="detail-box"></div>
+        <svg id="svgCo2Sc" class="chart" viewBox="0 0 360 270" style="display:none"></svg>
+      </div>
+      <details class="tv-cmp"><summary>How well does each view fit the same data?</summary><div id="tvCmp"></div></details>
+    </div>
+    <div class="kpi-strip inner">
+__KPI_HTML__
+    </div>
+    <div class="card">
+      <h2>Annual rainfall (__NR__ / __NYRS__ years, College-equivalent mm)</h2>
+      <p class="desc">Combines visually digitized MCNHS tables (1865–83), MWR (1884–85), Met Office Ten-Year Sheets via Rainfall Rescue (1886–1924), bug-corrected CEDA MIDAS, and WANHM (1967/68/78), then Met Office HadUK-Grid adjusted to Marlborough College (1994–__LAST__).</p>
+      <div class="chart-frame"><svg id="svgRain" class="chart" viewBox="0 0 1120 270" role="img" aria-label="Marlborough annual rainfall, 1865 to __LAST__"></svg></div>
+    </div>
+  </section>
+
+<div class="tabs-label">Sources in detail</div>
+<nav class="tabs">
+  <button class="active" data-tab="wanham">WANHM 1954–1978</button>
+  <button data-tab="preston">Preston 1865–1873</button>
+  <button data-tab="audit">MIDAS audit &amp; rural neighbours</button>
+</nav>
+
+  <!-- WANHM reports and heatmap -->
+  <section id="tab-wanham" class="panel active">
+    <div class="kpi-strip inner">
+      <div class="kpi"><div class="lbl">WANHM reports</div><div class="val">25</div><div class="sub">1954–1978, vols __VOLLO__–__VOLHI__ · Jennings and Rogers</div></div>
+      <div class="kpi"><div class="lbl">Months tabulated</div><div class="val">300</div><div class="sub">temperature, rainfall and sunshine symbols</div></div>
+      <div class="kpi"><div class="lbl">Page scans linked</div><div class="val">25</div><div class="sub">Internet Archive, exact first page of each report</div></div>
+    </div>
+    <div class="card" id="wanham-years">
+      <h2>The 25 reports, year by year</h2>
+      <p class="desc">Each summary is in our own words, with at most one short quotation. The scan link opens the Internet Archive page where the report begins. The 1954 report is signed “Reginald Jennings”; the volume index gives R. A. U. Jennings.</p>
+      <table class="data">
+        <thead><tr><th>Year</th><th>Author</th><th>WANHM volume and pages</th><th>Our summary</th><th>Page scan</th></tr></thead>
+        <tbody>__WAN_TABLE__</tbody>
+      </table>
+      <p class="desc" style="margin-top:0.8rem">All summaries on one page: <a href="__GH__articles/wanham_weather_1954_1978_summaries.md">wanham_weather_1954_1978_summaries.md</a>. The monthly symbols are in <a href="__GH__data/wanham_monthly_anomalies_1954_1978.csv">wanham_monthly_anomalies_1954_1978.csv</a> and shown as the heatmap below.</p>
+    </div>
+    <div class="card">
+      <h2>The monthly record: WANHM heatmap (1954–1978, 300 months)</h2>
+      <p class="desc">Standardized from R. A. U. Jennings (1954–1965, with 1954–55 rainfall sign-reversal corrected and 1959/1962–65 column swaps aligned) and T. E. Rogers (1966–1978). Click any cell to read the contemporary monthly gloss and county highlights.</p>
+      <div class="controls">
+        <button class="pill active" data-var="t">Temperature (T)</button>
+        <button class="pill" data-var="r">Rainfall (R)</button>
+        <button class="pill" data-var="s">Sunshine (S)</button>
+        <span style="margin-left:auto;color:var(--muted);font-size:0.8rem">Scale: <strong>---</strong> (−3 extreme low) · <strong>O</strong> (average) · <strong>+++</strong> (+3 extreme high)</span>
+      </div>
+      <div class="hm-grid" id="hmWrap"></div>
+      <div class="detail-box" id="wanDetail">
+        <h3>Click any month cell above to inspect archival details</h3>
+        <p style="margin:0;color:var(--muted)">Try <strong>Jan 1963</strong> (Big Freeze, −3), <strong>Oct 1960</strong> (historic deluge, +3), <strong>Jul 1976</strong> (Great Drought &amp; dry River Kennet, +3 Temp / −3 Rain), or <strong>Oct 1969</strong> (driest October since 1865).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: PRESTON PHENOLOGY -->
+  <section id="tab-preston" class="panel">
+    <div class="card">
+      <h2>Rev. T. A. Preston's Victorian Phenology Explorer (Marlborough College, 1865–1873)</h2>
+      <p class="desc">Visually transcribed from <em>MCNHS Report No. 18</em> (Christmas 1873, pp. 96–160), where Preston hand-calculated nearly twenty million figures across 123 species. Select any species or the 10-species spring composite to explore its biological thermal response.</p>
+      <div class="controls">
+        <label>Select Species:
+          <select id="spSelect"></select>
+        </label>
+        <span id="spMeta" style="color:var(--muted);font-size:0.83rem"></span>
+      </div>
+      <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:1.2rem;align-items:start" id="prestonGrid">
+        <svg id="svgPreston" class="chart" viewBox="0 0 640 370"></svg>
+        <div style="overflow-x:auto">
+          <table class="data" id="tblPreston"></table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: MIDAS AUDIT & OPEN DATA -->
+  <section id="tab-audit" class="panel">
+    <div class="card">
+      <h2>Forensic Audit of Met Office CEDA MIDAS Open (<code>00891_marlborough</code>, dv-202607)</h2>
+      <p class="desc">Comparing all 514 overlapping months (1889–1960) of MIDAS <code>uk-daily-rain-obs</code> (using standard Met Office <code>ob_date − 1 day</code> rainfall-day attribution, MAE = 0.51 mm) against the official Met Office National Meteorological Archive Ten-Year Sheets (Station 1530, <code>SU185686</code>) revealed <strong>three unflagged archival ingestion defects</strong>, all carrying passing QC flags (<code>prcp_amt_q ∈ {0, 10000}</code>):</p>
+      <table class="data">
+        <thead>
+          <tr><th>Defect / Period</th><th>Affected MIDAS File</th><th class="num">MIDAS Stored</th><th class="num">Official Ten-Year Sheet</th><th class="num">Ratio</th><th>Root Cause &amp; Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>A. Full Year 1960</strong><br><span style="color:var(--muted);font-size:0.77rem">10/12 months exact to 4 sig. figs</span></td><td><code>..._00891_marlborough_qcv-1_1960.csv</code></td><td class="num"><strong>438.8 mm</strong></td><td class="num">43.71 in (<strong>1,110.2 mm</strong>)</td><td class="num"><code>0.3952</code></td><td><span class="badge b-red">Omitted ×2.54 (10×in as mm)</span></td></tr>
+          <tr><td><strong>B. August 1932</strong><br><span style="color:var(--muted);font-size:0.77rem">All 31 days QC=0</span></td><td><code>..._00891_marlborough_qcv-1_1932.csv</code></td><td class="num"><strong>26.2 mm</strong></td><td class="num">2.62 in (<strong>66.5 mm</strong>)</td><td class="num"><code>0.3937</code></td><td><span class="badge b-red">Omitted ×2.54 (exact 1/2.54)</span></td></tr>
+          <tr><td><strong>C. June 1951</strong><br><span style="color:var(--muted);font-size:0.77rem">All 30 days = 0.0, QC=0</span></td><td><code>..._00891_marlborough_qcv-1_1951.csv</code></td><td class="num"><strong>0.0 mm</strong></td><td class="num">0.95 in (<strong>24.1 mm</strong>)</td><td class="num"><code>0.0000</code></td><td><span class="badge b-red">Unflagged 30-day zero-fill</span></td></tr>
+          <tr><td><strong>All other 500+ months (1889–1959)</strong></td><td>All other <code>qcv-1</code> files</td><td class="num">Matches TYS</td><td class="num">MAE = 0.51 mm</td><td class="num"><code>1.000</code></td><td><span class="badge b-green">Verified exact match</span></td></tr>
+        </tbody>
+      </table>
+      <p class="desc" style="margin-top:0.8rem"><strong>Corroboration from neighbouring MIDAS stations:</strong> Porton (<code>00892</code>, 32 km S) records <strong>1,107.4 mm</strong> and Larkhill (<code>00888</code>, 24 km S) records <strong>1,058.1 mm</strong> in 1960 (and <code>14.9 mm</code> in Jun 1951), confirming all three rainfall defects are isolated to <code>00891_marlborough</code>.</p>
+    </div>
+    <div class="card">
+      <h2>Six-Station Rural MIDAS Audit (1921–1996): Zero Urban Heat Island Drift</h2>
+      <p class="desc">Marlborough College compared against a composition-bias-free fixed-effects composite of six non-airfield rural MIDAS stations within 40 km: <strong>Larkhill</strong> (24 km, 132 m), <strong>Porton</strong> (32 km, 111 m), <strong>Lambourn</strong> (21 km, 192 m), <strong>Letcombe Regis</strong> (26 km, 107 m), <strong>Lacock</strong> (26 km, 49 m), and <strong>Leckford</strong> (38 km, 117 m).</p>
+      <table class="data">
+        <thead>
+          <tr><th>Audit Test (Marlborough − Reference)</th><th>Span (n)</th><th class="num">ΔTmin Drift</th><th class="num">ΔTmean Drift</th><th>Key Finding</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>vs. 6-Station Rural Composite</strong></td><td>1921–1993 (67 yr)</td><td class="num"><strong>+0.002 °C/dec</strong> (p=0.88)</td><td class="num">−0.024 °C/dec</td><td><span class="badge b-green">Zero UHI</span> · Valley cold pool (−0.54°C Tmin)</td></tr>
+          <tr><td><strong>vs. Open Salisbury Plain (Larkhill)</strong></td><td>1921–1979 (53 yr)</td><td class="num"><strong>+0.012 °C/dec</strong> (p=0.52)</td><td class="num">−0.040 °C/dec</td><td>Flat in all 4 seasons; −1.17°C SON nights</td></tr>
+          <tr><td><strong>1990–1993 College Tmax Step</strong></td><td>1959–1993 (31 yr)</td><td class="num">−0.53 °C mean</td><td class="num">+0.37 °C Tmax jump</td><td><span class="badge b-red">SNHT T=14.9 at 1990</span> (Lyneham remained flat)</td></tr>
+          <tr><td><strong>RAF Lyneham vs. Rural Composite</strong></td><td>1966–1988 (23 yr)</td><td class="num">—</td><td class="num">Zero 1984 step</td><td><span class="badge b-green">Vindicates pre-1984 datum</span> (+0.301°C/dec)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h2>Download Verified Open Datasets (CSV)</h2>
+      <p class="desc">All datasets below are visually verified from primary archival scans and embedded directly in this interactive page for one-click download and reuse.</p>
+      <div class="dl-row">
+        <button class="btn-dl" onclick="downloadCSV('master')">⬇ Master series (1865–__LAST__)</button>
+        <button class="btn-dl" onclick="downloadCSV('wanham')">⬇ WANHM Monthly Anomalies (1954–1978, 300 rows)</button>
+        <button class="btn-dl" onclick="downloadCSV('preston')">⬇ Preston Phenology (1865–1873, 14 species)</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section class="contents" id="contents">
+  <h2>Everything in this repository (__NFILES__ files, __NMB__ MB)</h2>
+  <p class="desc">Every public file is linked below, grouped by what it is. Links go to the files on GitHub. Not included: the verbatim WANHM report text (copyright; use the scans), the raw MIDAS daily files (fetch them with the downloaders in <code>scripts/</code>), and other people’s station data.</p>
+  __CONTENTS_HTML__
+</section>
+
+<div class="tooltip" id="tip"></div>
+
+<footer>
+  <div class="wrap">Compiled from <em>The Wiltshire Archaeological and Natural History Magazine</em> (1954–1978), <em>Marlborough College Natural History Society Reports</em> (1865–1883), Met Office <em>Monthly Weather Reports</em> (1884–1885, 1905–1920), Met Office Ten-Year Sheets / <em>Rainfall Rescue</em>, and Met Office CEDA MIDAS Open (<code>00891_marlborough</code>). Year-by-year summaries of the WANHM weather reports, with links to the page scans (see also the <a href="#contents">list of every file</a>): <a href="https://github.com/TimDaw37/marlborough-weather/blob/main/articles/wanham_weather_1954_1978_summaries.md">wanham_weather_1954_1978_summaries.md</a>. Data dictionary, methods and change log are in the same repository. The 1984–1996 overlap between Marlborough College (MIDAS 00891) and Eric Gilbert's Windrush Weather station agrees closely (monthly temperature r ≈ 0.997, rainfall r ≈ 0.975) and was used only as an independent check. Thanks to Eric Gilbert, https://www.windrushweather.co.uk/.
+  </div>
+</footer>
+
+<script>
+const DATA = __PAYLOAD_JSON__;
+const tip = document.getElementById('tip');
+function showTip(e, html) {
+  tip.innerHTML = html;
+  tip.style.opacity = 1;
+  const x = Math.min(window.innerWidth - 330, e.clientX + 14);
+  const y = Math.min(window.innerHeight - 140, e.clientY + 14);
+  tip.style.left = Math.max(8, x) + 'px';
+  tip.style.top = Math.max(8, y) + 'px';
+}
+function hideTip() { tip.style.opacity = 0; }
+
+// Tabs
+function showPanel(name) {
+  document.querySelectorAll('nav.tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+  document.querySelectorAll('section.panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + name));
+}
+document.querySelectorAll('nav.tabs button').forEach(btn => {
+  btn.addEventListener('click', () => showPanel(btn.dataset.tab));
+});
+document.querySelectorAll('a[href="#wanham-years"]').forEach(a => {
+  a.addEventListener('click', () => showPanel('wanham'));
+});
+
+// OLS Helper
+function ols(pts) {
+  const n = pts.length;
+  if (n < 3) return null;
+  let sx=0, sy=0, sxx=0, syy=0, sxy=0;
+  for (const [x,y] of pts) { sx+=x; sy+=y; }
+  const mx = sx/n, my = sy/n;
+  for (const [x,y] of pts) { sxx+=(x-mx)**2; syy+=(y-my)**2; sxy+=(x-mx)*(y-my); }
+  const m = sxy/sxx, b = my - m*mx;
+  const r = sxy / Math.sqrt(Math.max(1e-12, sxx*syy));
+  return { n, m, b, r, meanY: my };
+}
+
+function srcColor(src) {
+  if (!src) return '#999';
+  if (src.includes('HadUK')) return '#d1495b';
+  if (src.includes('NHS')) return '#1b4965';
+  if (src.includes('MWR') || src.includes('Rainfall Rescue') || src.includes('Ten-Year Sheet')) return '#7b2cbf';
+  return '#0a9396';
+}
+
+// =========================================================================
+// TAB 1: CLIMATE EXPLORER
+// =========================================================================
+
+// =========================================================================
+// TREND VIEWS (a\u2013e)
+// =========================================================================
+const TV = DATA.tv, TS = TV.series, TM = TV.marlborough, TC = TV.cet, OFF = TV.cet_offset_c;
+const sg2 = v => (v >= 0 ? '+' : '\u2212') + Math.abs(v).toFixed(2);
+function tvPoly(arr, y1, y2, xS, yS, off) {
+  const p = [];
+  for (let i = 0; i < TS.year.length; i++) {
+    const yr = TS.year[i];
+    if (yr < y1 || yr > y2 || arr[i] === null) continue;
+    p.push(xS(yr).toFixed(1) + ',' + yS(arr[i] + off).toFixed(1));
+  }
+  return p.join(' ');
+}
+function tvStep(arr, y1, y2, xS, yS, off) {
+  let d = '', prev = null;
+  for (let i = 0; i < TS.year.length; i++) {
+    const yr = TS.year[i];
+    if (yr < y1 || yr > y2 || arr[i] === null) continue;
+    const v = arr[i] + off;
+    if (prev === null) d += `M${xS(yr).toFixed(1)},${yS(v).toFixed(1)}`;
+    else if (Math.abs(v - prev) > 1e-9) d += `L${xS(yr - 0.5).toFixed(1)},${yS(prev).toFixed(1)}L${xS(yr - 0.5).toFixed(1)},${yS(v).toFixed(1)}`;
+    d += `L${xS(yr).toFixed(1)},${yS(v).toFixed(1)}`;
+    prev = v;
+  }
+  return d;
+}
+function drawTrendView(view, y1, y2, xS, yS, sub, tFit) {
+  const cmp = document.getElementById('chkTvCet').checked;
+  const RED = '#9b2226', GREY = '#6f7a86', F = TS.fits_marlborough, G = TS.fits_cet;
+  let h = '';
+  const band = (a, b, col) => { const x0 = xS(Math.max(y1, a)), x1 = xS(Math.min(y2, b)); return x1 > x0 ? `<rect x="${x0.toFixed(1)}" y="18" width="${(x1-x0).toFixed(1)}" height="276" fill="${col}" opacity="0.10"/>` : ''; };
+  if (view === 'linear') {
+    if (tFit) h += `<line x1="${xS(y1)}" y1="${yS(tFit.b + tFit.m*y1)}" x2="${xS(y2)}" y2="${yS(tFit.b + tFit.m*y2)}" stroke="${RED}" stroke-width="2.2" stroke-dasharray="6,4"/>`;
+    if (cmp) {
+      const f = ols(sub.filter(d => d.tp !== null && d.hc !== null).map(d => [d.y, d.hc]));
+      if (f) h += `<line x1="${xS(y1)}" y1="${yS(f.b + f.m*y1 + OFF)}" x2="${xS(y2)}" y2="${yS(f.b + f.m*y2 + OFF)}" stroke="${GREY}" stroke-width="2" stroke-dasharray="2,4"/>`;
+    }
+  } else if (view === 'smooth') {
+    h += `<polyline fill="none" stroke="#d1495b" stroke-width="2.8" points="${tvPoly(F.loess, y1, y2, xS, yS, 0)}"/>`;
+    h += `<polyline fill="none" stroke="#16384f" stroke-width="2.2" stroke-dasharray="2,3" points="${tvPoly(F.running30, y1, y2, xS, yS, 0)}"/>`;
+    if (cmp) h += `<polyline fill="none" stroke="${GREY}" stroke-width="2" stroke-dasharray="6,4" points="${tvPoly(G.loess, y1, y2, xS, yS, OFF)}"/>`;
+  } else if (view === 'steps') {
+    for (const b of TM.steps.breakpoints) if (b.range90) h += band(b.range90[0] - 0.5, b.range90[1] - 0.5, RED);
+    h += `<path fill="none" stroke="${RED}" stroke-width="2.8" d="${tvStep(F.steps, y1, y2, xS, yS, 0)}"/>`;
+    for (const b of TM.steps.breakpoints) { const bx = b.first_year_of_new_segment - 0.5; if (bx >= y1 && bx <= y2) h += `<line x1="${xS(bx)}" x2="${xS(bx)}" y1="18" y2="294" stroke="${RED}" stroke-dasharray="1,4" opacity="0.7"/>`; }
+    if (cmp) h += `<path fill="none" stroke="${GREY}" stroke-width="2" stroke-dasharray="6,4" d="${tvStep(G.steps, y1, y2, xS, yS, OFF)}"/>`;
+  } else if (view === 'hinge') {
+    h += band(TM.hinge.year_range90[0], TM.hinge.year_range90[1], RED);
+    h += `<polyline fill="none" stroke="${RED}" stroke-width="2.8" points="${tvPoly(F.hinge, y1, y2, xS, yS, 0)}"/>`;
+    if (TM.hinge.year >= y1 && TM.hinge.year <= y2) h += `<line x1="${xS(TM.hinge.year)}" x2="${xS(TM.hinge.year)}" y1="18" y2="294" stroke="${RED}" stroke-dasharray="1,4" opacity="0.7"/>`;
+    if (cmp) h += `<polyline fill="none" stroke="${GREY}" stroke-width="2" stroke-dasharray="6,4" points="${tvPoly(G.hinge, y1, y2, xS, yS, OFF)}"/>`;
+  } else if (view === 'co2') {
+    h += `<polyline fill="none" stroke="${RED}" stroke-width="2.6" points="${tvPoly(F.co2fit, y1, y2, xS, yS, 0)}"/>`;
+    if (cmp) h += `<polyline fill="none" stroke="${GREY}" stroke-width="2" stroke-dasharray="6,4" points="${tvPoly(G.co2fit, y1, y2, xS, yS, OFF)}"/>`;
+  }
+  return h;
+}
+function renderTvNotes(view) {
+  const note = document.getElementById('tvNote'), wrap = document.getElementById('tvWrap');
+  const sc = document.getElementById('svgCo2Sc'), cmpEl = document.getElementById('tvCmp');
+  const all = 'Fits shown on the chart use all years 1865\u20132025, whatever span is selected. Step changes and a smooth CO\u2082-driven rise can fit the same data about equally well (see the table below), so the shape of a fit does not prove what caused the change. HadCET is plotted shifted by ' + sg2(OFF) + ' \u00b0C, the mean Marlborough-minus-CET difference at the same years.';
+  const L = TM.linear, Lc = TC.linear, S = TM.smooth, H = TM.hinge, Hc = TC.hinge, C = TM.co2, Cc = TC.co2, ST = TM.steps, SC = TC.steps;
+  let t = '';
+  if (view === 'linear') {
+    t = `<p><strong>a. Single straight line.</strong> One line through every annual mean: <strong>${sg2(L.per_decade)} \u00b0C per decade</strong> (95% range ${sg2(L.ci95[0])} to ${sg2(L.ci95[1])}, widened for year-to-year persistence), about ${(L.per_decade*16).toFixed(1)} \u00b0C over the 160 years; R\u00b2 ${L.r2}. HadCET at the same years, same method: ${sg2(Lc.per_decade)} \u00b0C per decade. The line drawn follows the span selected above.</p>
+         <p class="lim"><strong>Limits.</strong> It assumes steady change. The points sit below the line early, and above it after about 1990, so the line understates recent warming and overstates early warming. Use it as a single headline number, not a description of the shape.</p>`;
+  } else if (view === 'smooth') {
+    t = `<p><strong>b. Smooth curve.</strong> The red curve is a LOESS fit (each point a straight-line fit to the nearest 30% of years); the dotted navy line is a centred 30-year running mean. LOESS runs from ${S.loess_first.toFixed(2)} \u00b0C in 1865 to ${S.loess_last.toFixed(2)} \u00b0C in 2025, rising ${sg2(S.last30_per_decade)} \u00b0C per decade over the last 30 years. It follows a slow rise to the 1970s and a steeper one after. R\u00b2 ${S.r2} (about ${S.edf} effective parameters).</p>
+         <p class="lim"><strong>Limits.</strong> The window length sets how bumpy the curve is. The ends are less reliable because there are fewer neighbouring years, and there is no uncertainty band. The 1886\u20131904 temperature gap is bridged, not measured.</p>`;
+  } else if (view === 'steps') {
+    const bp = ST.breakpoints.map(b => `<strong>${b.first_year_of_new_segment}</strong> (90% range ${b.range90[0]}\u2013${b.range90[1]}; jump ${sg2(b.jump)} \u00b0C)`).join('; ');
+    const seg = ST.segments.map(s => `${s.start}\u2013${s.end}: <strong>${s.mean.toFixed(2)} \u00b0C</strong> (\u00b1${s.se.toFixed(2)})`).join(' \u00b7 ');
+    const byk = Object.entries(ST.by_k).map(([k, v]) => `${k} break${k === '1' ? '' : 's'}: ${v.breakpoints.join(', ') || 'none'} (BIC ${v.bic})`).join('; ');
+    t = `<p><strong>c. Step changes (\u201cpunctuated\u201d view).</strong> Flat segments with sudden jumps, at breakpoints found by a least-squares search of every possible set of breaks (each segment at least ${ST.min_segment} observed years; the number of breaks chosen by BIC). It picks ${ST.k}: ${bp}. Segment means (\u00b1 standard error): ${seg}. R\u00b2 ${ST.r2}. Shaded bands are 90% bootstrap ranges for each breakpoint year.</p>
+         <p>HadCET at the same years picks ${SC.breakpoints.map(b => b.first_year_of_new_segment).join(' and ')}; with a minimum of 20 years, Marlborough picks ${ST.min20.breakpoints.join(' and ') || 'none'}.</p>
+         <p class="lim"><strong>Limits.</strong> The choice of the number of breaks is not clear-cut: ${byk}. A difference of a few BIC units is not decisive, and year-to-year persistence makes extra breaks look better than they are. The 1920 break is poorly located. The raw College series also has a station step near 1990 that the MIDAS audit tab flags (RAF Lyneham did not show it), and HadCET\u2019s matching jump comes a few years later (1994\u20131997), so the 1990 date is not purely climate. Years from 1994 are HadUK-Grid adjusted to the College.</p>`;
+  } else if (view === 'hinge') {
+    t = `<p><strong>d. Hinge (piecewise-linear).</strong> Two straight lines joined at one year, the year chosen by least squares (each side at least ${ST.min_segment} years): <strong>${H.year}</strong> (90% bootstrap range ${H.year_range90[0]}\u2013${H.year_range90[1]}). Before it the slope is ${sg2(H.slope_before_per_decade)} \u00b0C per decade (range ${sg2(H.slope_before_range90[0])} to ${sg2(H.slope_before_range90[1])}); after it ${sg2(H.slope_after_per_decade)} (range ${sg2(H.slope_after_range90[0])} to ${sg2(H.slope_after_range90[1])}). R\u00b2 ${H.r2}. HadCET: hinge at ${Hc.year}, ${sg2(Hc.slope_before_per_decade)} then ${sg2(Hc.slope_after_per_decade)}.</p>
+         <p class="lim"><strong>Limits.</strong> It assumes exactly one bend, and the bend is a modelling choice: a smooth acceleration would also fit. The bend year is only known to within about \u00b115 years. The College station step near 1990 is part of this record too.</p>`;
+  } else if (view === 'co2') {
+    t = `<p><strong>e. CO\u2082 overlay.</strong> The dashed grey line is atmospheric CO\u2082 (right-hand axis: Law Dome ice core to 1958, NOAA Mauna Loa from 1959). The red line is the best straight-line fit of annual temperature to ln(CO\u2082). <strong>R\u00b2 = ${C.r2}</strong> (r = ${C.r}) for Marlborough over ${TV.years_used} years; HadCET at the same years gives R\u00b2 ${Cc.r2}. Since 1961 alone: ${C.r2_1961_2025}. The fit implies ${sg2(C.per_doubling)} \u00b0C per doubling of CO\u2082 (95% range ${sg2(C.per_doubling_ci95[0])} to ${sg2(C.per_doubling_ci95[1])}).</p>
+         <p class="lim"><strong>Limits.</strong> Temperature and CO\u2082 both rise with time, so any rising trend would correlate with CO\u2082; a high R\u00b2 shows they move together, not why. The \u201cper doubling\u201d figure lumps in everything else that changed (other gases, aerosols, land use, station changes) and is a single site, not the global sensitivity. The ice-core part of the CO\u2082 series is smoothed to about decade resolution.</p>`;
+  } else {
+    t = '<p>No trend view selected.</p>';
+  }
+  note.innerHTML = t + (view !== 'none' ? `<p style="margin-top:0.6rem;font-size:0.82rem;color:var(--muted)">${all}</p>` : '');
+  // CO2 scatter
+  if (view === 'co2') {
+    wrap.classList.add('with-sc'); sc.style.display = 'block';
+    const W = 360, Hh = 270, pl = 44, pr = 10, pt = 22, pb = 40;
+    const xs = x => pl + (x - 0) / 0.45 * (W - pl - pr), ys = v => pt + (1 - (v - 7.2) / (11.2 - 7.2)) * (Hh - pt - pb);
+    let g = `<text x="${pl}" y="14" font-size="11" font-weight="700" fill="#1b4965">Temperature against ln(CO\u2082 / 280 ppm)</text>`;
+    for (let v = 8; v <= 11; v++) g += `<line x1="${pl}" x2="${W-pr}" y1="${ys(v)}" y2="${ys(v)}" stroke="#e6e2da" stroke-dasharray="3,3"/><text x="${pl-6}" y="${ys(v)+4}" text-anchor="end" font-size="10" fill="#5a6577">${v}\u00b0C</text>`;
+    for (let x = 0; x <= 0.4; x += 0.1) g += `<text x="${xs(x)}" y="${Hh-22}" text-anchor="middle" font-size="10" fill="#5a6577">${x.toFixed(1)}</text>`;
+    g += `<text x="${(pl+W-pr)/2}" y="${Hh-6}" text-anchor="middle" font-size="10" fill="#5a6577">ln(CO\u2082 / 280)  (0.1 \u2248 +10% CO\u2082; colour: blue 1865 \u2192 red 2025)</text>`;
+    for (let i = 0; i < TS.year.length; i++) {
+      if (TS.marlborough[i] === null) continue;
+      const lx = Math.log(TS.co2_ppm[i] / 280), hue = 220 - 220 * (TS.year[i] - 1865) / 160;
+      g += `<circle cx="${xs(lx).toFixed(1)}" cy="${ys(TS.marlborough[i]).toFixed(1)}" r="3" fill="hsl(${hue},70%,46%)" opacity="0.85"/>`;
+    }
+    const lo = 0.02, hi = 0.43, fy = x => C.intercept_at_mean + C.slope_per_unit_ln * (x - C.mean_ln);
+    g += `<line x1="${xs(lo)}" y1="${ys(fy(lo))}" x2="${xs(hi)}" y2="${ys(fy(hi))}" stroke="#9b2226" stroke-width="2.2"/>`;
+    g += `<text x="${pl+8}" y="${pt+16}" font-size="13" font-weight="800" fill="#9b2226">R\u00b2 = ${C.r2}</text><text x="${pl+8}" y="${pt+31}" font-size="10.5" fill="#5a6577">HadCET, same years: ${Cc.r2}</text>`;
+    sc.innerHTML = g;
+  } else { wrap.classList.remove('with-sc'); sc.style.display = 'none'; sc.innerHTML = ''; }
+  // comparison table
+  const rows = TM.comparison.map((m, i) => `<tr><td>${m.model}</td><td class="num">${m.r2.toFixed(3)}</td><td class="num">${TC.comparison[i].r2.toFixed(3)}</td><td class="num">${m.rmse.toFixed(2)}</td><td class="num">${m.params}</td><td class="num">${m.bic}</td></tr>`).join('');
+  cmpEl.innerHTML = `<table class="data"><thead><tr><th>View</th><th class="num">R\u00b2 Marlborough</th><th class="num">R\u00b2 HadCET</th><th class="num">Typical error (\u00b0C)</th><th class="num">Free parameters</th><th class="num">BIC (lower = better)</th></tr></thead><tbody>${rows}</tbody></table>
+    <p style="color:var(--muted);margin:0.5rem 0 0">More flexible views fit better by construction; BIC charges for the extra parameters. The straight line is clearly worse than the others, but the others are close to each other, and with year-to-year persistence differences of a few BIC units are not decisive. ${TV.years_used} years used (years without a Marlborough value are skipped). Method: <a href="__GH__METHODS.md">METHODS.md</a>; results: <a href="__GH__data/marlborough_trend_views.json">marlborough_trend_views.json</a>; figure: <a href="__GH__charts/fig9_marlborough_trend_views.png">fig9</a>.</p>`;
+}
+
+function renderExplorer() {
+  const y1 = Math.max(1865, Math.min(__LASTM1__, +document.getElementById('yrStart').value || 1865));
+  const y2 = Math.max(y1+1, Math.min(__LAST__, +document.getElementById('yrEnd').value || __LAST__));
+  const showWmo = document.getElementById('chkWmo30').checked;
+  const view = document.getElementById('trendView').value;
+  const showCO2 = view === 'co2';
+  const showHC = document.getElementById('chkHadCET').checked;
+  const showTr = view !== 'none';
+  const sub = DATA.master.filter(d => d.y >= y1 && d.y <= y2);
+  const tPts = sub.filter(d => d.tp !== null).map(d => [d.y, d.tp]);
+  const rPts = sub.filter(d => d.r !== null).map(d => [d.y, d.r]);
+  const cPts = showCO2 ? TS.year.map((yy, i) => [yy, TS.co2_ppm[i]]).filter(p => p[0] >= y1 && p[0] <= y2) : [];
+  const tFit = ols(tPts);
+  const rFit = ols(rPts);
+  const cFit = ols(cPts);
+
+  const tSorted = [...sub.filter(d => d.tp !== null)].sort((a,b) => a.tp - b.tp);
+  const rSorted = [...sub.filter(d => d.r !== null)].sort((a,b) => a.r - b.r);
+  const cold = tSorted[0], warm = tSorted[tSorted.length-1];
+  const dry = rSorted[0], wet = rSorted[rSorted.length-1];
+
+  document.getElementById('liveStats').innerHTML = `
+    <div class="stat-box"><div class="s-lbl">Selected Span</div><div class="s-val">${y1}–${y2} (${y2-y1+1} yrs)</div></div>
+    <div class="stat-box" style="border-color:var(--crimson)"><div class="s-lbl">Temp Linear Rate (n=${tPts.length})</div><div class="s-val">${tFit ? (tFit.m*10>=0?'+':'')+(tFit.m*10).toFixed(3)+' °C/dec' : '—'}</div></div>
+    <div class="stat-box"><div class="s-lbl">Mean Temp / Extremes</div><div class="s-val">${tFit ? tFit.meanY.toFixed(2)+'°C' : '—'}</div><div style="font-size:0.74rem;color:var(--muted)">${cold?cold.y+' ('+cold.tp+'°C)':''} · ${warm?warm.y+' ('+warm.tp+'°C)':''}</div></div>
+        <div class="stat-box" style="border-color:var(--teal)"><div class="s-lbl">Rain Mean / Trend</div><div class="s-val">${rFit ? rFit.meanY.toFixed(0)+' mm' : '—'}</div><div style="font-size:0.74rem;color:var(--muted)">${rFit ? (rFit.m*10>=0?'+':'')+(rFit.m*10).toFixed(1)+' mm/dec' : ''} · ${dry?dry.y+' ('+dry.r+'mm)':''}</div></div>
+  `;
+
+  // Render Temperature SVG
+  const svgT = document.getElementById('svgTemp');
+  const W=1120, H=330, pad={l:54, r:56, t:18, b:36};
+  const pw = W-pad.l-pad.r, ph = H-pad.t-pad.b;
+  const xS = y => pad.l + ((y - y1) / Math.max(1, y2 - y1)) * pw;
+  const minT = 7.0, maxT = 11.4;
+  const yS = v => pad.t + (1 - (v - minT)/(maxT - minT)) * ph;
+  const yCO2 = v => pad.t + (1 - (v - 275)/(445 - 275)) * ph;
+
+  let htmlT = '';
+  for (let tv = 7.5; tv <= 11.0; tv += 0.5) {
+    const yy = yS(tv);
+    htmlT += `<line x1="${pad.l}" x2="${W-pad.r}" y1="${yy}" y2="${yy}" stroke="#e6e2da" stroke-dasharray="3,3"/>`;
+    htmlT += `<text x="${pad.l-8}" y="${yy+4}" text-anchor="end" font-size="11" fill="#5a6577">${tv.toFixed(1)}°C</text>`;
+  }
+  const stepX = (y2-y1) > 80 ? 20 : ((y2-y1) > 35 ? 10 : 5);
+  for (let yr = Math.ceil(y1/stepX)*stepX; yr <= y2; yr += stepX) {
+    const xx = xS(yr);
+    htmlT += `<line x1="${xx}" x2="${xx}" y1="${pad.t}" y2="${H-pad.b}" stroke="#efece6"/>`;
+    htmlT += `<text x="${xx}" y="${H-12}" text-anchor="middle" font-size="11" fill="#5a6577">${yr}</text>`;
+  }
+
+  // Atmospheric CO2 background curve + right axis
+  if (showCO2 && cPts.length > 1) {
+    const cStr = cPts.map(([yr,v]) => `${xS(yr).toFixed(1)},${yCO2(v).toFixed(1)}`).join(' ');
+    htmlT += `<polyline fill="none" stroke="#6c757d" stroke-width="2" stroke-dasharray="3,3" opacity="0.85" points="${cStr}"/>`;
+    for (let cv = 280; cv <= 440; cv += 40) {
+      const yy = yCO2(cv);
+      htmlT += `<text x="${W-pad.r+7}" y="${yy+4}" text-anchor="start" font-size="10.5" fill="#6c757d">${cv} ppm</text>`;
+    }
+  }
+
+  // HadCET envelope
+  if (showHC) {
+    const hcPts = sub.filter(d => d.hc !== null).map(d => `${xS(d.y).toFixed(1)},${yS(d.hc + OFF).toFixed(1)}`).join(' ');
+    htmlT += `<polyline fill="none" stroke="#b0b8c1" stroke-width="1.3" opacity="0.75" points="${hcPts}"/>`;
+  }
+
+  // Contiguous segments colored by source
+  let seg = [];
+  const flushSeg = () => {
+    if (seg.length > 1) {
+      const col = srcColor(seg[0].ts);
+      const pts = seg.map(d => `${xS(d.y).toFixed(1)},${yS(d.tp).toFixed(1)}`).join(' ');
+      htmlT += `<polyline fill="none" stroke="${col}" stroke-width="1.7" opacity="0.82" points="${pts}"/>`;
+    }
+    seg = [];
+  };
+  for (const d of sub) {
+    if (d.tp === null) { flushSeg(); continue; }
+    if (seg.length && (d.y !== seg[seg.length-1].y + 1 || srcColor(d.ts) !== srcColor(seg[0].ts))) {
+      const prev = seg[seg.length-1];
+      flushSeg();
+      if (d.y === prev.y + 1) seg.push(prev);
+    }
+    seg.push(d);
+  }
+  flushSeg();
+
+  // Trailing 30-Year WMO Normal curve
+  if (showWmo) {
+    const byY = {};
+    for (const d of DATA.master) if (d.tp !== null) byY[d.y] = d.tp;
+    const wmoPts = [];
+    for (let yr = Math.max(1894, y1); yr <= y2; yr++) {
+      let s=0, c=0;
+      for (let k=yr-29; k<=yr; k++) if (byY[k]!==undefined) { s+=byY[k]; c++; }
+      if (c >= 18) wmoPts.push(`${xS(yr).toFixed(1)},${yS(s/c).toFixed(1)}`);
+    }
+    if (wmoPts.length > 1) {
+      htmlT += `<polyline fill="none" stroke="#16384f" stroke-width="3.2" points="${wmoPts.join(' ')}"/>`;
+    }
+  }
+
+  htmlT += drawTrendView(view, y1, y2, xS, yS, sub, tFit);
+  renderTvNotes(view);
+
+  for (const d of sub) {
+    if (d.tp === null) continue;
+    const cx = xS(d.y), cy = yS(d.tp), col = srcColor(d.ts);
+    htmlT += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="3.3" fill="${col}" stroke="#fff" stroke-width="0.9" class="pt-t" data-y="${d.y}" style="cursor:pointer"/>`;
+  }
+  svgT.innerHTML = htmlT;
+  svgT.querySelectorAll('.pt-t').forEach(el => {
+    const d = DATA.master.find(r => r.y === +el.dataset.y);
+    el.addEventListener('mousemove', e => showTip(e, `<strong>${d.y} — Marlborough Temperature</strong><br>Annual mean: <strong>${d.tp.toFixed(2)}°C</strong> · HadCET: ${d.hc!==null?d.hc.toFixed(2)+'°C':'—'}<br><span style="color:#cbd5e0">${d.ts}</span>${d.n?'<br><em style="color:#f4d58d">'+d.n+'</em>':''}`));
+    el.addEventListener('mouseleave', hideTip);
+  });
+
+  // Render Rainfall SVG
+  const svgR = document.getElementById('svgRain');
+  const HR = 270, phR = HR-pad.t-pad.b;
+  const maxR = 1220;
+  const yR = v => pad.t + (1 - v/maxR) * phR;
+  let htmlR = '';
+  for (let rv = 200; rv <= 1200; rv += 200) {
+    const yy = yR(rv);
+    htmlR += `<line x1="${pad.l}" x2="${W-pad.r}" y1="${yy}" y2="${yy}" stroke="#e6e2da" stroke-dasharray="3,3"/>`;
+    htmlR += `<text x="${pad.l-8}" y="${yy+4}" text-anchor="end" font-size="11" fill="#5a6577">${rv} mm</text>`;
+  }
+  const bw = Math.max(2.2, (pw / Math.max(1, y2-y1+1)) * 0.78);
+  for (const d of sub) {
+    if (d.r === null) continue;
+    const x = xS(d.y) - bw/2, y = yR(d.r), h = (HR - pad.b) - y;
+    const col = d.y<=1883 ? '#1b4965' : (d.y<=1920 ? '#7b2cbf' : (d.y<=1993 ? '#0a9396' : '#d1495b'));
+    htmlR += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" fill="${col}" opacity="0.88" class="bar-r" data-y="${d.y}" style="cursor:pointer"/>`;
+  }
+  if (showTr && rFit) {
+    htmlR += `<line x1="${xS(y1)}" y1="${yR(rFit.b + rFit.m*y1)}" x2="${xS(y2)}" y2="${yR(rFit.b + rFit.m*y2)}" stroke="#9b2226" stroke-width="2" stroke-dasharray="6,4"/>`;
+  }
+  for (let yr = Math.ceil(y1/stepX)*stepX; yr <= y2; yr += stepX) {
+    htmlR += `<text x="${xS(yr)}" y="${HR-12}" text-anchor="middle" font-size="11" fill="#5a6577">${yr}</text>`;
+  }
+  svgR.innerHTML = htmlR;
+  svgR.querySelectorAll('.bar-r').forEach(el => {
+    const d = DATA.master.find(r => r.y === +el.dataset.y);
+    el.addEventListener('mousemove', e => showTip(e, `<strong>${d.y} — Marlborough Rainfall</strong><br>College-Equivalent: <strong>${d.r.toFixed(1)} mm</strong> (${(d.r/25.4).toFixed(2)} in)<br>HadSEEP Ref: ${d.hs!==null?d.hs.toFixed(0)+' mm':'—'}<br><span style="color:#cbd5e0">${d.rs}</span>${d.n?'<br><em style="color:#f4d58d">'+d.n+'</em>':''}`));
+    el.addEventListener('mouseleave', hideTip);
+  });
+}
+
+document.querySelectorAll('#tab-explorer .pill').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#tab-explorer .pill').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    const [a,c] = b.dataset.range.split(',').map(Number);
+    document.getElementById('yrStart').value = a;
+    document.getElementById('yrEnd').value = c;
+    renderExplorer();
+  });
+});
+['yrStart','yrEnd','chkWmo30','chkHadCET','trendView','chkTvCet'].forEach(id => document.getElementById(id).addEventListener('change', renderExplorer));
+
+// =========================================================================
+// TAB 2: WANHM 1954-1978 HEATMAP
+// =========================================================================
+let hmVar = 't';
+const COLOR_MAP = {
+  t: {'-3':'#1d4e89','-2':'#468faf','-1':'#a9d6e5','0':'#f1efe9','1':'#f9c784','2':'#e76f51','3':'#9b2226'},
+  r: {'-3':'#a45a1e','-2':'#d4a373','-1':'#faedcd','0':'#f1efe9','1':'#a8dadc','2':'#2a9d8f','3':'#1b4965'},
+  s: {'-3':'#4a4e69','-2':'#727796','-1':'#c9ccd5','0':'#f1efe9','1':'#ffe599','2':'#f4a261','3':'#d97706'},
+};
+const SYM = {'-3':'---','-2':'--','-1':'-','0':'O','1':'+','2':'++','3':'+++'};
+const MOS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+function renderHeatmap() {
+  const byYM = {};
+  for (const r of DATA.wanham) byYM[r.y + '-' + r.m] = r;
+  let h = '<table class="hm"><thead><tr><th>Year</th>';
+  for (const m of MOS) h += `<th>${m}</th>`;
+  h += '<th>Observer</th></tr></thead><tbody>';
+  for (let yr = 1954; yr <= 1978; yr++) {
+    const au = yr <= 1965 ? 'Jennings' : 'Rogers';
+    h += `<tr><td class="yr">${yr}</td>`;
+    for (let m = 1; m <= 12; m++) {
+      const rec = byYM[yr + '-' + m];
+      const v = rec ? rec[hmVar] : null;
+      const bg = v !== null ? COLOR_MAP[hmVar][String(v)] : '#eee';
+      const fg = (v !== null && Math.abs(v) >= 2) ? '#fff' : '#1b2430';
+      h += `<td class="cell" style="background:${bg};color:${fg}" data-y="${yr}" data-m="${m}">${v!==null?SYM[String(v)]:'·'}</td>`;
+    }
+    h += `<td style="color:var(--muted);padding-left:0.5rem;font-size:0.74rem">${au}</td></tr>`;
+  }
+  h += '</tbody></table>';
+  const wrap = document.getElementById('hmWrap');
+  wrap.innerHTML = h;
+  wrap.querySelectorAll('td.cell').forEach(td => {
+    td.addEventListener('click', () => {
+      const y = +td.dataset.y, m = +td.dataset.m;
+      const rec = byYM[y + '-' + m];
+      const pr = DATA.prose[y] || {};
+      const mRec = DATA.master.find(r => r.y === y);
+      document.getElementById('wanDetail').innerHTML = `
+        <h3>${MOS[m-1]} ${y} — WANHM ${pr.vol || ''} (${rec.au || (y<=1965?'R. A. U. Jennings':'T. E. Rogers')})</h3>
+        <p style="margin:0 0 0.4rem"><strong>Standardized Anomalies:</strong> Temp <code>${rec.t!==null?SYM[String(rec.t)]:'—'}</code> · Rain <code>${rec.r!==null?SYM[String(rec.r)]:'—'}</code> · Sun <code>${rec.s!==null?SYM[String(rec.s)]:'—'}</code> ${rec.g ? ' · <em>"'+rec.g+'"</em>' : ''}</p>
+        <p style="margin:0 0 0.4rem;font-size:0.83rem;color:var(--navy)"><strong>Marlborough College Annual Context (${y}):</strong> Mean Temp ${mRec&&mRec.tp!==null?mRec.tp.toFixed(2)+'°C':'(MIDAS incomplete)'} · Rainfall ${mRec&&mRec.r!==null?mRec.r.toFixed(1)+' mm':'(MIDAS incomplete)'}</p>
+        <p style="margin:0;color:#334155;font-size:0.84rem"><strong>Figures mentioned in the report:</strong> ${pr.hl || 'None quoted; see the year-by-year summaries linked below.'}</p>
+      `;
+    });
+  });
+}
+document.querySelectorAll('#tab-wanham .pill').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#tab-wanham .pill').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    hmVar = b.dataset.var;
+    renderHeatmap();
+  });
+});
+
+// =========================================================================
+// TAB 3: PRESTON 1865-1873 PHENOLOGY
+// =========================================================================
+function doyToLabel(doy) {
+  const dt = new Date(2021, 0, Math.round(doy));
+  return dt.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+}
+function initPreston() {
+  const sel = document.getElementById('spSelect');
+  sel.innerHTML = `<option value="COMPOSITE">★ 10-Species Early/Mid-Spring Composite (Jan–Apr Flora)</option>` +
+    DATA.preston_sum.species_summary.map(s => `<option value="${s.common_name}">${s.common_name} (${s.latin_name}) — ${s.slope_days_per_c} d/°C</option>`).join('');
+  sel.addEventListener('change', renderPreston);
+  renderPreston();
+}
+function renderPreston() {
+  const key = document.getElementById('spSelect').value;
+  let pts = [], win = 'JFM', title = '', meta = '', rowsHtml = '';
+  if (key === 'COMPOSITE') {
+    const c = DATA.preston_sum.composite_annual;
+    pts = c.map(r => ({ y: r.year, x: r.jfm_c, doy: r.composite10_doy, lbl: doyToLabel(r.composite10_doy) }));
+    const f = DATA.preston_sum.composite_10sp_vs_jfm;
+    win = 'Jan–Mar';
+    title = '10-Species Early/Mid-Spring Composite vs. Marlborough Jan–Mar Temp';
+    meta = `Slope: ${f.slope_days_per_c} days/°C | r = ${f.r} | Modern 2015–24 JFM (+1.57°C) → ~11 days earlier`;
+    rowsHtml = `<thead><tr><th>Year</th><th class="num">JFM Temp</th><th class="num">Composite DOY</th><th>Mean Date</th></tr></thead><tbody>` +
+      pts.map(p => `<tr><td><strong>${p.y}</strong></td><td class="num">${p.x.toFixed(2)}°C</td><td class="num">${p.doy.toFixed(1)}</td><td>${p.lbl}</td></tr>`).join('') + '</tbody>';
+  } else {
+    const s = DATA.preston_sum.species_summary.find(x => x.common_name === key);
+    win = s.temp_window;
+    const wk = win.toLowerCase();
+    const rs = DATA.preston_rows.filter(r => r.sp === key);
+    pts = rs.map(r => ({ y: r.y, x: r[wk], doy: r.doy, lbl: `${r.d} ${MOS[r.m-1]}` }));
+    title = `${s.common_name} (${s.latin_name}) vs. Marlborough ${win} Temp`;
+    meta = `Slope: ${s.slope_days_per_c} days/°C | r = ${s.r} | Range: ${s.range_days} days`;
+    rowsHtml = `<thead><tr><th>Year</th><th class="num">${win} Temp</th><th class="num">DOY</th><th>First Flower</th></tr></thead><tbody>` +
+      pts.map(p => `<tr><td><strong>${p.y}</strong></td><td class="num">${p.x.toFixed(2)}°C</td><td class="num">${p.doy}</td><td>${p.lbl}</td></tr>`).join('') + '</tbody>';
+  }
+  document.getElementById('spMeta').textContent = meta;
+  document.getElementById('tblPreston').innerHTML = rowsHtml;
+
+  const svg = document.getElementById('svgPreston');
+  const W=640, H=370, pad={l:66, r:26, t:34, b:46};
+  const pw=W-pad.l-pad.r, ph=H-pad.t-pad.b;
+  const xs = pts.map(p=>p.x), ys = pts.map(p=>p.doy);
+  const minX = Math.floor(Math.min(...xs)-0.5), maxX = Math.ceil(Math.max(...xs)+0.5);
+  const minY = Math.floor(Math.min(...ys)-6), maxY = Math.ceil(Math.max(...ys)+6);
+  const xS = v => pad.l + ((v-minX)/Math.max(0.5, maxX-minX))*pw;
+  const yS = v => pad.t + (1 - (v-minY)/Math.max(5, maxY-minY))*ph;
+  const fit = ols(pts.map(p=>[p.x, p.doy]));
+
+  let h = `<text x="${pad.l}" y="20" font-size="13" font-weight="700" fill="#1b4965">${title}</text>`;
+  for (let i=0; i<=4; i++) {
+    const v = minY + (maxY-minY)*i/4;
+    const yy = yS(v);
+    h += `<line x1="${pad.l}" x2="${W-pad.r}" y1="${yy}" y2="${yy}" stroke="#e6e2da" stroke-dasharray="3,3"/>`;
+    h += `<text x="${pad.l-8}" y="${yy+4}" text-anchor="end" font-size="10.5" fill="#5a6577">${doyToLabel(v)}</text>`;
+  }
+  for (let xv = Math.ceil(minX); xv <= maxX; xv += 1) {
+    const xx = xS(xv);
+    h += `<line x1="${xx}" x2="${xx}" y1="${pad.t}" y2="${H-pad.b}" stroke="#efece6"/>`;
+    h += `<text x="${xx}" y="${H-24}" text-anchor="middle" font-size="10.5" fill="#5a6577">${xv}°C</text>`;
+  }
+  h += `<text x="${pad.l + pw/2}" y="${H-6}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b2430">Marlborough College ${win} Mean Temp (°C, Adopted Mean)</text>`;
+  if (fit) {
+    h += `<line x1="${xS(minX)}" y1="${yS(fit.b + fit.m*minX)}" x2="${xS(maxX)}" y2="${yS(fit.b + fit.m*maxX)}" stroke="#1b4965" stroke-width="2.2"/>`;
+  }
+  for (const p of pts) {
+    const cx = xS(p.x), cy = yS(p.doy);
+    const col = p.x < (minX+maxX)/2 ? '#1e6091' : '#ca6702';
+    h += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="6" fill="${col}" stroke="#fff" stroke-width="1.3"/>`;
+    h += `<text x="${(cx+8).toFixed(1)}" y="${(cy+4).toFixed(1)}" font-size="11" font-weight="700" fill="#1b2430">${p.y}</text>`;
+  }
+  svg.innerHTML = h;
+}
+
+// =========================================================================
+// TAB 4: CSV DOWNLOADS
+// =========================================================================
+function downloadCSV(which) {
+  let rows = [], name = '';
+  if (which === 'master') {
+    name = 'marlborough_master_1865___LAST___annual.csv';
+    rows = [['year','temp_as_measured_c','temp_hom_direct_c','temp_source','rain_college_equiv_mm','rain_source','hadcet_c','hadseep_mm','notes']];
+    for (const d of DATA.master) rows.push([d.y, d.tp??'', d.td??'', d.ts, d.r??'', d.rs, d.hc??'', d.hs??'', d.n]);
+  } else if (which === 'wanham') {
+    name = 'wanham_monthly_anomalies_1954_1978.csv';
+    rows = [['year','month_num','month','score_T','score_R','score_S','author','gloss']];
+    for (const d of DATA.wanham) rows.push([d.y, d.m, d.mn, d.t??'', d.r??'', d.s??'', d.au, d.g]);
+  } else {
+    name = 'preston_phenology_1865_1873.csv';
+    rows = [['preston_num','common_name','latin_name','year','month','day','doy','mc_jf_c','mc_jfm_c','mc_fma_c','mc_mam_c']];
+    for (const d of DATA.preston_rows) rows.push([d.num, d.sp, d.lat, d.y, d.m, d.d, d.doy, d.jf, d.jfm, d.fma, d.mam]);
+  }
+  const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+}
+
+renderExplorer();
+renderHeatmap();
+initPreston();
+</script>
+</body>
+</html>
+"""
+
+def _f(v, d=2, unit=''):
+    return ('+' if v >= 0 else '\u2212') + f"{abs(v):.{d}f}" + unit
+nyrs = LAST - 1865 + 1
+nt = nyrs - len(TRENDS['temperature_gap_years']); nr = nyrs - len(TRENDS['rain_gap_years'])
+t_all = TRENDS['trends']['temperature_c_per_decade'][f'1865-{LAST}']
+t_61 = TRENDS['trends']['temperature_c_per_decade'][f'1961-{LAST}']
+c_all = TRENDS['trends']['hadcet_c_per_decade'][f'1865-{LAST}']
+r_all = TRENDS['trends']['rain_mm_per_decade'][f'1865-{LAST}']
+kpis = [
+    ('Temperature years', f'{nt} / {nyrs}', f'1865\u2013{LAST} \u00b7 gaps left unfilled'),
+    ('Rainfall years', f'{nr} / {nyrs}', f'1865\u2013{LAST}'),
+    (f'Warming 1865\u2013{LAST}', _f(t_all['per_decade'], 2, ' \u00b0C/decade'), f"95% range {t_all['ci95_low']:+.2f} to {t_all['ci95_high']:+.2f} \u00b7 CET {_f(c_all['per_decade'],2)}"),
+    (f'Warming 1961\u2013{LAST}', _f(t_61['per_decade'], 2, ' \u00b0C/decade'), f"95% range {t_61['ci95_low']:+.2f} to {t_61['ci95_high']:+.2f}"),
+    (f'Rainfall 1865\u2013{LAST}', _f(r_all['per_decade'], 1, ' mm/decade'), f"95% range {r_all['ci95_low']:+.0f} to {r_all['ci95_high']:+.0f} mm"),
+    ('Preston Phenology (1865\u201373)', '\u22127.07 d / +1\u00b0C', '10-species spring index (r = \u22120.834)'),
+]
+KPI_HTML = '\n'.join(f'  <div class="kpi"><div class="lbl">{a}</div><div class="val">{b}</div><div class="sub">{c}</div></div>' for a, b, c in kpis)
+html_final = (HTML.replace('__WAN_TABLE__', WAN_TABLE).replace('__CONTENTS_HTML__', CONTENTS_HTML).replace('__KPI_HTML__', KPI_HTML).replace('__GH__', GH).replace('__NFILES__', str(N_FILES)).replace('__NMB__', f'{N_BYTES/1048576:.1f}').replace('__VOLLO__', str(VOLS[0])).replace('__VOLHI__', str(VOLS[-1])).replace('__LAST__', str(LAST)).replace('__LASTM1__', str(LAST - 1))
+              .replace('__NR__', str(nr)).replace('__NYRS__', str(nyrs))
+              .replace('__PAYLOAD_JSON__', json.dumps(payload, separators=(',', ':'))))
+out_html = os.path.join(WEB_DIR, 'marlborough_160yr_climate_explorer.html')
+with open(out_html, 'w', encoding='utf-8') as f:
+    f.write(html_final)
+docs_html = os.path.join(BASE, 'docs', 'index.html')
+os.makedirs(os.path.dirname(docs_html), exist_ok=True)
+with open(docs_html, 'w', encoding='utf-8') as f:
+    f.write(html_final)
+print(f"Built self-contained interactive explorer: {out_html} & {docs_html} ({os.path.getsize(out_html):,} bytes)")

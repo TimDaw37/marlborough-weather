@@ -1,0 +1,200 @@
+[
+  {
+    "identifier": "reportmarlborou00socigoog",
+    "url": "https://archive.org/details/reportmarlborou00socigoog",
+    "ia_volume_metadata": "nos. 98-105; nos. 1957-1965",
+    "ia_year_metadata": "1881",
+    "pages": "815",
+    "chars": 1806575,
+    "actual_seasons_found": [
+      "Christmas 1880",
+      "Christmas 1881",
+      "Christmas 1882",
+      "Christmas 1883"
+    ],
+    "weather_summary_years": [
+      "1880",
+      "1881"
+    ],
+    "rotated_table_blocks_est": 0,
+    "rain_total_mentions": [
+      "total amount of rain or the number of rainy days has been unusually great."
+    ]
+  },
+  {
+    "identifier": "reportmarlborou00unkngoog",
+    "url": "https://archive.org/details/reportmarlborou00unkngoog",
+    "ia_volume_metadata": "",
+    "ia_year_metadata": "",
+    "pages": "453",
+    "chars": 927075,
+    "actual_seasons_found": [
+      "Christmas 1866",
+      "Christmas 1867",
+      "Midsummer 1868"
+    ],
+    "weather_summary_years": [],
+    "rotated_table_blocks_est": 0,
+    "rain_total_mentions": []
+  },
+  {
+    "identifier": "reportmarlborou01socigoog",
+    "url": "https://archive.org/details/reportmarlborou01socigoog",
+    "ia_volume_metadata": "nos. 75-80; nos. 1926-1931",
+    "ia_year_metadata": "1869",
+    "pages": "517",
+    "chars": 1227368,
+    "actual_seasons_found": [
+      "Midsummer 1869",
+      "Christmas 1869",
+      "Midsummer 1870",
+      "Midsummer 1865",
+      "Christmas 1865",
+      "Christmas 1866",
+      "Midsummer 1867",
+      "Christmas 1867",
+      "Midsummer 1868",
+      "Christmas 1868",
+      "Midsummer 1864",
+      "Midsummer 1866",
+      "Christmas 1870"
+    ],
+    "weather_summary_years": [],
+    "rotated_table_blocks_est": 2,
+    "rain_total_mentions": []
+  },
+  {
+    "identifier": "reportmarlborou01unkngoog",
+    "url": "https://archive.org/details/reportmarlborou01unkngoog",
+    "ia_volume_metadata": "()no. 87-95, 1938-46",
+    "ia_year_metadata": "1864",
+    "pages": "572",
+    "chars": 1225820,
+    "actual_seasons_found": [
+      "Midsummer 1873",
+      "Midsummer 1874",
+      "Christmas 1874"
+    ],
+    "weather_summary_years": [],
+    "rotated_table_blocks_est": 0,
+    "rain_total_mentions": []
+  },
+  {
+    "identifier": "reportmarlborou02socigoog",
+    "url": "https://archive.org/details/reportmarlborou02socigoog",
+    "ia_volume_metadata": "",
+    "ia_year_metadata": "1865",
+    "pages": "309",
+    "chars": 645334,
+    "actual_seasons_found": [
+      "Midsummer 1866",
+      "Christmas 1866"
+    ],
+    "weather_summary_years": [],
+    "rotated_table_blocks_est": 0,
+    "rain_total_mentions": []
+  },
+  {
+    "identifier": "reportmarlborou02unkngoog",
+    "url": "https://archive.org/details/reportmarlborou02unkngoog",
+    "ia_volume_metadata": "()no. 45-47, 1896-98",
+    "ia_year_metadata": "1864",
+    "pages": "445",
+    "chars": 966508,
+    "actual_seasons_found": [
+      "Midsummer 1869",
+      "Christmas 1869",
+      "Midsummer 1870"
+    ],
+    "weather_summary_years": [],
+    "rotated_table_blocks_est": 0,
+    "rain_total_mentions": []
+  },
+  {
+    "identifier": "reportmarlborou03socigoog",
+    "url": "https://archive.org/details/reportmarlborou03socigoog",
+    "ia_volume_metadata": "nos. 63-69; nos. 1914-1920",
+    "ia_year_metadata": "1877",
+    "pages": "567",
+    "chars": 1253390,
+    "actual_seasons_found": [
+      "Midsummer 1877",
+      "Christmas 1877",
+      "Christmas 1878",
+      "Christmas 1879"
+    ],
+    "weather_summary_years": [
+      "1877"
+    ],
+    "rotated_table_blocks_est": 0,
+    "rain_total_mentions": []
+  },
+  {
+    "identifier": "reportmarlborou04socigoog",
+    "url": "https://archive.org/details/reportmarlborou04socigoog",
+    "ia_volume_metadata": "no. 49; no. 1900",
+    "ia_year_metadata": "1865",
+    "pages": "309",
+    "chars": 653608,
+    "actual_seasons_found": [
+      "Midsummer 1866",
+      "Christmas 1866"
+    ],
+    "weather_summary_years": [],
+    "rotated_table_blocks_est": 0,
+    "rain_total_mentions": []
+  },
+  {
+    "identifier": "reportmarlborou05socigoog",
+    "url": "https://archive.org/details/reportmarlborou05socigoog",
+    "ia_volume_metadata": "nos. 81-86; nos. 1932-1937",
+    "ia_year_metadata": "1871",
+    "pages": "523",
+    "chars": 1283472,
+    "actual_seasons_found": [
+      "Midsummer 1871",
+      "Christmas 1871",
+      "Midsummer 1872",
+      "Christmas 1872"
+    ],
+    "weather_summary_years": [],
+    "rotated_table_blocks_est": 0,
+    "rain_total_mentions": []
+  },
+  {
+    "identifier": "reportmarlborou06socigoog",
+    "url": "https://archive.org/details/reportmarlborou06socigoog",
+    "ia_volume_metadata": "nos. 60-62; nos. 1911-1913",
+    "ia_year_metadata": "1875",
+    "pages": "651",
+    "chars": 1414444,
+    "actual_seasons_found": [
+      "Midsummer 1876",
+      "Midsummer 1875",
+      "Christmas 1875",
+      "Christmas 1876"
+    ],
+    "weather_summary_years": [
+      "1876"
+    ],
+    "rotated_table_blocks_est": 1,
+    "rain_total_mentions": []
+  },
+  {
+    "identifier": "reportmarlborou07socigoog",
+    "url": "https://archive.org/details/reportmarlborou07socigoog",
+    "ia_volume_metadata": "nos. 70-74; nos. 1921-1925",
+    "ia_year_metadata": "1867",
+    "pages": "357",
+    "chars": 740139,
+    "actual_seasons_found": [
+      "Midsummer 1867",
+      "Christmas 1867",
+      "Midsummer 1866",
+      "Midsummer 1868"
+    ],
+    "weather_summary_years": [],
+    "rotated_table_blocks_est": 0,
+    "rain_total_mentions": []
+  }
+]

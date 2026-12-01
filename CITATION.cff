@@ -1,0 +1,66 @@
+cff-version: 1.2.0
+message: "If you use this archive, manuscript, or digitized datasets, please cite it as below."
+type: dataset
+title: "A Wiltshire Weather Archive"
+abstract: "Marlborough, 1865–2025. The WANHM weather reports (1954–1978) and a 160-year instrumental series."
+authors:
+  - family-names: Daw
+    given-names: Tim
+    affiliation: Sarsen.org
+date-released: "2026-12-01"
+version: "1.0.0"
+repository-code: "https://github.com/TimDaw37/marlborough-weather"
+url: "https://timdaw37.github.io/marlborough-weather/"
+license: MIT
+keywords:
+  - historical climatology
+  - Wiltshire
+  - Marlborough
+  - Wiltshire Archaeological and Natural History Magazine
+  - phenology
+  - Met Office MIDAS
+  - UK weather records
+  - HadUK-Grid
+references:
+  - type: dataset
+    title: "HadUK-Grid Gridded Climate Observations on a 1km grid over the UK, v1.3.2.ceda (1836-2025)"
+    authors:
+      - name: "Met Office"
+      - family-names: "Hollis"
+        given-names: "D."
+      - family-names: "Carlisle"
+        given-names: "E."
+      - family-names: "Kendon"
+        given-names: "M."
+      - family-names: "Packman"
+        given-names: "S."
+      - family-names: "Doherty"
+        given-names: "A."
+    year: 2026
+    publisher:
+      name: "NERC EDS Centre for Environmental Data Analysis"
+    doi: "10.5285/789b3065d74a4c948ab05d33556c86d0"
+    license-url: "http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+  - type: article
+    title: "Millions of historical monthly rainfall observations taken in the UK and Ireland rescued by citizen scientists"
+    authors:
+      - family-names: "Hawkins"
+        given-names: "E."
+      - name: "et al."
+    year: 2022
+    journal: "Geoscience Data Journal"
+    volume: 10
+    issue: 2
+    start: 246
+    end: 261
+    doi: "10.1002/gdj3.107"
+  - type: article
+    title: "Law Dome CO2, CH4 and N2O ice core records extended to 2000 years BP"
+    authors:
+      - family-names: "MacFarling Meure"
+        given-names: "C."
+      - name: "et al."
+    year: 2006
+    journal: "Geophysical Research Letters"
+    volume: 33
+    start: "L14810"

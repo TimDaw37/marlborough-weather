@@ -1,0 +1,207 @@
+{
+  "series_end": 2025,
+  "temperature_column": "mean_temp_c_raw",
+  "rain_column": "rain_mm_college_equiv",
+  "temperature_gap_years": [
+    1870,
+    1886,
+    1887,
+    1888,
+    1891,
+    1894,
+    1895,
+    1896,
+    1897,
+    1898,
+    1899,
+    1900,
+    1901,
+    1902,
+    1903,
+    1904,
+    1924,
+    1945,
+    1951,
+    1962,
+    1963,
+    1964,
+    1989
+  ],
+  "rain_gap_years": [
+    1962,
+    1963,
+    1964,
+    1989
+  ],
+  "trends": {
+    "temperature_c_per_decade": {
+      "1865-2025": {
+        "n_years": 138,
+        "per_decade": 0.096,
+        "ci95_low": 0.071,
+        "ci95_high": 0.122,
+        "lag1_autocorr": 0.26,
+        "effective_n": 81.8
+      },
+      "1921-2025": {
+        "n_years": 98,
+        "per_decade": 0.14,
+        "ci95_low": 0.091,
+        "ci95_high": 0.19,
+        "lag1_autocorr": 0.33,
+        "effective_n": 49.1
+      },
+      "1961-2025": {
+        "n_years": 61,
+        "per_decade": 0.307,
+        "ci95_low": 0.232,
+        "ci95_high": 0.381,
+        "lag1_autocorr": 0.14,
+        "effective_n": 46.1
+      }
+    },
+    "hadcet_c_per_decade": {
+      "1865-2025": {
+        "n_years": 161,
+        "per_decade": 0.085,
+        "ci95_low": 0.06,
+        "ci95_high": 0.11,
+        "lag1_autocorr": 0.28,
+        "effective_n": 90.9
+      },
+      "1921-2025": {
+        "n_years": 105,
+        "per_decade": 0.12,
+        "ci95_low": 0.073,
+        "ci95_high": 0.167,
+        "lag1_autocorr": 0.3,
+        "effective_n": 57.0
+      },
+      "1961-2025": {
+        "n_years": 65,
+        "per_decade": 0.271,
+        "ci95_low": 0.198,
+        "ci95_high": 0.343,
+        "lag1_autocorr": 0.13,
+        "effective_n": 49.8
+      }
+    },
+    "rain_mm_per_decade": {
+      "1865-2025": {
+        "n_years": 157,
+        "per_decade": -0.664,
+        "ci95_low": -5.618,
+        "ci95_high": 4.291,
+        "lag1_autocorr": 0.04,
+        "effective_n": 144.9
+      },
+      "1921-2025": {
+        "n_years": 101,
+        "per_decade": -2.885,
+        "ci95_low": -11.774,
+        "ci95_high": 6.003,
+        "lag1_autocorr": 0.0,
+        "effective_n": 101.0
+      },
+      "1961-2025": {
+        "n_years": 61,
+        "per_decade": 12.653,
+        "ci95_low": -5.889,
+        "ci95_high": 31.194,
+        "lag1_autocorr": 0.0,
+        "effective_n": 61.0
+      }
+    },
+    "sensitivity_temperature_hom_pre1984_c_per_decade": {
+      "1865-2025": {
+        "n_years": 138,
+        "per_decade": 0.094,
+        "ci95_low": 0.068,
+        "ci95_high": 0.119,
+        "lag1_autocorr": 0.26,
+        "effective_n": 81.8
+      },
+      "1921-2025": {
+        "n_years": 98,
+        "per_decade": 0.133,
+        "ci95_low": 0.082,
+        "ci95_high": 0.184,
+        "lag1_autocorr": 0.35,
+        "effective_n": 47.7
+      },
+      "1961-2025": {
+        "n_years": 61,
+        "per_decade": 0.3,
+        "ci95_low": 0.22,
+        "ci95_high": 0.38,
+        "lag1_autocorr": 0.17,
+        "effective_n": 42.9
+      }
+    }
+  },
+  "normals": {
+    "temperature": [
+      {
+        "window": "1865-1885",
+        "years_observed": 20,
+        "mean": 8.75
+      },
+      {
+        "window": "1921-1950",
+        "years_observed": 28,
+        "mean": 9.07
+      },
+      {
+        "window": "1961-1990",
+        "years_observed": 26,
+        "mean": 9.0
+      },
+      {
+        "window": "1991-2020",
+        "years_observed": 30,
+        "mean": 9.93
+      }
+    ],
+    "rain": [
+      {
+        "window": "1881-1910",
+        "years_observed": 30,
+        "mean": 770.29
+      },
+      {
+        "window": "1921-1950",
+        "years_observed": 30,
+        "mean": 848.16
+      },
+      {
+        "window": "1961-1990",
+        "years_observed": 26,
+        "mean": 784.46
+      },
+      {
+        "window": "1991-2020",
+        "years_observed": 30,
+        "mean": 823.02
+      }
+    ],
+    "hadcet": [
+      {
+        "window": "1865-1885",
+        "mean": 9.25
+      },
+      {
+        "window": "1921-1950",
+        "mean": 9.57
+      },
+      {
+        "window": "1961-1990",
+        "mean": 9.46
+      },
+      {
+        "window": "1991-2020",
+        "mean": 10.27
+      }
+    ]
+  },
+  "method": "OLS on annual values; 95% interval uses a standard error widened for lag-1 autocorrelation (Santer et al. 2008). Missing years are left out, not filled."
+}

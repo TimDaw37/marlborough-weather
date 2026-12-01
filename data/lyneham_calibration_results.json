@@ -1,0 +1,51 @@
+{
+  "station": "RAF Lyneham (NOAA GHCN-Daily UKE00102158, 145 m ASL, 13 miles NW of Marlborough)",
+  "college_1966_1978_vs_lyneham": {
+    "n_t": 13,
+    "temp_r": 0.8119,
+    "temp_offset_c": -0.365,
+    "temp_offset_sd": 0.162,
+    "n_r": 13,
+    "rain_r": 0.869,
+    "rain_ratio": 1.112,
+    "monthly_1976_78_temp_r": 0.9949,
+    "monthly_1976_78_rain_r": 0.9517
+  },
+  "bridge_1979_1983": [
+    {
+      "year": 1979,
+      "lyneham_temp_c": 8.63,
+      "est_marlborough_temp_c": 8.26,
+      "lyneham_rain_mm": 729.5,
+      "est_marlborough_rain_mm": 810.8
+    },
+    {
+      "year": 1980,
+      "lyneham_temp_c": 9.25,
+      "est_marlborough_temp_c": 8.88,
+      "lyneham_rain_mm": 707.5,
+      "est_marlborough_rain_mm": 786.4
+    },
+    {
+      "year": 1981,
+      "lyneham_temp_c": 9.11,
+      "est_marlborough_temp_c": 8.74,
+      "lyneham_rain_mm": 791.7,
+      "est_marlborough_rain_mm": 880.0
+    },
+    {
+      "year": 1982,
+      "lyneham_temp_c": 9.76,
+      "est_marlborough_temp_c": 9.39,
+      "lyneham_rain_mm": 841.8,
+      "est_marlborough_rain_mm": 935.7
+    },
+    {
+      "year": 1983,
+      "lyneham_temp_c": 9.88,
+      "est_marlborough_temp_c": 9.51,
+      "lyneham_rain_mm": 715.0,
+      "est_marlborough_rain_mm": 794.7
+    }
+  ]
+}

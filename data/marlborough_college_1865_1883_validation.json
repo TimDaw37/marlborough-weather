@@ -1,0 +1,97 @@
+{
+  "internal_validation": {
+    "hard_errors": 0,
+    "warnings_victorian_print": [
+      "1876 barom_in: 12-mo mean=29.9136 vs Year=29.910 (diff=0.0036, documented Victorian print)",
+      "1882 tmin_mean_f: 12-mo mean=41.45 vs printed Year=41.9 (diff=0.45)"
+    ],
+    "general_summary_1865_1872_mismatches": 0,
+    "rainfall_1864_1877_mismatches": 0
+  },
+  "hadcet_validation_1865_1883": {
+    "n_months": 227,
+    "n_complete_years": 18,
+    "monthly_raw_r_adopted": 0.9944,
+    "monthly_raw_r_maxmin": 0.9957,
+    "monthly_deseasonalized_r_adopted": 0.9444,
+    "monthly_deseasonalized_r_maxmin": 0.955,
+    "annual_r_adopted": 0.8288,
+    "annual_p_adopted": 2.135728064161073e-05,
+    "annual_r_maxmin": 0.8557,
+    "annual_p_maxmin": 5.960583157074547e-06,
+    "annual_offset_adopted_minus_cet_c": -0.543,
+    "annual_offset_adopted_sd_c": 0.34,
+    "annual_offset_maxmin_minus_cet_c": -0.173,
+    "annual_offset_maxmin_sd_c": 0.313,
+    "glaisher_reduction_c": 0.369,
+    "mc_1865_1883_adopted_mean_c": 8.72,
+    "mc_1865_1883_maxmin_mean_c": 9.09,
+    "hadcet_1865_1883_mean_c": 9.26
+  },
+  "hadukp_validation_1873_1883": {
+    "hadcep_monthly_totals": {
+      "n_months": 132,
+      "n_years": 11,
+      "monthly_r": 0.767,
+      "annual_r": 0.7647,
+      "annual_p": 0.006120664431228555,
+      "ratio": 1.2342
+    },
+    "hadewp_monthly_totals": {
+      "n_months": 228,
+      "n_years": 19,
+      "monthly_r": 0.8923,
+      "annual_r": 0.8896,
+      "annual_p": 3.468646470047218e-07,
+      "ratio": 0.9059
+    },
+    "hadseep_monthly_totals": {
+      "n_months": 132,
+      "n_years": 11,
+      "monthly_r": 0.9027,
+      "annual_r": 0.7621,
+      "annual_p": 0.006403312896189111,
+      "ratio": 1.213
+    },
+    "hadswep_monthly_totals": {
+      "n_months": 132,
+      "n_years": 11,
+      "monthly_r": 0.8681,
+      "annual_r": 0.8783,
+      "annual_p": 0.00037455080168596384,
+      "ratio": 0.8078
+    }
+  },
+  "climatology_1865_1883": {
+    "mean_rain_mm": 886.2,
+    "mean_rain_in": 34.89,
+    "mean_rain_days": 182.8,
+    "driest_year": {
+      "year": 1870,
+      "rain_mm": 597.9,
+      "rain_in": 23.54
+    },
+    "wettest_year": {
+      "year": 1882,
+      "rain_mm": 1112.3,
+      "rain_in": 43.79
+    },
+    "coldest_year_adopted": {
+      "year": 1879,
+      "temp_c": 7.33
+    },
+    "warmest_year_adopted": {
+      "year": 1876,
+      "temp_c": 9.44
+    },
+    "abs_max_c": 33.33,
+    "abs_min_c": -17.22
+  },
+  "era_comparison": {
+    "1865_1883_adopted_c": 8.72,
+    "1865_1883_maxmin_c": 9.09,
+    "1865_1883_rain_mm": 886.2,
+    "1966_1978_wanham_c": 9.0,
+    "1966_1978_rain_mm": 787.7
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "midas_1960_bug": {
+    "midas_raw_sum": 441.9,
+    "corrected_x254_mm": 1122.4,
+    "lyneham_1960_mm": 931.3,
+    "hadseep_1960_mm": 1034.2,
+    "ratio_corrected_to_lyneham": 1.205,
+    "ratio_corrected_to_hadseep": 1.085
+  },
+  "test1_1875_nhs_vs_midas": {
+    "tmax_diff_c": -0.003,
+    "tmin_diff_c": 0.003,
+    "tmean_maxmin_diff_c": 0.003,
+    "annual_rain_diff_mm": 1.2
+  },
+  "test2_wanham_direct_vs_midas": {
+    "Jennings (1954-1965)": {
+      "n_temp": 133,
+      "temp_r": 0.7951,
+      "temp_rho": 0.8731,
+      "n_rain": 134,
+      "rain_r": 0.8371,
+      "rain_rho": 0.8616
+    },
+    "Rogers (1966-1978)": {
+      "n_temp": 156,
+      "temp_r": 0.932,
+      "temp_rho": 0.9346,
+      "n_rain": 150,
+      "rain_r": 0.919,
+      "rain_rho": 0.9298
+    },
+    "Full WANHM (1954-1978)": {
+      "n_temp": 289,
+      "temp_r": 0.8391,
+      "temp_rho": 0.9025,
+      "n_rain": 284,
+      "rain_r": 0.8779,
+      "rain_rho": 0.9005
+    }
+  },
+  "test3_1979_1983_bridge_vs_midas": {
+    "temp_mae_c": 0.05,
+    "temp_bias_c": -0.01,
+    "rain_mae_mm": 53.1,
+    "rain_bias_mm": 27.0
+  }
+}

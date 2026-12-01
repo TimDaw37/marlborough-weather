@@ -1,0 +1,70 @@
+# Raw third-party CEDA Met Office MIDAS Open station mirrors (large; reproduce via scripts/download_midas_*.py)
+data/midas_*/
+
+# Temporary working / scan / PDF extraction directories
+scratch/
+*.pdf
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Secrets / API tokens
+.env
+*.token
+ceda_token*
+
+# OS & editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+
+# ---------------------------------------------------------------------------
+# Windrush Weather (Eric Gilbert) — local working copies only; do not publish.
+# His site has no licence/terms, so raw and near-raw tables must stay off GitHub.
+# ---------------------------------------------------------------------------
+data/windrush_*.csv
+data/marlborough_combined_monthly_1976_2026.csv
+data/marlborough_master_1865_2024_annual.csv
+data/marlborough_combined_annual_1966_2025.csv
+data/master_160yr_complete_stats.json
+data/temperature_trends_co2_analysis.json
+data/private/
+scripts/fetch_windrush_and_merge.py
+scripts/update_with_lyneham.py
+scripts/analyze_lyneham_bridge.py
+scripts/run_analysis.py
+scripts/analyze_temperature_trends_rigorous.py
+scripts/plot_fig8_trends_30yr_co2.py
+charts/fig3_marlborough_homogenization_audit.png
+charts/fig4_marlborough_longterm_series_1966_2024.png
+charts/fig5_marlborough_160yr_1865_2024.png
+charts/fig8_temperature_trends_30yr_co2_1865_2024.png
+
+scripts/build_master_160yr_series.py
+scripts/regenerate_master_charts.py
+scripts/generate_fig5_160yr.py
+scripts/analyze_rural_neighbours_full.py
+scripts/analyze_midas_master.py
+scripts/build_and_validate_mc_1865_1883.py
+scripts/archival_extraction/rebuild_master_160yr_complete.py
+scripts/archival_extraction/audit_part2_and_preston.py
+scripts/archival_extraction/download_midas_marlborough_polite.py
+
+# Superseded by the 1865-2025 series (HadUK-Grid extension, 1 Dec 2026); kept locally, not published
+data/marlborough_master_1865_1993_annual.csv
+data/master_1865_1993_complete_stats.json
+data/marlborough_combined_annual_1966_1993.csv
+charts/fig5_marlborough_1865_1993.png
+scripts/generate_fig5_1865_1993.py
+# CO2 series no longer used (no CO2 regression in the trend analysis)
+data/reference/co2_global_1865_2024.csv
+
+# Verbatim transcription of the WANHM report prose: local only (not republished).
+# The public year-by-year summaries are articles/wanham_weather_1954_1978_summaries.md (tracked).
+articles/wanham_weather_reports_1954_1978.md

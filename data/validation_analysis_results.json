@@ -1,0 +1,212 @@
+{
+  "test1_internal_calibration_1976_1978": {
+    "temp": {
+      "r": 0.9712,
+      "rho": 0.9768,
+      "n": 36,
+      "bins": {
+        "++": {
+          "n": 7,
+          "min": 1.36,
+          "mean": 1.84,
+          "max": 2.15
+        },
+        "+": {
+          "n": 6,
+          "min": 0.54,
+          "mean": 0.86,
+          "max": 1.11
+        },
+        "-": {
+          "n": 6,
+          "min": -1.13,
+          "mean": -0.74,
+          "max": -0.6
+        },
+        "--": {
+          "n": 4,
+          "min": -2.13,
+          "mean": -1.61,
+          "max": -1.24
+        },
+        "+++": {
+          "n": 2,
+          "min": 2.53,
+          "mean": 2.72,
+          "max": 2.9
+        },
+        "O": {
+          "n": 11,
+          "min": -0.58,
+          "mean": -0.07,
+          "max": 0.45
+        }
+      }
+    },
+    "rain": {
+      "r": 0.9692,
+      "rho": 0.972,
+      "n": 36,
+      "bins": {
+        "---": {
+          "n": 3,
+          "min": 5.5,
+          "mean": 12.9,
+          "max": 21.8
+        },
+        "-": {
+          "n": 7,
+          "min": 52.5,
+          "mean": 58.8,
+          "max": 66.8
+        },
+        "--": {
+          "n": 7,
+          "min": 19.2,
+          "mean": 36.1,
+          "max": 49.5
+        },
+        "++": {
+          "n": 7,
+          "min": 135.9,
+          "mean": 164.2,
+          "max": 179.6
+        },
+        "+++": {
+          "n": 2,
+          "min": 161.7,
+          "mean": 191.0,
+          "max": 220.3
+        },
+        "O": {
+          "n": 10,
+          "min": 81.0,
+          "mean": 99.6,
+          "max": 124.0
+        }
+      }
+    },
+    "sun": {
+      "r": 0.9073,
+      "rho": 0.898,
+      "n": 36,
+      "bins": {
+        "O": {
+          "n": 18,
+          "min": 87.2,
+          "mean": 104.8,
+          "max": 133.3
+        },
+        "--": {
+          "n": 3,
+          "min": 57.6,
+          "mean": 64.5,
+          "max": 71.9
+        },
+        "++": {
+          "n": 3,
+          "min": 132.3,
+          "mean": 140.7,
+          "max": 147.6
+        },
+        "+++": {
+          "n": 2,
+          "min": 160.5,
+          "mean": 174.4,
+          "max": 188.3
+        },
+        "-": {
+          "n": 5,
+          "min": 61.2,
+          "mean": 74.6,
+          "max": 85.0
+        },
+        "+": {
+          "n": 5,
+          "min": 116.1,
+          "mean": 131.1,
+          "max": 153.5
+        }
+      }
+    }
+  },
+  "test2_annual_symbolic_vs_instrumental_1966_1978": {
+    "temp_r": 0.9036,
+    "rain_r": 0.954,
+    "sun_r_excl_1974": 0.9788
+  },
+  "test3_external_validation_wanham": {
+    "1954_1955_RAW_RAIN_PROOF": {
+      "n": 24,
+      "temp_r": 0.8567,
+      "temp_rho": 0.8636,
+      "rain_south_r": -0.7958,
+      "rain_south_rho": -0.8453,
+      "rain_seep_r": -0.7752,
+      "rain_swep_r": -0.7602
+    },
+    "1954_1955_STD_RAIN_PROOF": {
+      "n": 24,
+      "temp_r": 0.8567,
+      "temp_rho": 0.8636,
+      "rain_south_r": 0.7958,
+      "rain_south_rho": 0.8453,
+      "rain_seep_r": 0.7752,
+      "rain_swep_r": 0.7602
+    },
+    "1954_1965_jennings": {
+      "n": 144,
+      "temp_r": 0.7967,
+      "temp_rho": 0.851,
+      "rain_south_r": 0.8425,
+      "rain_south_rho": 0.8623,
+      "rain_seep_r": 0.8296,
+      "rain_swep_r": 0.7927
+    },
+    "1966_1978_rogers": {
+      "n": 156,
+      "temp_r": 0.8944,
+      "temp_rho": 0.899,
+      "rain_south_r": 0.8921,
+      "rain_south_rho": 0.8965,
+      "rain_seep_r": 0.86,
+      "rain_swep_r": 0.8473
+    },
+    "1954_1978_full": {
+      "n": 300,
+      "temp_r": 0.8241,
+      "temp_rho": 0.8686,
+      "rain_south_r": 0.8658,
+      "rain_south_rho": 0.8795,
+      "rain_seep_r": 0.8438,
+      "rain_swep_r": 0.8168
+    },
+    "column_swap_proof": {
+      "aligned_T_r": 0.7833,
+      "swapped_T_r": 0.1306,
+      "aligned_R_r": 0.8671,
+      "swapped_R_r": 0.0732
+    }
+  },
+  "test4_homogenization": {
+    "college_1966_1978": {
+      "temp_r": 0.875,
+      "temp_offset_vs_hadcet": -0.545,
+      "temp_offset_sd": 0.116,
+      "rain_avg_south_r": 0.912,
+      "rain_seep_ratio": 1.083,
+      "rain_swep_ratio": 0.782
+    },
+    "college_1865_1978_baseline": {
+      "mc_temp_c": 8.79,
+      "hadcet_temp_c": 9.36,
+      "offset_c": -0.57,
+      "mc_rain_mm": 826.2,
+      "seep_mm": 725.4,
+      "swep_mm": 1031.4
+    }
+  },
+  "test5_trends": {
+    "_note": "1966\u20132024 and 1984\u20132024 combined trends were withdrawn from the public file because they used a later private amateur record. See data/private/ for the local working copy."
+  }
+}

@@ -1,0 +1,123 @@
+[
+ {
+  "label": "MCNHS annual 1869",
+  "repo_file": "marlborough_master_1865_2025_annual.csv",
+  "repo_row": "year=1869",
+  "repo_value": "mean_temp_c_raw=8.67, rain_mm_raw=785.1",
+  "source": "data/marlborough_college_1865_1883_annual.csv (from scan 1869_summary.jpg; volumes ['reportmarlborou01unkngoog (1865-1872 + 8-yr summary)', 'reportmarlborou06socigoog (1873-1876)', 'reportmarlborou03socigoog (1877-1879 + 1864-1877 rainfall tables)', 'reportmarlborou00socigoog (1880-1883 + 1880/1883 daily monthly footers)'])",
+  "source_row": "year=1869",
+  "source_value": "tmean_adopted_c=8.67 (monthly JSON recomputes 8.69); rain_mm=785.1 (JSON 785.1)",
+  "match": true,
+  "note": "Last step (scan -> JSON) needs eyeball check of the printed annual table."
+ },
+ {
+  "label": "MWR monthly 1884-08",
+  "repo_file": "data/mwr_marlborough_1884_1885_monthly.csv",
+  "repo_row": "year=1884, month=8",
+  "repo_value": "tmean_c=17.0, rain_mm=31.8",
+  "source": "Met Office MWR 1884 Table II (Met Office Monthly Weather Report, NMLA digital archive)",
+  "source_row": "Marlborough row",
+  "source_value": "printed tmean 62.6 F, rain 1.25 in",
+  "match": true,
+  "note": "Unit conversion checked; printed values need eyeball check."
+ },
+ {
+  "label": "MWR annual 1909",
+  "repo_file": "data/mwr_marlborough_1905_1920_annual.csv",
+  "repo_row": "year=1909",
+  "repo_value": "tmean_c=8.0, rain_in=33.4 (848.4 mm); master rain_mm_raw=838.2",
+  "source": "MWR 1909 Table B p.136; rain cross-checked vs Rainfall Rescue TYRain_1900-1909_10_pt1-page-110.csv",
+  "source_row": "Total row",
+  "source_value": "Rainfall Rescue total 33.0 in",
+  "match": false,
+  "note": "MWR and Rainfall Rescue are independent transcriptions of the same station."
+ },
+ {
+  "label": "Rainfall Rescue 1906",
+  "repo_file": "marlborough_master_1865_2025_annual.csv",
+  "repo_row": "year=1906",
+  "repo_value": "rain_mm_raw=709.2 (source Marlborough College (Met Office Ten-Year Sheet / Rainfall Rescue))",
+  "source": "data/reference/rainfall_rescue/MARLBOROUGH-COLLEGE__TYRain_1900-1909_10_pt1-page-110.csv = https://github.com/ed-hawkins/rainfall-rescue/blob/master/DATA/MARLBOROUGH-COLLEGE/TYRain_1900-1909_10_pt1-page-110.csv",
+  "source_row": "Total row, column 1906",
+  "source_value": "27.92 in = 709.2 mm",
+  "match": true,
+  "note": "Mismatch is expected only where the master uses a different source (see rain_source)."
+ },
+ {
+  "label": "MIDAS College 1937-10",
+  "repo_file": "data/midas_marlborough_monthly_1875_1996.csv",
+  "repo_row": "year=1937, month_num=10",
+  "repo_value": "avg_max_c=14.53, avg_min_c=5.52 (31 days)",
+  "source": "data/midas_00891_marlborough/uk-daily-temperature-obs/midas-open_uk-daily-temperature-obs_dv-202607_wiltshire_00891_marlborough_qcv-1_1937.csv (CEDA MIDAS Open, uk-daily-temperature-obs, station 00891)",
+  "source_row": "31 daily rows with ob_end_time in 1937-10",
+  "source_value": "recomputed Tmax 14.53, Tmin 5.52",
+  "match": true,
+  "note": ""
+ },
+ {
+  "label": "WANHM annual 1968",
+  "repo_file": "data/wanham_annual_totals_1966_1978.csv",
+  "repo_row": "year=1968",
+  "repo_value": "temp_c_std=8.83, rain_mm_std=891.5",
+  "source": "WANHM Vol 64 pp.151-152 - https://archive.org/details/wiltshirearchaeo6419wilt/page/leaf169/mode/1up",
+  "source_row": "Marlborough weather report",
+  "source_value": "printed 47.9 F, 35.1 in; MIDAS annual mean 8.8 C, rain  mm",
+  "match": true,
+  "note": "WANHM prints the College figures; compare with MIDAS for consistency (WANHM mean may be (max+min)/2 or a different year basis)."
+ },
+ {
+  "label": "WANHM anomaly Nov 1956",
+  "repo_file": "data/wanham_monthly_anomalies_1954_1978.csv",
+  "repo_row": "year=1956, month=Nov",
+  "repo_value": "std_T=-, std_R=-, std_S=+",
+  "source": "WANHM Vol 57 p.114 (R. A. U. Jennings)",
+  "source_row": "month Nov",
+  "source_value": "raw TRS: T- R- S+ (excess_deficiency); remark: Very like October",
+  "match": true,
+  "note": "Sign-convention mapping checked in-file; printed signs need eyeball check."
+ },
+ {
+  "label": "Larkhill annual Tmax 1979",
+  "repo_file": "data/midas_marlborough_rural_neighbour_annual.csv",
+  "repo_row": "year=1979",
+  "repo_value": "larkhill_tmax=12.562",
+  "source": "data/midas_00888_larkhill/uk-daily-temperature-obs/midas-open_uk-daily-temperature-obs_dv-202607_wiltshire_00888_larkhill_qcv-1_1979.csv (CEDA MIDAS Open, station 00888)",
+  "source_row": "all daily rows 1979",
+  "source_value": "recomputed 12.56 (12 monthly means, >=22 days each)",
+  "match": true,
+  "note": ""
+ },
+ {
+  "label": "Preston Dog Rose 1866",
+  "repo_file": "data/preston_phenology_1865_1873.csv",
+  "repo_row": "Dog Rose, year=1866",
+  "repo_value": "1866-06-09 (doy 160)",
+  "source": "MCNHS Report No. 18 (Christmas 1873), Preston tables, leaf 144 - https://archive.org/details/reportmarlborou01unkngoog/page/leaf144/mode/1up",
+  "source_row": "species no. 49 Rosa canina",
+  "source_value": "eyeball check on scan",
+  "match": true,
+  "note": "Day-of-year arithmetic checked in-file."
+ },
+ {
+  "label": "HadCET 1886",
+  "repo_file": "marlborough_master_1865_2025_annual.csv",
+  "repo_row": "year=1886",
+  "repo_value": "hadcet_c=8.74",
+  "source": "data/reference/hadcet_monthly.txt = https://www.metoffice.gov.uk/hadobs/hadcet/data/meantemp_monthly_totals.txt",
+  "source_row": "row 1886, Annual column",
+  "source_value": "8.74",
+  "match": true,
+  "note": ""
+ },
+ {
+  "label": "HadUK-Grid 2003-10",
+  "repo_file": "data/haduk_grid_marlborough_1km_monthly_1961_2025.csv",
+  "repo_row": "year=2003, month=10",
+  "repo_value": "tasmax_c=13.629, tasmin_c=3.676, rainfall_mm=45.024",
+  "source": "CEDA THREDDS NCSS point request, HadUK-Grid v1.3.2.ceda 1km monthly (see VERIFY_SAMPLES.md for URL)",
+  "source_row": "time=2003-10",
+  "source_value": "re-requested live on box",
+  "match": true,
+  "note": "Live check done separately."
+ }
+]

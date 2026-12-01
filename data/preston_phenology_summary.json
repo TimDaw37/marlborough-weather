@@ -1,0 +1,293 @@
+{
+  "source": "Rev. T. A. Preston, Report of the Marlborough College Natural History Society, No. 18 (Christmas 1873), pp. 96-160 (reportmarlborou01unkngoog)",
+  "species_count": 14,
+  "years": [
+    1865,
+    1866,
+    1867,
+    1868,
+    1869,
+    1870,
+    1871,
+    1872,
+    1873
+  ],
+  "composite_10sp_vs_jfm": {
+    "slope_days_per_c": -7.07,
+    "r": -0.8338,
+    "t_stat_df7": -4.0
+  },
+  "composite_10sp_vs_fma": {
+    "slope_days_per_c": -6.19,
+    "r": -0.5756,
+    "t_stat_df7": -1.86
+  },
+  "composite_annual": [
+    {
+      "year": 1865,
+      "composite10_doy": 89.6,
+      "jfm_c": 1.59,
+      "fma_c": 4.68
+    },
+    {
+      "year": 1866,
+      "composite10_doy": 74.6,
+      "jfm_c": 4.26,
+      "fma_c": 5.11
+    },
+    {
+      "year": 1867,
+      "composite10_doy": 69.7,
+      "jfm_c": 2.89,
+      "fma_c": 5.46
+    },
+    {
+      "year": 1868,
+      "composite10_doy": 69.9,
+      "jfm_c": 4.52,
+      "fma_c": 6.05
+    },
+    {
+      "year": 1869,
+      "composite10_doy": 53.6,
+      "jfm_c": 4.78,
+      "fma_c": 6.19
+    },
+    {
+      "year": 1870,
+      "composite10_doy": 80.0,
+      "jfm_c": 2.65,
+      "fma_c": 4.19
+    },
+    {
+      "year": 1871,
+      "composite10_doy": 74.1,
+      "jfm_c": 3.94,
+      "fma_c": 6.68
+    },
+    {
+      "year": 1872,
+      "composite10_doy": 58.5,
+      "jfm_c": 5.8,
+      "fma_c": 6.72
+    },
+    {
+      "year": 1873,
+      "composite10_doy": 68.4,
+      "jfm_c": 3.56,
+      "fma_c": 4.19
+    }
+  ],
+  "species_summary": [
+    {
+      "preston_num": 110,
+      "latin_name": "Galanthus nivalis",
+      "common_name": "Snowdrop",
+      "guild": "Early spring (Jan\u2013Feb)",
+      "mean_doy": 32.8,
+      "min_doy": 11,
+      "max_doy": 51,
+      "range_days": 40,
+      "temp_window": "JF",
+      "slope_days_per_c": -7.08,
+      "r": -0.852,
+      "t_stat_df7": -4.3,
+      "prev6wk_r": -0.862
+    },
+    {
+      "preston_num": 101,
+      "latin_name": "Corylus avellana",
+      "common_name": "Hazel",
+      "guild": "Early spring (Jan\u2013Feb)",
+      "mean_doy": 41.0,
+      "min_doy": 17,
+      "max_doy": 69,
+      "range_days": 52,
+      "temp_window": "JF",
+      "slope_days_per_c": -6.64,
+      "r": -0.62,
+      "t_stat_df7": -2.09,
+      "prev6wk_r": -0.747
+    },
+    {
+      "preston_num": 3,
+      "latin_name": "Ranunculus ficaria",
+      "common_name": "Lesser Celandine",
+      "guild": "Early spring (Jan\u2013Feb)",
+      "mean_doy": 47.2,
+      "min_doy": 30,
+      "max_doy": 65,
+      "range_days": 35,
+      "temp_window": "JF",
+      "slope_days_per_c": -6.75,
+      "r": -0.909,
+      "t_stat_df7": -5.76,
+      "prev6wk_r": -0.738
+    },
+    {
+      "preston_num": 109,
+      "latin_name": "Narcissus pseudonarcissus",
+      "common_name": "Daffodil",
+      "guild": "Mid spring (Mar)",
+      "mean_doy": 65.3,
+      "min_doy": 43,
+      "max_doy": 93,
+      "range_days": 50,
+      "temp_window": "JFM",
+      "slope_days_per_c": -9.21,
+      "r": -0.743,
+      "t_stat_df7": -2.93,
+      "prev6wk_r": -0.734
+    },
+    {
+      "preston_num": 1,
+      "latin_name": "Anemone nemorosa",
+      "common_name": "Wood Anemone",
+      "guild": "Mid spring (Mar)",
+      "mean_doy": 71.2,
+      "min_doy": 58,
+      "max_doy": 96,
+      "range_days": 38,
+      "temp_window": "JFM",
+      "slope_days_per_c": -7.91,
+      "r": -0.851,
+      "t_stat_df7": -4.28,
+      "prev6wk_r": -0.621
+    },
+    {
+      "preston_num": 7,
+      "latin_name": "Caltha palustris",
+      "common_name": "Marsh Marigold",
+      "guild": "Mid spring (Mar)",
+      "mean_doy": 73.4,
+      "min_doy": 45,
+      "max_doy": 103,
+      "range_days": 58,
+      "temp_window": "JFM",
+      "slope_days_per_c": -8.41,
+      "r": -0.576,
+      "t_stat_df7": -1.87,
+      "prev6wk_r": 0.011
+    },
+    {
+      "preston_num": 93,
+      "latin_name": "Primula veris",
+      "common_name": "Cowslip",
+      "guild": "Mid spring (Mar\u2013Apr)",
+      "mean_doy": 88.7,
+      "min_doy": 79,
+      "max_doy": 97,
+      "range_days": 18,
+      "temp_window": "FMA",
+      "slope_days_per_c": -3.64,
+      "r": -0.516,
+      "t_stat_df7": -1.59,
+      "prev6wk_r": -0.427
+    },
+    {
+      "preston_num": 41,
+      "latin_name": "Prunus spinosa",
+      "common_name": "Blackthorn (Sloe)",
+      "guild": "Mid spring (Mar\u2013Apr)",
+      "mean_doy": 90.8,
+      "min_doy": 51,
+      "max_doy": 106,
+      "range_days": 55,
+      "temp_window": "FMA",
+      "slope_days_per_c": -9.11,
+      "r": -0.549,
+      "t_stat_df7": -1.74,
+      "prev6wk_r": -0.361
+    },
+    {
+      "preston_num": 13,
+      "latin_name": "Cardamine pratensis",
+      "common_name": "Cuckoo-flower",
+      "guild": "Mid spring (Mar\u2013Apr)",
+      "mean_doy": 97.0,
+      "min_doy": 72,
+      "max_doy": 112,
+      "range_days": 40,
+      "temp_window": "FMA",
+      "slope_days_per_c": -10.24,
+      "r": -0.759,
+      "t_stat_df7": -3.08,
+      "prev6wk_r": -0.288
+    },
+    {
+      "preston_num": 111,
+      "latin_name": "Hyacinthoides non-scripta",
+      "common_name": "Bluebell",
+      "guild": "Mid spring (Mar\u2013Apr)",
+      "mean_doy": 101.9,
+      "min_doy": 91,
+      "max_doy": 112,
+      "range_days": 21,
+      "temp_window": "FMA",
+      "slope_days_per_c": -5.0,
+      "r": -0.787,
+      "t_stat_df7": -3.38,
+      "prev6wk_r": -0.048
+    },
+    {
+      "preston_num": 26,
+      "latin_name": "Aesculus hippocastanum",
+      "common_name": "Horse Chestnut",
+      "guild": "Late spring (May)",
+      "mean_doy": 121.3,
+      "min_doy": 115,
+      "max_doy": 132,
+      "range_days": 17,
+      "temp_window": "MAM",
+      "slope_days_per_c": -1.08,
+      "r": -0.12,
+      "t_stat_df7": -0.32,
+      "prev6wk_r": 0.629
+    },
+    {
+      "preston_num": 25,
+      "latin_name": "Acer campestre",
+      "common_name": "Field Maple",
+      "guild": "Late spring (May)",
+      "mean_doy": 124.3,
+      "min_doy": 112,
+      "max_doy": 135,
+      "range_days": 23,
+      "temp_window": "MAM",
+      "slope_days_per_c": -1.88,
+      "r": -0.141,
+      "t_stat_df7": -0.38,
+      "prev6wk_r": 0.72
+    },
+    {
+      "preston_num": 50,
+      "latin_name": "Crataegus monogyna",
+      "common_name": "Hawthorn",
+      "guild": "Late spring (May)",
+      "mean_doy": 127.9,
+      "min_doy": 120,
+      "max_doy": 134,
+      "range_days": 14,
+      "temp_window": "MAM",
+      "slope_days_per_c": -2.72,
+      "r": -0.375,
+      "t_stat_df7": -1.07,
+      "prev6wk_r": -0.086
+    },
+    {
+      "preston_num": 49,
+      "latin_name": "Rosa canina",
+      "common_name": "Dog Rose",
+      "guild": "Late spring (May\u2013Jun)",
+      "mean_doy": 150.7,
+      "min_doy": 142,
+      "max_doy": 164,
+      "range_days": 22,
+      "temp_window": "MAM",
+      "slope_days_per_c": -7.65,
+      "r": -0.646,
+      "t_stat_df7": -2.24,
+      "prev6wk_r": -0.375
+    }
+  ]
+}

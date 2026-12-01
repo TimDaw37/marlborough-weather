@@ -1,0 +1,77 @@
+{
+  "tmax": {
+    "n_months": 384,
+    "offset_college_minus_haduk_c": 0.03,
+    "sd_monthly_difference_c": 0.269,
+    "r_monthly": 0.9988,
+    "offset_1961_1983_c": -0.005,
+    "offset_1984_1993_c": 0.107,
+    "drift_c_per_decade": 0.038,
+    "drift_p": 0.0086
+  },
+  "tmin": {
+    "n_months": 384,
+    "offset_college_minus_haduk_c": -0.006,
+    "sd_monthly_difference_c": 0.337,
+    "r_monthly": 0.9963,
+    "offset_1961_1983_c": -0.025,
+    "offset_1984_1993_c": 0.036,
+    "drift_c_per_decade": 0.068,
+    "drift_p": 0.0002
+  },
+  "rain": {
+    "n_complete_years": 24,
+    "years": [
+      1961,
+      1966,
+      1969,
+      1970,
+      1971,
+      1972,
+      1973,
+      1974,
+      1975,
+      1976,
+      1977,
+      1980,
+      1981,
+      1982,
+      1983,
+      1984,
+      1985,
+      1986,
+      1987,
+      1988,
+      1990,
+      1991,
+      1992,
+      1993
+    ],
+    "ratio_college_over_haduk": 1.0051,
+    "r_annual": 0.9977,
+    "n_months": 368,
+    "r_monthly": 0.9846,
+    "annual_ratio_sd": 0.0092
+  },
+  "backtest_annual": {
+    "temp_mean_error_c": -0.003,
+    "temp_mae_c": 0.075,
+    "n_temp": 29,
+    "rain_mean_error_mm": 0.6,
+    "rain_mae_mm": 1.7,
+    "n_rain": 29
+  },
+  "note": "HadUK-Grid is interpolated from station observations and used Marlborough College itself until it closed, so agreement in 1961-1993 is expected and is not a fully independent test. After 1993 the grid cell relies on surrounding stations.",
+  "grid": "HadUK-Grid v1.3.2.ceda, 1 km, monthly; cell nearest 51.416 N, 1.735 W (MIDAS 00891; OSGB approx. SU 1852 6858)",
+  "offsets_applied": {
+    "tmax_c": 0.03,
+    "tmin_c": -0.006,
+    "rain_ratio": 1.0051,
+    "overlap": "1961-1993"
+  },
+  "column_datum_shift_vs_raw_c": {
+    "mean_temp_c_raw": 0.0,
+    "mean_temp_c_hom_college_1984": 0.0,
+    "mean_temp_c_hom_college_pre1984": -0.044
+  }
+}

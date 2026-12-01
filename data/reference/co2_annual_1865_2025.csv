@@ -1,0 +1,162 @@
+year,co2_ppm,source
+1865,286.3,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1866,286.5,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1867,286.8,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1868,287.1,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1869,287.5,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1870,287.9,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1871,288.3,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1872,288.8,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1873,289.1,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1874,289.4,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1875,289.5,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1876,289.5,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1877,289.6,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1878,289.6,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1879,289.6,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1880,289.8,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1881,289.9,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1882,290.1,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1883,290.3,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1884,290.6,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1885,290.9,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1886,291.3,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1887,291.8,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1888,292.2,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1889,292.6,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1890,293.0,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1891,293.6,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1892,294.1,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1893,294.6,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1894,295.1,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1895,295.5,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1896,295.9,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1897,296.0,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1898,296.0,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1899,296.0,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1900,296.1,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1901,296.2,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1902,296.4,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1903,296.7,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1904,297.0,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1905,297.4,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1906,297.9,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1907,298.3,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1908,298.7,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1909,299.1,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1910,299.3,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1911,299.5,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1912,299.8,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1913,300.2,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1914,300.6,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1915,301.1,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1916,301.6,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1917,302.1,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1918,302.6,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1919,303.0,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1920,303.4,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1921,303.7,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1922,303.9,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1923,304.1,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1924,304.4,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1925,304.7,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1926,305.0,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1927,305.4,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1928,305.8,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1929,306.2,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1930,306.6,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1931,307.0,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1932,307.3,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1933,307.6,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1934,308.0,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1935,308.4,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1936,308.7,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1937,309.2,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1938,309.6,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1939,310.1,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1940,310.5,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1941,310.8,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1942,311.0,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1943,311.0,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1944,311.0,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1945,310.9,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1946,310.8,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1947,310.8,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1948,310.9,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1949,311.0,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1950,311.2,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1951,311.5,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1952,311.8,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1953,312.2,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1954,312.8,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1955,313.5,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1956,314.1,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1957,314.7,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1958,315.2,"Law Dome spline (MacFarling Meure et al. 2006, via NOAA NCEI)"
+1959,315.98,NOAA GML Mauna Loa annual mean
+1960,316.91,NOAA GML Mauna Loa annual mean
+1961,317.64,NOAA GML Mauna Loa annual mean
+1962,318.45,NOAA GML Mauna Loa annual mean
+1963,318.99,NOAA GML Mauna Loa annual mean
+1964,319.62,NOAA GML Mauna Loa annual mean
+1965,320.04,NOAA GML Mauna Loa annual mean
+1966,321.37,NOAA GML Mauna Loa annual mean
+1967,322.18,NOAA GML Mauna Loa annual mean
+1968,323.05,NOAA GML Mauna Loa annual mean
+1969,324.62,NOAA GML Mauna Loa annual mean
+1970,325.68,NOAA GML Mauna Loa annual mean
+1971,326.32,NOAA GML Mauna Loa annual mean
+1972,327.46,NOAA GML Mauna Loa annual mean
+1973,329.68,NOAA GML Mauna Loa annual mean
+1974,330.19,NOAA GML Mauna Loa annual mean
+1975,331.13,NOAA GML Mauna Loa annual mean
+1976,332.03,NOAA GML Mauna Loa annual mean
+1977,333.84,NOAA GML Mauna Loa annual mean
+1978,335.41,NOAA GML Mauna Loa annual mean
+1979,336.84,NOAA GML Mauna Loa annual mean
+1980,338.76,NOAA GML Mauna Loa annual mean
+1981,340.12,NOAA GML Mauna Loa annual mean
+1982,341.48,NOAA GML Mauna Loa annual mean
+1983,343.15,NOAA GML Mauna Loa annual mean
+1984,344.87,NOAA GML Mauna Loa annual mean
+1985,346.35,NOAA GML Mauna Loa annual mean
+1986,347.61,NOAA GML Mauna Loa annual mean
+1987,349.31,NOAA GML Mauna Loa annual mean
+1988,351.69,NOAA GML Mauna Loa annual mean
+1989,353.2,NOAA GML Mauna Loa annual mean
+1990,354.45,NOAA GML Mauna Loa annual mean
+1991,355.7,NOAA GML Mauna Loa annual mean
+1992,356.54,NOAA GML Mauna Loa annual mean
+1993,357.21,NOAA GML Mauna Loa annual mean
+1994,358.96,NOAA GML Mauna Loa annual mean
+1995,360.97,NOAA GML Mauna Loa annual mean
+1996,362.74,NOAA GML Mauna Loa annual mean
+1997,363.88,NOAA GML Mauna Loa annual mean
+1998,366.84,NOAA GML Mauna Loa annual mean
+1999,368.54,NOAA GML Mauna Loa annual mean
+2000,369.71,NOAA GML Mauna Loa annual mean
+2001,371.32,NOAA GML Mauna Loa annual mean
+2002,373.45,NOAA GML Mauna Loa annual mean
+2003,375.98,NOAA GML Mauna Loa annual mean
+2004,377.7,NOAA GML Mauna Loa annual mean
+2005,379.98,NOAA GML Mauna Loa annual mean
+2006,382.09,NOAA GML Mauna Loa annual mean
+2007,384.02,NOAA GML Mauna Loa annual mean
+2008,385.83,NOAA GML Mauna Loa annual mean
+2009,387.64,NOAA GML Mauna Loa annual mean
+2010,390.1,NOAA GML Mauna Loa annual mean
+2011,391.85,NOAA GML Mauna Loa annual mean
+2012,394.06,NOAA GML Mauna Loa annual mean
+2013,396.74,NOAA GML Mauna Loa annual mean
+2014,398.81,NOAA GML Mauna Loa annual mean
+2015,401.01,NOAA GML Mauna Loa annual mean
+2016,404.41,NOAA GML Mauna Loa annual mean
+2017,406.76,NOAA GML Mauna Loa annual mean
+2018,408.72,NOAA GML Mauna Loa annual mean
+2019,411.65,NOAA GML Mauna Loa annual mean
+2020,414.21,NOAA GML Mauna Loa annual mean
+2021,416.41,NOAA GML Mauna Loa annual mean
+2022,418.53,NOAA GML Mauna Loa annual mean
+2023,421.08,NOAA GML Mauna Loa annual mean
+2024,424.61,NOAA GML Mauna Loa annual mean
+2025,427.35,NOAA GML Mauna Loa annual mean

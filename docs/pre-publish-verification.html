@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-publication checks — A Wiltshire Weather Archive</title>
+<style>
+  :root {
+    --bg: #faf8f4;
+    --surface: #ffffff;
+    --ink: #1b2430;
+    --muted: #5a6577;
+    --border: #e2dcd2;
+    --navy: #1b4965;
+    --amber: #ca6702;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.55;
+  }
+  header.hero {
+    background: linear-gradient(135deg, #16384f 0%, #1b4965 55%, #245f73 100%);
+    color: #fff;
+    padding: 1.15rem 1.5rem 1.25rem;
+    border-bottom: 4px solid var(--amber);
+  }
+  header.hero a.back {
+    color: #f4d58d;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  header.hero a.back:hover { text-decoration: underline; }
+  header.hero h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.35rem, 4.2vw, 2rem);
+    margin: 0.45rem 0 0;
+    font-weight: 700;
+    line-height: 1.25;
+    max-width: 46rem;
+  }
+  main.doc {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 1.4rem 1.25rem 3rem;
+  }
+  main.doc h1, main.doc h2, main.doc h3, main.doc h4 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--navy);
+    line-height: 1.3;
+  }
+  main.doc h1 { font-size: 1.6rem; }
+  main.doc h2 {
+    font-size: 1.35rem;
+    border-top: 1px solid var(--border);
+    padding-top: 1.15rem;
+    margin-top: 1.6rem;
+    scroll-margin-top: 0.8rem;
+  }
+  main.doc h3 { font-size: 1.12rem; margin-top: 1.2rem; }
+  main.doc p, main.doc li { font-size: 1.02rem; }
+  main.doc a { color: var(--navy); }
+  main.doc blockquote {
+    margin: 1rem 0;
+    padding: 0.15rem 0 0.15rem 1rem;
+    border-left: 4px solid var(--amber);
+    color: #333;
+    font-style: italic;
+  }
+  main.doc code {
+    font-size: 0.88em;
+    background: #efeae2;
+    padding: 0.1em 0.3em;
+    border-radius: 3px;
+  }
+  main.doc pre {
+    overflow-x: auto;
+    background: #efeae2;
+    padding: 0.8rem 1rem;
+    border-radius: 6px;
+    font-size: 0.82rem;
+  }
+  main.doc pre code { background: none; padding: 0; }
+  .table-wrap { overflow-x: auto; margin: 1rem 0; -webkit-overflow-scrolling: touch; }
+  table.data { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  table.data th, table.data td { padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  table.data th { background: #f5f2ec; color: var(--navy); font-weight: 700; }
+  nav.year-jump { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0 0 1.4rem; }
+  nav.year-jump a {
+    display: inline-block;
+    padding: 0.28rem 0.5rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--navy);
+    text-decoration: none;
+    font-size: 0.86rem;
+    font-variant-numeric: tabular-nums;
+  }
+  nav.year-jump a:hover { background: #f5f2ec; }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    padding: 1.4rem 1rem 2.2rem;
+    border-top: 1px solid var(--border);
+  }
+  footer a.back { color: var(--navy); font-weight: 600; text-decoration: none; }
+  footer a.back:hover { text-decoration: underline; }
+  @media (max-width: 600px) {
+    header.hero { padding: 1rem 1.1rem 1.1rem; }
+    main.doc { padding: 1.1rem 1.05rem 2.4rem; }
+    main.doc p, main.doc li { font-size: 1rem; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <a class="back" href="index.html">← A Wiltshire Weather Archive</a>
+  <h1>Pre-publication checks</h1>
+</header>
+<main class="doc">
+<p>Before pushing this repository to GitHub (and before submitting the manuscript to <em>WANHM</em> or emailing the CEDA bug report), work through these quick checks:</p>
+<h2 id="1-author-repo-details">1. Author &amp; repo details</h2>
+<p>These are now filled in (Tim Daw, Sarsen.org; repository <code>marlborough-weather</code> under TimDaw37). The local folder name is unchanged (<code>wiltshire-weather-bhl</code>).</p>
+<ul>
+<li>[x] <code>LICENSE</code> copyright: Tim Daw, Sarsen.org.</li>
+<li>[x] <code>CITATION.cff</code>: family-names Daw, given-names Tim, affiliation Sarsen.org; <code>repository-code</code> https://github.com/TimDaw37/marlborough-weather; <code>url</code> https://timdaw37.github.io/marlborough-weather/.</li>
+<li>[x] <code>README.md</code> and the report appendix give the GitHub and GitHub Pages URLs.</li>
+</ul>
+<h2 id="2-visual-interactive-verification">2. Visual &amp; Interactive Verification</h2>
+<ul>
+<li>[x] <code>docs/index.html</code> works in the browser (checked 1 December 2026).</li>
+</ul>
+<ol>
+<li><strong>Hero and WANHM 1954–1978</strong> (the page opens by naming the archives, then WANHM as the key source not previously brought together; the 25-report table with summary and scan links, then the monthly heatmap; toggle Temp / Rain / Sun; click cells such as Jan 1963, Oct 1960, Jul 1976)</li>
+<li><strong>Evidence: 160-year climate (1865–2025)</strong> (hover points/bars, toggle the <strong>30-Yr WMO Normal</strong>, try the preset era buttons and custom years; pick a <strong>Trend view</strong> a–e and tick <em>Same view for HadCET</em>)</li>
+<li><strong>Evidence: Preston 1865–1873</strong> (switch between the 10-species composite and individual species)</li>
+<li><strong>Evidence: MIDAS audit &amp; rural neighbours</strong> (test the one-click CSV download buttons)</li>
+<li><strong>Contents</strong> at the foot of the page: every public file is linked (check the count against <code>git ls-files</code> before publishing).</li>
+</ol>
+<ul>
+<li>[ ] Spot-check the figures in <code>charts/</code> (<code>fig1</code>, <code>fig2</code>, <code>fig5</code>–<code>fig9</code>), the sample checks in <code>VERIFY_SAMPLES.md</code>, and the full manuscript <code>WANHM_Weather_Records_Report.md</code>.</li>
+<li>[x] WANHM wording decided (1 December 2026): the verbatim transcription stays local (only <code>articles/wanham_weather_reports_1954_1978.md</code> is in <code>.gitignore</code>); the public file is <code>articles/wanham_weather_1954_1978_summaries.md</code> (own-words summaries, at most one quotation under 25 words per year, page scan links, numeric figures). The public data files carry numbers and short labels only; the JSON has no narrative text.</li>
+<li>[ ] Review <code>CEDA_MIDAS_00891_Marlborough_Bug_Report.md</code> before emailing <code>support@ceda.ac.uk</code>.</li>
+</ul>
+<h2 id="3-publish-to-github-enable-github-pages">3. Publish to GitHub &amp; Enable GitHub Pages</h2>
+<p>Run from the local repository root (<code>wiltshire-weather-bhl</code>). Create the empty GitHub repository <code>TimDaw37/marlborough-weather</code> first if it does not already exist, then:</p>
+<pre><code>git status
+git add .
+git commit -m &quot;Initial release: Marlborough weather archive (1865-2025)&quot;
+git remote add origin https://github.com/TimDaw37/marlborough-weather.git
+git push -u origin main</code></pre>
+<p>Then in GitHub → <strong>Settings → Pages</strong>:</p>
+<ul>
+<li><strong>Source:</strong> <code>Deploy from a branch</code></li>
+<li><strong>Branch:</strong> <code>main</code> → Folder: <code>/docs</code> → <strong>Save</strong></li>
+</ul>
+<p>The interactive climate explorer will be live at <code>https://timdaw37.github.io/marlborough-weather/</code> within about a minute.</p>
+</main>
+<footer>
+  <p><a class="back" href="index.html">← A Wiltshire Weather Archive</a></p>
+</footer>
+</body>
+</html>

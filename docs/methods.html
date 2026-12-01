@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Methods — A Wiltshire Weather Archive</title>
+<style>
+  :root {
+    --bg: #faf8f4;
+    --surface: #ffffff;
+    --ink: #1b2430;
+    --muted: #5a6577;
+    --border: #e2dcd2;
+    --navy: #1b4965;
+    --amber: #ca6702;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.55;
+  }
+  header.hero {
+    background: linear-gradient(135deg, #16384f 0%, #1b4965 55%, #245f73 100%);
+    color: #fff;
+    padding: 1.15rem 1.5rem 1.25rem;
+    border-bottom: 4px solid var(--amber);
+  }
+  header.hero a.back {
+    color: #f4d58d;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  header.hero a.back:hover { text-decoration: underline; }
+  header.hero h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.35rem, 4.2vw, 2rem);
+    margin: 0.45rem 0 0;
+    font-weight: 700;
+    line-height: 1.25;
+    max-width: 46rem;
+  }
+  main.doc {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 1.4rem 1.25rem 3rem;
+  }
+  main.doc h1, main.doc h2, main.doc h3, main.doc h4 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--navy);
+    line-height: 1.3;
+  }
+  main.doc h1 { font-size: 1.6rem; }
+  main.doc h2 {
+    font-size: 1.35rem;
+    border-top: 1px solid var(--border);
+    padding-top: 1.15rem;
+    margin-top: 1.6rem;
+    scroll-margin-top: 0.8rem;
+  }
+  main.doc h3 { font-size: 1.12rem; margin-top: 1.2rem; }
+  main.doc p, main.doc li { font-size: 1.02rem; }
+  main.doc a { color: var(--navy); }
+  main.doc blockquote {
+    margin: 1rem 0;
+    padding: 0.15rem 0 0.15rem 1rem;
+    border-left: 4px solid var(--amber);
+    color: #333;
+    font-style: italic;
+  }
+  main.doc code {
+    font-size: 0.88em;
+    background: #efeae2;
+    padding: 0.1em 0.3em;
+    border-radius: 3px;
+  }
+  main.doc pre {
+    overflow-x: auto;
+    background: #efeae2;
+    padding: 0.8rem 1rem;
+    border-radius: 6px;
+    font-size: 0.82rem;
+  }
+  main.doc pre code { background: none; padding: 0; }
+  .table-wrap { overflow-x: auto; margin: 1rem 0; -webkit-overflow-scrolling: touch; }
+  table.data { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  table.data th, table.data td { padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  table.data th { background: #f5f2ec; color: var(--navy); font-weight: 700; }
+  nav.year-jump { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0 0 1.4rem; }
+  nav.year-jump a {
+    display: inline-block;
+    padding: 0.28rem 0.5rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--navy);
+    text-decoration: none;
+    font-size: 0.86rem;
+    font-variant-numeric: tabular-nums;
+  }
+  nav.year-jump a:hover { background: #f5f2ec; }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    padding: 1.4rem 1rem 2.2rem;
+    border-top: 1px solid var(--border);
+  }
+  footer a.back { color: var(--navy); font-weight: 600; text-decoration: none; }
+  footer a.back:hover { text-decoration: underline; }
+  @media (max-width: 600px) {
+    header.hero { padding: 1rem 1.1rem 1.1rem; }
+    main.doc { padding: 1.1rem 1.05rem 2.4rem; }
+    main.doc p, main.doc li { font-size: 1rem; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <a class="back" href="index.html">← A Wiltshire Weather Archive</a>
+  <h1>Methods</h1>
+</header>
+<main class="doc">
+<p>How the Marlborough series, the WANHM tables and the trend views were put together, how to rebuild them, and what cannot be rebuilt from this repository. Plain language first; the details follow. The file-by-file column guide is in <a href="data-dictionary.html">DATA_DICTIONARY.md</a>; changes over time are in <a href="changelog.html">CHANGELOG.md</a>.</p>
+<h2 id="1-the-main-idea">1. The main idea</h2>
+<p>The series is assembled from several archives, listed in the README and on the interactive page: the Marlborough College observations (Met Office MIDAS Open at CEDA), the Met Office <em>Monthly Weather Report</em>, the Met Office Ten Year Rainfall Sheets via <em>Rainfall Rescue</em>, Met Office HadUK-Grid, neighbouring rural stations and RAF Lyneham, Central England Temperature, and the Victorian <em>Report of the Marlborough College Natural History Society</em>. The key source, and the one not previously brought together, is the set of 25 annual weather reports printed in the <em>Wiltshire Archaeological and Natural History Magazine</em> (WANHM) for 1954–1978, written for the Wiltshire Archaeological and Natural History Society (WANHS) by R. A. U. Jennings (1954–65) and T. E. Rogers (1966–78). They are anchored to the Marlborough College weather station.</p>
+<p>Principles: read from the scans or the original source; keep the source of every year in the data; leave gaps empty rather than filling them; say what is not known; keep copyrighted text out of the public files.</p>
+<h2 id="2-sources-and-licences">2. Sources and licences</h2>
+<div class="table-wrap"><table class="data"><thead><tr><th>Source</th><th>Used for</th><th>Licence or status</th></tr></thead><tbody><tr><td><em>Report of the Marlborough College Natural History Society</em> (MCNHS), 1865–1883, Internet Archive scans</td><td>Victorian monthly and annual tables; Preston&#x27;s flowering dates</td><td>Public domain (pre-1929)</td></tr><tr><td>Met Office <em>Monthly Weather Report</em> (MWR), 1884–85 and 1905–20</td><td>Annual and monthly College values</td><td>Open Government Licence v3 (OGL)</td></tr><tr><td>Met Office MIDAS Open, station 00891 Marlborough College, <code>dataset-version-202607</code></td><td>Daily temperature and rainfall, 1875–1996</td><td>OGL v3</td></tr><tr><td>MIDAS Open stations 00819, 00820, 00852, 00883, 00888, 00892</td><td>Six rural neighbours (1921–1996)</td><td>OGL v3</td></tr><tr><td>MIDAS Open station metadata</td><td>Choosing neighbours; capability files</td><td>OGL v3</td></tr><tr><td>Rainfall Rescue (Hawkins et al. 2022), Ten-Year Sheets for Marlborough College and Marlborough–Mildenhall</td><td>Annual rainfall 1886–1960 and gaps</td><td>CC BY 4.0</td></tr><tr><td>Met Office HadUK-Grid v1.3.2.ceda, 1 km monthly, College cell</td><td>1994–2025</td><td>OGL v3</td></tr><tr><td>Met Office HadCET; HadUKP (HadEWP, HadSEEP, HadSWEP, HadCEP)</td><td>Context and sense checks</td><td>OGL v3</td></tr><tr><td>NOAA GHCN-Daily, RAF Lyneham (UKE00102158)</td><td>Reference series and calibration</td><td>NOAA public data; cite NOAA NCEI</td></tr><tr><td>NOAA Global Monitoring Laboratory, Mauna Loa annual mean CO2</td><td>CO2 from 1959</td><td>NOAA public data; cite NOAA GML</td></tr><tr><td>Law Dome ice-core CO2 spline, MacFarling Meure et al. (2006), via NOAA NCEI Paleoclimatology</td><td>CO2 for 1865–1958</td><td>NOAA public data; cite the paper</td></tr><tr><td>WANHM 1954–1978, Internet Archive scans</td><td>The key source, not previously brought together</td><td>Copyright of the Society and authors. Only our own summaries, numbers and short labels are published; at most one short quotation per year (under 25 words)</td></tr></tbody></table></div>
+<p>Code is MIT; our transcriptions, derived data, text and figures are CC BY 4.0 (see <a href="https://github.com/TimDaw37/marlborough-weather/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE</a>). The only neighbouring-station acknowledgement kept is the sentence in the README and report: thanks to Eric Gilbert, https://www.windrushweather.co.uk/ (his data are not in this repository).</p>
+<h2 id="3-the-college-series-1865-1993">3. The College series, 1865–1993</h2>
+<p>Built by <code>scripts/build_college_master_1865_1993.py</code> into <code>data/marlborough_college_1865_1993_annual.csv</code>.</p>
+<p><strong>Temperature (annual mean, °C).</strong></p>
+<ul>
+<li>1865–1883: the Victorian adopted mean (the College&#x27;s published mean).</li>
+<li>1884–1885: MWR Table II means, reduced by 0.369 °C (see section 5).</li>
+<li>1886–1993: MIDAS where all twelve months exist (each month with at least 24 daily values; annual value is the mean of the monthly means), otherwise the MWR annual mean for 1905–1920; otherwise blank.</li>
+</ul>
+<p><strong>Rainfall (annual total, mm).</strong></p>
+<ul>
+<li>1865–1883: Victorian tables. 1884–1885: MWR.</li>
+<li>1886–1920: Rainfall Rescue (see section 4). The missing months in 1886 (January–February) and 1900 (February) are bridged from the Marlborough–Mildenhall gauge (2.5 km away) scaled by 1.0476 (54 overlapping years, monthly r = 0.978).</li>
+<li>1921–1993: MIDAS daily rainfall with each observation attributed to the day before the reading date (<code>ob_date − 1 day</code>; the morning reading covers the previous day), only where every month has at least 25 daily values (1960 is exempt because it is replaced). Three proven MIDAS errors are replaced from the Ten-Year Sheets: all of 1960, August 1932 and June 1951 (the bug report has the details).</li>
+<li>Where MIDAS is incomplete (1967, 1968, 1978) the WANHM printed totals are used; 1924 comes from the Ten-Year Sheet.</li>
+</ul>
+<h2 id="4-rainfall-rescue-first">4. Rainfall Rescue first</h2>
+<p>Where Rainfall Rescue and the Monthly Weather Report differ, Rainfall Rescue is used. It transcribes the Met Office Ten Year Rainfall Sheets, which were compiled after the Monthly Weather Report and incorporate later corrections, and each value was keyed independently by several volunteers (Hawkins et al. 2022, <em>Geoscience Data Journal</em> 10(2), 246–261, https://doi.org/10.1002/gdj3.107). MWR totals for 1909, 1919 and 1920 differ by up to 0.5 in.</p>
+<h2 id="5-site-and-instrument-adjustments">5. Site and instrument adjustments</h2>
+<ul>
+<li><strong>Glaisher stand (1884–1885).</strong> Raw (Tmax + Tmin) / 2 in the Victorian years sits 0.369 °C warmer than Preston&#x27;s published adopted mean, consistent with the open Glaisher stand. The 1884–85 MWR means are reduced by 0.369 °C to the adopted-mean basis. The 1865–83 adopted means are used as published.</li>
+<li><strong>The 1984 step (0.145 °C).</strong> Against RAF Lyneham, the College runs about 0.145 °C warmer from 1984 (a site or instrument change). The main column <code>mean_temp_c_raw</code> keeps the College as measured. The alternative column <code>mean_temp_c_hom_college_pre1984</code> subtracts 0.145 °C for 1984–1993, and 0.044 °C more after the HadUK-Grid join, to give a series on the pre-1984 level. Trends using it differ by less than 0.01 °C per decade.</li>
+<li><strong>1990–93 maximum-temperature step.</strong> Against six rural neighbours, the College&#x27;s maximum temperature jumps by about 0.37 °C around 1990 (SNHT statistic 14.9; confirmed independently at Lambourn, Lacock and Leckford). RAF Lyneham shows nothing of the kind. We flag it and do not adjust for it. It is part of the raw series and it matters for the trend views (section 10).</li>
+<li><strong>Urban heat.</strong> Night-time minima show no drift against the rural composite for 1921–1993 (+0.002 °C per decade, p = 0.88).</li>
+</ul>
+<h2 id="6-joining-haduk-grid-1994-2025">6. Joining HadUK-Grid (1994–2025)</h2>
+<p>For 1961–1993 the College and the HadUK-Grid 1 km cell containing it agree closely (monthly r = 0.999 for maximum and 0.996 for minimum temperature, 384 months). Offsets over that overlap are applied from 1994: Tmax +0.03 °C, Tmin −0.006 °C, rainfall ×1.0051. These are in <code>data/haduk_college_overlap_stats.json</code>. Caution: HadUK-Grid used the College&#x27;s own observations until it closed, so the agreement is expected and not independent; after 1993 the grid relies on surrounding stations. Using the 1961–1983 offsets instead would lower 1994–2025 by about 0.03 °C.</p>
+<p>Built by <code>scripts/build_modern_extension_and_trends.py</code>. Labelled in the data as &quot;Met Office HadUK-Grid, adjusted to Marlborough College&quot;.</p>
+<h2 id="7-gaps">7. Gaps</h2>
+<p>Years without a complete record are blank, not filled: temperature 1870, 1886–88, 1891, 1894–1904, 1924, 1945, 1951, 1962–64 and 1989 (23 years; 138 of 161 present); rainfall 1962–64 and 1989 (157 of 161 present).</p>
+<h2 id="8-wanhm-tables-and-summaries">8. WANHM tables and summaries</h2>
+<p>The reports were transcribed from the Internet Archive page scans, not from the OCR text, which destroys the <code>+</code>, <code>-</code> and <code>O</code> symbols and corrupts numerals. The monthly tables (<code>data/wanham_monthly_anomalies_1954_1978.csv</code>, 300 months) keep the symbols as printed (<code>raw_T</code>, <code>raw_R</code>, <code>raw_S</code>) and add a standard form (<code>std_*</code>) and an integer score from −3 to +3 (<code>score_*</code>). Corrections made when standardising:</p>
+<ul>
+<li><strong>1954 and 1955 rainfall signs</strong> were reversed in print (<code>+</code> meant better, so drier); from 1956 <code>+</code> means wetter. The standard form follows 1956 onward.</li>
+<li><strong>Column order</strong> is T, R, S except in 1959 and 1962–1965, where it is R, T, S; recorded in <code>raw_column_order</code>.</li>
+<li><strong>Triple signs</strong> (<code>+++</code>, <code>---</code>) appear from 1960 although the legend defines only single and double signs.</li>
+<li>Four original print errors are kept and flagged in <code>data_note</code>.</li>
+</ul>
+<p>Printed annual totals and averages (1966–1978) and monthly figures (1976–1978) are in the <code>wanham_*</code> numeric files. The year-by-year summaries (<a href="wanhm-summaries.html">articles/wanham_weather_1954_1978_summaries.md</a>) are our own words, with one short quotation at most per year and a link to the exact Internet Archive page. For 1954–1965 the report prints no annual totals, so the summaries show the College measurements from our series instead and say so. Validation of the symbols against the College measurements is in the report (Spearman ρ about 0.90 for temperature and for rainfall).</p>
+<p>The WANHM figures are numeric facts; our summaries and choice of quotations are ours. The verbatim report text is not included, and <code>data/wanham_weather_1954_1978.json</code> carries only the numeric tables.</p>
+<h2 id="9-straight-line-trends">9. Straight-line trends</h2>
+<p>Ordinary least squares on annual values, using only years with a complete record. The 95% range is widened for year-to-year persistence using the lag-1 autocorrelation of the residuals (the effective sample size follows Santer et al. 2008). 30-year averages are plain means of the years present in each window. Results: <code>data/marlborough_trends_summary.json</code>.</p>
+<h2 id="10-trend-views-five-ways-to-describe-the-shape">10. Trend views (five ways to describe the shape)</h2>
+<p><code>scripts/build_trend_views.py</code> writes <code>data/marlborough_trend_views.json</code> and <code>charts/fig9_marlborough_trend_views.png</code>, and the explorer&#x27;s trend selector draws from the same JSON. The input is <code>mean_temp_c_raw</code> from the master file (138 years). Each view is applied to HadCET at the same years as a sense check. HadCET is shifted by the mean Marlborough-minus-CET difference (−0.46 °C) wherever it is drawn with Marlborough.</p>
+<ul>
+<li><strong>a. Straight line.</strong> Section 9: +0.096 °C per decade (95% range +0.071 to +0.122), R² 0.41. HadCET: +0.083.</li>
+<li><strong>b. Smooth curve.</strong> LOESS (local straight lines, tricube weights, the nearest 30% of observed years per window; about 6.5 effective parameters) and a centred 30-year running mean (at least 20 observed years in the window; undefined at the ends). No uncertainty band.</li>
+<li><strong>c. Step changes (&quot;punctuated equilibrium&quot;).</strong> The series is cut into flat segments by an exact least-squares search of all possible breakpoint sets (optimal partitioning by dynamic programming), each segment at least 15 observed years, up to four breakpoints, the number chosen by BIC. Marlborough: breakpoints at 1920, 1990 and 2011 (first year of each new segment); 90% bootstrap ranges 1890–1936, 1976–1992 and 2000–2011; segment means 8.72, 9.03, 9.82 and 10.35 °C (standard errors 0.05–0.13). With a 20-year minimum: 1920 and 1990. HadCET at the same years: 1933 and 1997 (a single break would be 1994). The ranges come from 400 moving-block bootstrap resamples (block of 5 years) of the residuals with the search repeated each time.</li>
+<li><strong>d. Hinge.</strong> Two straight lines joined at one year (continuous), the year chosen by least squares with at least 15 years each side. Marlborough: 1985 (90% range 1970–1995), +0.04 °C per decade before and +0.38 after. HadCET: 1986, +0.03 then +0.34.</li>
+<li><strong>e. CO2.</strong> Annual temperature against ln(CO2 / 280 ppm), with annual CO2 from <code>data/reference/co2_annual_1865_2025.csv</code>. R² = 0.52 for Marlborough (r = 0.72; 0.62 for 1961–2025 alone) and 0.43 for HadCET. The slope corresponds to +3.15 °C per doubling of CO2 (95% range 2.59 to 3.70).</li>
+</ul>
+<p>How to read them honestly:</p>
+<ul>
+<li>BIC hardly separates one, two or three breakpoints in the step model (−179.8, −180.4 and −181.3), and persistence in the data tends to favour extra breakpoints. The early (1920) break is poorly located.</li>
+<li>The fit table in the explorer shows the straight line is clearly worse than the other four, which are close to each other. A step model, a hinge, a smooth curve and a smooth CO2-driven rise can all fit the same data about equally well, so the shape of a fit does not show what caused the change.</li>
+<li>The raw College series contains the 1990 maximum-temperature step (section 5). The step and hinge views see it as part of the signal; HadCET&#x27;s matching rise comes a few years later (1994–1997). Years from 1994 are HadUK-Grid adjusted to the College.</li>
+<li>CO2 and temperature both rise with time, so any rising trend correlates with CO2; R² shows they move together, not why. The &quot;per doubling&quot; figure lumps in everything else that changed (other gases, aerosols, land use, station changes) and is one site&#x27;s number, not a climate sensitivity. The CO2 series before 1959 is an ice-core spline smoothed to about decade resolution, and there is a step of about 1 ppm where it meets Mauna Loa.</li>
+</ul>
+<h2 id="11-other-analyses">11. Other analyses</h2>
+<ul>
+<li><strong>Rural neighbours.</strong> <code>scripts/analyze_rural_neighbours.py</code> and <code>scripts/compare_midas_rural_neighbours.py</code>: a station-and-year fixed-effects composite of six non-airfield MIDAS stations within 40 km, and pairwise SNHT changepoint tests (College minus reference).</li>
+<li><strong>RAF Lyneham.</strong> <code>scripts/build_lyneham_reference.py</code> downloads GHCN-Daily, builds the monthly series and the College-vs-Lyneham calibration (<code>data/lyneham_calibration_results.json</code>).</li>
+<li><strong>MIDAS defects.</strong> <code>scripts/audit_midas_rain_forensic.py</code> compares MIDAS monthly rainfall with the Ten-Year Sheets (514 months, 1889–1960), which found the three defects reported in <a href="ceda-bug-report.html">CEDA_MIDAS_00891_Marlborough_Bug_Report.md</a>.</li>
+<li><strong>Preston phenology.</strong> <code>scripts/analyze_preston_phenology.py</code>: first-flowering dates (Preston, 1865–1873) against the College temperature of the preceding months; the ten-species spring index gives about −7 days per +1 °C (r = −0.83).</li>
+</ul>
+<h2 id="12-rebuilding">12. Rebuilding</h2>
+<pre><code>pip install -r requirements.txt
+# 1. Fetch inputs (each downloader fetches from the original source and pauses between requests)
+export CEDA_API_TOKEN=...                       # free CEDA account, needed for MIDAS and HadUK-Grid
+python scripts/download_midas_marlborough.py            # raw MIDAS daily files for station 00891
+python scripts/download_midas_station_polite.py         # the six rural neighbours
+python scripts/download_haduk_grid_point_polite.py &amp;&amp; python scripts/combine_haduk_point_csvs.py
+python scripts/fetch_reference_hadobs.py                # HadCET and HadUKP
+python scripts/build_lyneham_reference.py               # NOAA GHCN-Daily, no token needed
+python scripts/fetch_co2_reference.py                   # NOAA GML and NCEI, no token needed
+# 2. Build
+python scripts/build_college_master_1865_1993.py --check   # compare with the published College series
+python scripts/build_modern_extension_and_trends.py        # master 1865-2025, trends, fig5, fig8
+python scripts/analyze_rural_neighbours.py
+python scripts/analyze_preston_phenology.py
+python scripts/build_trend_views.py                        # trend views and fig9
+python scripts/generate_charts.py                          # fig1, fig2
+python scripts/plot_fig6_preston_phenology.py &amp;&amp; python scripts/plot_fig7_rural_uhi.py
+# 3. Check and publish
+python scripts/validate_datasets.py
+python scripts/make_verify_samples.py
+python scripts/build_interactive_web_explorer.py           # docs/index.html</code></pre>
+<p>Rainfall Rescue sheets (<code>data/reference/rainfall_rescue/</code>) are included in the repository (CC BY 4.0); the originals are at https://github.com/ed-hawkins/rainfall-rescue. The downloaders make one request at a time and honour retry-after headers.</p>
+<h2 id="13-what-cannot-be-rebuilt-from-the-repository">13. What cannot be rebuilt from the repository</h2>
+<ul>
+<li><strong>Transcriptions from scans</strong> (Victorian MCNHS tables, MWR pages, WANHM tables, Preston&#x27;s dates) were read by eye; the scans are on the Internet Archive and the Met Office library. The scripts in <code>scripts/archival_extraction/</code> locate pages but do not reproduce the transcriptions.</li>
+<li>**<code>scripts/build_datasets.py</code>** (WANHM datasets) reads transcribed report text that is held locally and not published.</li>
+<li><strong>Raw MIDAS daily files</strong> are not redistributed; the downloaders fetch them. <code>build_college_master_1865_1993.py</code> and the rural scripts need them.</li>
+<li><strong>Known small differences.</strong> The College builder reproduces the published College series exactly except for the annual temperature in three years (1950, 1957 and 1976), where it differs by up to 0.02 °C. The cause is not resolved; the <code>--check</code> option treats this as a tolerance. Nothing else differs.</li>
+</ul>
+<h2 id="14-thanks-and-attribution">14. Thanks and attribution</h2>
+<p>Met Office data contain public sector information licensed under the Open Government Licence v3.0. HadUK-Grid: Hollis, D., Carlisle, E., Kendon, M., Packman, S., Doherty, A. (2026), v1.3.2.ceda, NERC EDS CEDA, doi:10.5285/789b3065d74a4c948ab05d33556c86d0. Rainfall Rescue: Hawkins et al. (2022). CO2: NOAA GML (Mauna Loa) and MacFarling Meure et al. (2006), <em>Geophys. Res. Lett.</em> 33, L14810 (Law Dome), via NOAA NCEI. RAF Lyneham: NOAA NCEI GHCN-Daily. WANHM and MCNHS scans: Internet Archive and the Biodiversity Heritage Library. Thanks to Eric Gilbert, https://www.windrushweather.co.uk/.</p>
+</main>
+<footer>
+  <p><a class="back" href="index.html">← A Wiltshire Weather Archive</a></p>
+</footer>
+</body>
+</html>

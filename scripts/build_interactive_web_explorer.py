@@ -1,10 +1,11 @@
 """Build the interactive page: docs/index.html (and the copy in web/).
 
 The page leads with the WANHM weather reports (1954–1978), then the 160-year evidence, the trend views and a grouped list of every
-public file (taken from git when available). Reads data/ and articles/; writes docs/index.html and web/marlborough_160yr_climate_explorer.html.
+public file (taken from git when available). Reads data/ and articles/; writes docs/index.html, on-site reading pages under docs/,
+and web/marlborough_160yr_climate_explorer.html.
 Usage: python scripts/build_interactive_web_explorer.py
 """
-import os, csv, json, re
+import os, csv, json, re, sys
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(BASE, 'data')
@@ -95,6 +96,49 @@ TV = json.load(open(os.path.join(DATA_DIR, 'marlborough_trend_views.json'), enco
 payload['tv'] = TV
 GH = 'https://github.com/TimDaw37/marlborough-weather/blob/main/'
 SUMMARIES = 'articles/wanham_weather_1954_1978_summaries.md'
+# Reading documents served as HTML on GitHub Pages (relative links from docs/).
+SITE_HTML = {
+    SUMMARIES: 'wanhm-summaries.html',
+    'METHODS.md': 'methods.html',
+    'DATA_DICTIONARY.md': 'data-dictionary.html',
+    'CHANGELOG.md': 'changelog.html',
+    'CEDA_MIDAS_00891_Marlborough_Bug_Report.md': 'ceda-bug-report.html',
+    'VERIFY_SAMPLES.md': 'verify-samples.html',
+    'README.md': 'readme.html',
+    'WANHM_Weather_Records_Report.md': 'report.html',
+    'marlborough_college_nhs_survey.md': 'mcnhs-survey.html',
+    'PRE_PUBLISH_VERIFICATION.md': 'pre-publish-verification.html',
+    'web/marlborough_160yr_climate_explorer.html': 'marlborough_160yr_climate_explorer.html',
+}
+SITE_TITLES = {
+    SUMMARIES: 'WANHM year-by-year summaries, 1954–1978',
+    'METHODS.md': 'Methods',
+    'DATA_DICTIONARY.md': 'Data dictionary',
+    'CHANGELOG.md': 'Changelog',
+    'CEDA_MIDAS_00891_Marlborough_Bug_Report.md': 'CEDA MIDAS 00891 bug report',
+    'VERIFY_SAMPLES.md': 'Verification samples',
+    'README.md': 'About this archive',
+    'WANHM_Weather_Records_Report.md': 'The full report',
+    'marlborough_college_nhs_survey.md': 'Marlborough College Natural History Society survey',
+    'PRE_PUBLISH_VERIFICATION.md': 'Pre-publication checks',
+}
+
+def file_anchor(p, hashid=None):
+    """href (and target) for a repository path, from a page in docs/."""
+    if p in SITE_HTML:
+        href = SITE_HTML[p]
+    elif p == 'docs/index.html':
+        href = 'index.html'
+    elif p.startswith('docs/') and p.endswith('.html'):
+        href = p.split('/', 1)[1]
+    else:
+        href = GH + p
+        if hashid:
+            href += '#' + str(hashid)
+        return f'href="{href}" target="_blank" rel="noopener"'
+    if hashid:
+        href += '#' + str(hashid)
+    return f'href="{href}"'
 
 EN = '\u2013'
 wan_years = []
@@ -104,7 +148,8 @@ for m in re.finditer(r'^## (\d{4})\s*\n\s*\n\*\*(.+?)\*\* \u2014 (.+?), WANHM Vo
 assert len(wan_years) == 25, len(wan_years)
 WAN_TABLE = ''.join(
     f'<tr><td><strong>{w["year"]}</strong></td><td>{w["author"]}</td><td>Vol. {w["vol"]}, {"pp" if EN in w["pp"] else "p"}. {w["pp"]}</td>'
-    f'<td><a href="{GH}{SUMMARIES}#{w["year"]}">Summary</a></td><td><a href="{w["scan"]}">Scan</a></td></tr>' for w in wan_years)
+    f'<td><a href="wanhm-summaries.html#y{w["year"]}">Summary</a></td>'
+    f'<td><a href="{w["scan"]}" target="_blank" rel="noopener">Scan</a></td></tr>' for w in wan_years)
 VOLS = sorted({int(w['vol']) for w in wan_years})
 
 def public_files():
@@ -151,7 +196,18 @@ DESC = {
     '.gitignore': 'Files kept out of the repository',
     'docs/.nojekyll': 'GitHub Pages setting',
     'docs/index.html': 'This page (served by GitHub Pages)',
-    'web/marlborough_160yr_climate_explorer.html': 'Copy of this page',
+    'docs/wanhm-summaries.html': 'On-site year-by-year summaries of the 25 WANHM reports',
+    'docs/methods.html': 'On-site methods page',
+    'docs/data-dictionary.html': 'On-site data dictionary',
+    'docs/changelog.html': 'On-site changelog',
+    'docs/ceda-bug-report.html': 'On-site CEDA MIDAS 00891 bug report',
+    'docs/verify-samples.html': 'On-site verification samples',
+    'docs/readme.html': 'On-site README',
+    'docs/report.html': 'On-site full report',
+    'docs/mcnhs-survey.html': 'On-site MCNHS survey',
+    'docs/pre-publish-verification.html': 'On-site pre-publication checklist',
+    'docs/marlborough_160yr_climate_explorer.html': 'Copy of this page, also served on the site',
+    'web/marlborough_160yr_climate_explorer.html': 'Copy of this page (in the repository)',
     'data/marlborough_master_1865_2025_annual.csv': 'Master annual series 1865\u20132025: temperature, rainfall, sources, HadCET and HadSEEP',
     'data/marlborough_college_1865_1993_annual.csv': 'College-only annual series 1865\u20131993 (before HadUK-Grid)',
     'data/marlborough_trends_summary.json': 'Linear trends, normals and method',
@@ -269,6 +325,9 @@ GROUPS = [
 def _sz(n):
     return f'{n/1024:.0f} KB' if n < 1024 * 1024 else f'{n/1048576:.1f} MB'
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from reading_pages import write_reading_pages, add_blank_targets
+write_reading_pages(BASE, SITE_HTML, SITE_TITLES, wan_years, GH)
 _files = public_files()
 _by = {}
 for p in _files:
@@ -278,7 +337,7 @@ for key, title, intro, openit in GROUPS:
     fl = _by.get(key, [])
     if not fl: continue
     items = ''.join(
-        f'<li><a href="{GH}{p}">{p}</a> <span class="sz">{_sz(os.path.getsize(os.path.join(BASE, p)))}</span>'
+        f'<li><a {file_anchor(p)}>{p}</a> <span class="sz">{_sz(os.path.getsize(os.path.join(BASE, p)))}</span>'
         + (f' \u2014 {desc_of(p)}' if desc_of(p) else '') + '</li>' for p in fl)
     _parts.append(f'<details class="cg"{" open" if openit else ""}><summary><strong>{title}</strong> <span class="sz">{len(fl)} file{"s" if len(fl)!=1 else ""}</span></summary>'
                   + (f'<p class="cg-intro">{intro}</p>' if intro else '') + f'<ul>{items}</ul></details>')
@@ -673,7 +732,7 @@ HTML = r"""<!DOCTYPE html>
     <p class="lead">The key source, and the one not previously brought together, is the set of 25 annual weather reports printed in the <em>Wiltshire Archaeological and Natural History Magazine</em> (WANHM) for 1954–1978, written for the Wiltshire Archaeological and Natural History Society (WANHS) by <strong>R. A. U. Jennings</strong> (1954–1965) and <strong>T. E. Rogers</strong> (1966–1978). They were read from the Internet Archive page scans. Each sets the year against the average and describes it month by month, including the freeze of early 1963 and the drought of 1976. Year-by-year summaries, with links to the scans, are below; the scans are the authority.</p>
     </div>
     <div class="hero-actions">
-      <a class="btn-hero" href="__GH__articles/wanham_weather_1954_1978_summaries.md">Read the year-by-year summaries</a>
+      <a class="btn-hero" href="wanhm-summaries.html">Read the year-by-year summaries</a>
       <a class="btn-hero alt" href="#wanham-years">Go to the page scans</a>
       <a class="btn-hero alt" href="#contents">All files in this repository (__NFILES__)</a>
     </div>
@@ -756,7 +815,7 @@ __KPI_HTML__
         <thead><tr><th>Year</th><th>Author</th><th>WANHM volume and pages</th><th>Our summary</th><th>Page scan</th></tr></thead>
         <tbody>__WAN_TABLE__</tbody>
       </table>
-      <p class="desc" style="margin-top:0.8rem">All summaries on one page: <a href="__GH__articles/wanham_weather_1954_1978_summaries.md">wanham_weather_1954_1978_summaries.md</a>. The monthly symbols are in <a href="__GH__data/wanham_monthly_anomalies_1954_1978.csv">wanham_monthly_anomalies_1954_1978.csv</a> and shown as the heatmap below.</p>
+      <p class="desc" style="margin-top:0.8rem">All summaries on one page: <a href="wanhm-summaries.html">WANHM year-by-year summaries</a>. The monthly symbols are in <a href="__GH__data/wanham_monthly_anomalies_1954_1978.csv" target="_blank" rel="noopener">wanham_monthly_anomalies_1954_1978.csv</a> and shown as the heatmap below.</p>
     </div>
     <div class="card">
       <h2>The monthly record: WANHM heatmap (1954–1978, 300 months)</h2>
@@ -842,14 +901,14 @@ __KPI_HTML__
 
 <section class="contents" id="contents">
   <h2>Everything in this repository (__NFILES__ files, __NMB__ MB)</h2>
-  <p class="desc">Every public file is linked below, grouped by what it is. Links go to the files on GitHub. Not included: the verbatim WANHM report text (copyright; use the scans), the raw MIDAS daily files (fetch them with the downloaders in <code>scripts/</code>), and other people’s station data.</p>
+  <p class="desc">Every public file is linked below, grouped by what it is. Reading pages (summaries, methods, the data dictionary and so on) open on this site. Data, charts and scripts open on GitHub in a new tab. Not included: the verbatim WANHM report text (copyright; use the scans), the raw MIDAS daily files (fetch them with the downloaders in <code>scripts/</code>), and other people’s station data.</p>
   __CONTENTS_HTML__
 </section>
 
 <div class="tooltip" id="tip"></div>
 
 <footer>
-  <div class="wrap">Compiled from <em>The Wiltshire Archaeological and Natural History Magazine</em> (1954–1978), <em>Marlborough College Natural History Society Reports</em> (1865–1883), Met Office <em>Monthly Weather Reports</em> (1884–1885, 1905–1920), Met Office Ten-Year Sheets / <em>Rainfall Rescue</em>, and Met Office CEDA MIDAS Open (<code>00891_marlborough</code>). Year-by-year summaries of the WANHM weather reports, with links to the page scans (see also the <a href="#contents">list of every file</a>): <a href="https://github.com/TimDaw37/marlborough-weather/blob/main/articles/wanham_weather_1954_1978_summaries.md">wanham_weather_1954_1978_summaries.md</a>. Data dictionary, methods and change log are in the same repository. The 1984–1996 overlap between Marlborough College (MIDAS 00891) and Eric Gilbert's Windrush Weather station agrees closely (monthly temperature r ≈ 0.997, rainfall r ≈ 0.975) and was used only as an independent check. Thanks to Eric Gilbert, https://www.windrushweather.co.uk/.
+  <div class="wrap">Compiled from <em>The Wiltshire Archaeological and Natural History Magazine</em> (1954–1978), <em>Marlborough College Natural History Society Reports</em> (1865–1883), Met Office <em>Monthly Weather Reports</em> (1884–1885, 1905–1920), Met Office Ten-Year Sheets / <em>Rainfall Rescue</em>, and Met Office CEDA MIDAS Open (<code>00891_marlborough</code>). Year-by-year summaries of the WANHM weather reports, with links to the page scans (see also the <a href="#contents">list of every file</a>): <a href="wanhm-summaries.html">WANHM year-by-year summaries</a>. Also on this site: <a href="methods.html">methods</a>, <a href="data-dictionary.html">data dictionary</a> and <a href="changelog.html">changelog</a>. The 1984–1996 overlap between Marlborough College (MIDAS 00891) and Eric Gilbert's Windrush Weather station agrees closely (monthly temperature r ≈ 0.997, rainfall r ≈ 0.975) and was used only as an independent check. Thanks to Eric Gilbert, https://www.windrushweather.co.uk/.
   </div>
 </footer>
 
@@ -1012,7 +1071,7 @@ function renderTvNotes(view) {
   // comparison table
   const rows = TM.comparison.map((m, i) => `<tr><td>${m.model}</td><td class="num">${m.r2.toFixed(3)}</td><td class="num">${TC.comparison[i].r2.toFixed(3)}</td><td class="num">${m.rmse.toFixed(2)}</td><td class="num">${m.params}</td><td class="num">${m.bic}</td></tr>`).join('');
   cmpEl.innerHTML = `<table class="data"><thead><tr><th>View</th><th class="num">R\u00b2 Marlborough</th><th class="num">R\u00b2 HadCET</th><th class="num">Typical error (\u00b0C)</th><th class="num">Free parameters</th><th class="num">BIC (lower = better)</th></tr></thead><tbody>${rows}</tbody></table>
-    <p style="color:var(--muted);margin:0.5rem 0 0">More flexible views fit better by construction; BIC charges for the extra parameters. The straight line is clearly worse than the others, but the others are close to each other, and with year-to-year persistence differences of a few BIC units are not decisive. ${TV.years_used} years used (years without a Marlborough value are skipped). Method: <a href="__GH__METHODS.md">METHODS.md</a>; results: <a href="__GH__data/marlborough_trend_views.json">marlborough_trend_views.json</a>; figure: <a href="__GH__charts/fig9_marlborough_trend_views.png">fig9</a>.</p>`;
+    <p style="color:var(--muted);margin:0.5rem 0 0">More flexible views fit better by construction; BIC charges for the extra parameters. The straight line is clearly worse than the others, but the others are close to each other, and with year-to-year persistence differences of a few BIC units are not decisive. ${TV.years_used} years used (years without a Marlborough value are skipped). Method: <a href="methods.html">METHODS.md</a>; results: <a href="__GH__data/marlborough_trend_views.json" target="_blank" rel="noopener">marlborough_trend_views.json</a>; figure: <a href="__GH__charts/fig9_marlborough_trend_views.png" target="_blank" rel="noopener">fig9</a>.</p>`;
 }
 
 function renderExplorer() {
@@ -1367,6 +1426,11 @@ with open(out_html, 'w', encoding='utf-8') as f:
     f.write(html_final)
 docs_html = os.path.join(BASE, 'docs', 'index.html')
 os.makedirs(os.path.dirname(docs_html), exist_ok=True)
+html_final = add_blank_targets(html_final)
 with open(docs_html, 'w', encoding='utf-8') as f:
     f.write(html_final)
+explorer_docs = os.path.join(BASE, 'docs', 'marlborough_160yr_climate_explorer.html')
+with open(explorer_docs, 'w', encoding='utf-8') as f:
+    f.write(html_final)
 print(f"Built self-contained interactive explorer: {out_html} & {docs_html} ({os.path.getsize(out_html):,} bytes)")
+print(f"  also {explorer_docs}")

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About this archive — A Wiltshire Weather Archive</title>
+<style>
+  :root {
+    --bg: #faf8f4;
+    --surface: #ffffff;
+    --ink: #1b2430;
+    --muted: #5a6577;
+    --border: #e2dcd2;
+    --navy: #1b4965;
+    --amber: #ca6702;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.55;
+  }
+  header.hero {
+    background: linear-gradient(135deg, #16384f 0%, #1b4965 55%, #245f73 100%);
+    color: #fff;
+    padding: 1.15rem 1.5rem 1.25rem;
+    border-bottom: 4px solid var(--amber);
+  }
+  header.hero a.back {
+    color: #f4d58d;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  header.hero a.back:hover { text-decoration: underline; }
+  header.hero h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.35rem, 4.2vw, 2rem);
+    margin: 0.45rem 0 0;
+    font-weight: 700;
+    line-height: 1.25;
+    max-width: 46rem;
+  }
+  main.doc {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 1.4rem 1.25rem 3rem;
+  }
+  main.doc h1, main.doc h2, main.doc h3, main.doc h4 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--navy);
+    line-height: 1.3;
+  }
+  main.doc h1 { font-size: 1.6rem; }
+  main.doc h2 {
+    font-size: 1.35rem;
+    border-top: 1px solid var(--border);
+    padding-top: 1.15rem;
+    margin-top: 1.6rem;
+    scroll-margin-top: 0.8rem;
+  }
+  main.doc h3 { font-size: 1.12rem; margin-top: 1.2rem; }
+  main.doc p, main.doc li { font-size: 1.02rem; }
+  main.doc a { color: var(--navy); }
+  main.doc blockquote {
+    margin: 1rem 0;
+    padding: 0.15rem 0 0.15rem 1rem;
+    border-left: 4px solid var(--amber);
+    color: #333;
+    font-style: italic;
+  }
+  main.doc code {
+    font-size: 0.88em;
+    background: #efeae2;
+    padding: 0.1em 0.3em;
+    border-radius: 3px;
+  }
+  main.doc pre {
+    overflow-x: auto;
+    background: #efeae2;
+    padding: 0.8rem 1rem;
+    border-radius: 6px;
+    font-size: 0.82rem;
+  }
+  main.doc pre code { background: none; padding: 0; }
+  .table-wrap { overflow-x: auto; margin: 1rem 0; -webkit-overflow-scrolling: touch; }
+  table.data { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  table.data th, table.data td { padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  table.data th { background: #f5f2ec; color: var(--navy); font-weight: 700; }
+  nav.year-jump { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0 0 1.4rem; }
+  nav.year-jump a {
+    display: inline-block;
+    padding: 0.28rem 0.5rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--navy);
+    text-decoration: none;
+    font-size: 0.86rem;
+    font-variant-numeric: tabular-nums;
+  }
+  nav.year-jump a:hover { background: #f5f2ec; }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    padding: 1.4rem 1rem 2.2rem;
+    border-top: 1px solid var(--border);
+  }
+  footer a.back { color: var(--navy); font-weight: 600; text-decoration: none; }
+  footer a.back:hover { text-decoration: underline; }
+  @media (max-width: 600px) {
+    header.hero { padding: 1rem 1.1rem 1.1rem; }
+    main.doc { padding: 1.1rem 1.05rem 2.4rem; }
+    main.doc p, main.doc li { font-size: 1rem; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <a class="back" href="index.html">← A Wiltshire Weather Archive</a>
+  <h1>About this archive</h1>
+</header>
+<main class="doc">
+<p><strong>Marlborough, 1865–2025</strong></p>
+<p>Compiled by <strong>Tim Daw, Sarsen.org</strong>. Repository: <a href="https://github.com/TimDaw37/marlborough-weather" target="_blank" rel="noopener">github.com/TimDaw37/marlborough-weather</a>.</p>
+<p>This repository brings together the Marlborough weather record from 1865 to 2025, drawn from several archives:</p>
+<ul>
+<li><strong>Marlborough College observations</strong>, held as Met Office MIDAS Open at CEDA (station 00891)</li>
+<li>The Met Office <em>Monthly Weather Report</em></li>
+<li>The Met Office Ten Year Rainfall Sheets, via <em>Rainfall Rescue</em> (Hawkins et al. 2022)</li>
+<li>Met Office HadUK-Grid (from 1994, adjusted to the College)</li>
+<li>Neighbouring rural Met Office stations, and RAF Lyneham</li>
+<li>Central England Temperature (HadCET)</li>
+<li>The <em>Report of the Marlborough College Natural History Society</em> (1865–1883), from Internet Archive scans</li>
+</ul>
+<p>The key source, and the one not previously brought together, is the set of 25 annual weather reports printed in the <em>Wiltshire Archaeological and Natural History Magazine</em> (WANHM) for 1954–1978, written for the Wiltshire Archaeological and Natural History Society (WANHS) by <strong>R. A. U. Jennings</strong> (1954–1965) and <strong>T. E. Rogers</strong> (1966–1978). They were read from the Internet Archive page scans. Most of the earlier record was also read by eye from scanned pages and checked against Met Office records.</p>
+<h2 id="the-wanhm-weather-reports-1954-1978">The WANHM weather reports, 1954–1978</h2>
+<p>Each report sets the year against the average and describes it month by month, including such events as the freeze of early 1963 and the drought of 1976.</p>
+<ul>
+<li><strong>Start here:</strong> <a href="wanhm-summaries.html">year-by-year summaries of all 25 reports</a>: volume and pages, a link to the exact page scan on the Internet Archive, a short summary in our own words, and the year&#x27;s figures. The scans are the authority.</li>
+<li><strong>The monthly record:</strong> all 300 months as symbols and scores in <a href="https://github.com/TimDaw37/marlborough-weather/blob/main/data/wanham_monthly_anomalies_1954_1978.csv" target="_blank" rel="noopener">data/wanham_monthly_anomalies_1954_1978.csv</a>, shown as a heatmap in the <a href="https://github.com/TimDaw37/marlborough-weather/blob/main/docs/index.html" target="_blank" rel="noopener">interactive page</a>; printed annual totals in <a href="https://github.com/TimDaw37/marlborough-weather/blob/main/data/wanham_annual_totals_1966_1978.csv" target="_blank" rel="noopener">data/wanham_annual_totals_1966_1978.csv</a>.</li>
+<li>The full report texts are copyright and are not republished here.</li>
+</ul>
+<p><strong>Where to look</strong></p>
+<ul>
+<li><strong>Interactive page:</strong> <a href="https://github.com/TimDaw37/marlborough-weather/blob/main/docs/index.html" target="_blank" rel="noopener">docs/index.html</a> (open locally in a browser) or the GitHub Pages copy at <a href="index.html">timdaw37.github.io/marlborough-weather</a>. It names the archives first, then the WANHM reports as the key source not previously brought together, offers five trend views of the 160-year series, and links every file below.</li>
+<li><strong>Research report:</strong> <a href="report.html">WANHM_Weather_Records_Report.md</a></li>
+<li><strong>Methods, data dictionary and change log:</strong> <a href="methods.html">METHODS.md</a>, <a href="data-dictionary.html">DATA_DICTIONARY.md</a>, <a href="changelog.html">CHANGELOG.md</a></li>
+<li><strong>Sample checks of the data against their sources:</strong> <a href="verify-samples.html">VERIFY_SAMPLES.md</a></li>
+<li><strong>MIDAS data problems reported to CEDA / Met Office:</strong> <a href="ceda-bug-report.html">CEDA_MIDAS_00891_Marlborough_Bug_Report.md</a></li>
+<li><strong>Marlborough College Natural History Society survey (1865–1883):</strong> <a href="mcnhs-survey.html">marlborough_college_nhs_survey.md</a></li>
+<li><strong>Licence and citation:</strong> <a href="https://github.com/TimDaw37/marlborough-weather/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE</a>, <a href="https://github.com/TimDaw37/marlborough-weather/blob/main/CITATION.cff" target="_blank" rel="noopener">CITATION.cff</a></li>
+</ul>
+<p><img src="https://raw.githubusercontent.com/TimDaw37/marlborough-weather/main/charts/fig5_marlborough_1865_2025.png" alt="Marlborough annual temperature and rainfall, 1865–2025"></p>
+<h2 id="how-the-series-is-built">How the series is built</h2>
+<div class="table-wrap"><table class="data"><thead><tr><th>Years</th><th>Source</th></tr></thead><tbody><tr><td>1865–1883</td><td><em>Report of the Marlborough College Natural History Society</em> tables, transcribed from Internet Archive scans</td></tr><tr><td>1884–1885 (and 1905–1920 temperature)</td><td>Met Office <em>Monthly Weather Report</em></td></tr><tr><td>1886–1960 (rainfall)</td><td>Met Office Ten-Year Sheets via <em>Rainfall Rescue</em> (Hawkins et al. 2022)</td></tr><tr><td>1875–1993</td><td>Met Office MIDAS Open, station 00891 Marlborough College (three archive errors corrected, see the bug report)</td></tr><tr><td>1967, 1968, 1978 (rainfall)</td><td>Figures printed in WANHM where MIDAS is incomplete</td></tr><tr><td>1994–2025</td><td><strong>Met Office HadUK-Grid, adjusted to Marlborough College</strong>: the 1 km grid cell containing the College site</td></tr></tbody></table></div>
+<p>Where Rainfall Rescue and the Monthly Weather Report differ, we use Rainfall Rescue: it transcribes the Met Office Ten Year Rainfall Sheets, compiled after the Monthly Weather Report and incorporating later corrections, and each value was keyed independently by several volunteers (Hawkins et al. 2022, Geoscience Data Journal, https://doi.org/10.1002/gdj3.107). MWR totals for 1909, 1919 and 1920 differ by up to 0.5 in.</p>
+<p>Years without a complete record (for example 1886–1904 temperature, 1962–1964 and 1989) are left empty rather than filled.</p>
+<p><strong>Joining HadUK-Grid to the College record.</strong> Over 1961–1993, 384 months where both exist, the College and its HadUK-Grid cell agree very closely: monthly correlation 0.999 for maximum temperature and 0.996 for minimum; the College averages 0.03 °C warmer in maximum and 0.01 °C cooler in minimum temperature, and receives 1.005 times the grid&#x27;s rainfall (24 complete years). These small offsets are applied from 1994. Applying them to 1961–1993 reproduces the College&#x27;s annual mean to within 0.08 °C on average and annual rainfall to within 2 mm. One caution: HadUK-Grid was built partly from the College&#x27;s own observations until the station closed, so the agreement is expected and is not a fully independent test; after 1993 the grid relies on surrounding stations. The College ran slightly warmer against the grid in 1984–1993 than in 1961–1983 (about 0.1 °C in maximum temperature), consistent with the known site change; using the earlier offsets instead would lower 1994–2025 by about 0.03 °C. Details: <a href="https://github.com/TimDaw37/marlborough-weather/blob/main/data/haduk_college_overlap_stats.json" target="_blank" rel="noopener">data/haduk_college_overlap_stats.json</a>.</p>
+<h2 id="main-findings">Main findings</h2>
+<ol>
+<li><strong>Marlborough has warmed, and faster recently.</strong> Straight-line trends in annual mean temperature (95% range in brackets, allowing for year-to-year persistence):</li>
+</ol>
+<ul>
+<li>1865–2025: <strong>+0.10 °C per decade</strong> (+0.07 to +0.12), about 1.5 °C over the whole period. Central England Temperature: +0.09.</li>
+<li>1921–2025: <strong>+0.14 °C per decade</strong> (+0.09 to +0.19). Central England: +0.12.</li>
+<li>1961–2025: <strong>+0.31 °C per decade</strong> (+0.23 to +0.38). Central England: +0.27.</li>
+<li><strong>The shape is less certain than the rate.</strong> The explorer and <a href="https://raw.githubusercontent.com/TimDaw37/marlborough-weather/main/charts/fig9_marlborough_trend_views.png" target="_blank" rel="noopener">fig9</a> show the same 138 annual means five ways. A step model finds breakpoints at 1920, 1990 and 2011 (segment means 8.72, 9.03, 9.82 and 10.35 °C); a hinge bends at 1985 (+0.04 °C per decade before, +0.38 after); a smooth curve rises slowly to the 1970s and faster after; and temperature against ln(CO2) gives R² = 0.52 (Central England, same years: 0.43). They fit about equally well, so the shape alone cannot say what caused the change, and the College record has a maximum-temperature step near 1990 that Central England does not show. Details and limits: <a href="methods.html">METHODS.md</a> section 10.</li>
+</ul>
+<ol>
+<li><strong>30-year averages tell the same story.</strong> Marlborough&#x27;s mean temperature was 8.75 °C in 1865–1885, 9.07 °C in 1921–1950, 9.00 °C in 1961–1990 and 9.93 °C in 1991–2020. The mid-century decades were flat; almost all the warming since Victorian times has come after the 1980s. The warmest years on record are 2022 and 2025 (both 10.91 °C), then 2023 (10.84 °C).</li>
+<li><strong>No long-term trend in rainfall.</strong> Annual rainfall trends are small and indistinguishable from zero over all three periods (1865–2025: −0.7 mm per decade, range −5.6 to +4.3). 30-year averages: 770 mm (1881–1910), 848 mm (1921–1950), 784 mm (1961–1990), 823 mm (1991–2020). The 1966–1978 WANHM years were a dry spell; recent wet years such as 2023 (1,108 mm) sit alongside 1903 (1,130 mm), 1927 (1,126 mm), 1882 (1,112 mm) and 1960 (1,110 mm).</li>
+<li><strong>The WANHM reports are a reliable record.</strong> All 300 monthly symbols (<code>---</code> to <code>+++</code>), once two editorial quirks are corrected (1954–55 rainfall signs reversed; columns swapped in 1959 and 1962–65), match the College&#x27;s own MIDAS observations closely: Spearman ρ = 0.90 for temperature and 0.90 for rainfall.</li>
+<li><strong>Victorian flowering dates confirm the early record.</strong> Rev. T. A. Preston&#x27;s 1865–1873 tables show spring flowers opening about 7 days earlier for each 1 °C warmer spring (10-species index, r = −0.83).</li>
+<li><strong>No town-warming effect at the College (1921–1993).</strong> Against six rural MIDAS stations within 40 km, Marlborough&#x27;s night-time minima show no drift (+0.002 °C per decade); the College sits in a cold-air pocket in the Kennet valley.</li>
+<li><strong>Three errors found in MIDAS Open.</strong> Rainfall for all of 1960 and August 1932 was stored without the inch-to-millimetre conversion, and June 1951 was filled with zeros.</li>
+</ol>
+<p><img src="https://raw.githubusercontent.com/TimDaw37/marlborough-weather/main/charts/fig8_marlborough_warming_rates.png" alt="How fast Marlborough has warmed, from three starting points"></p>
+<p><img src="https://raw.githubusercontent.com/TimDaw37/marlborough-weather/main/charts/fig6_preston_phenology_1865_1873.png" alt="Victorian phenology, 1865–1873"></p>
+<p><img src="https://raw.githubusercontent.com/TimDaw37/marlborough-weather/main/charts/fig7_rural_uhi_homogenization_1921_1996.png" alt="Six-station rural comparison, 1921–1996"></p>
+<p><strong>Method in brief.</strong> Trends are ordinary least-squares straight lines through the annual values, using only years with a complete record. The 95% range is widened for year-to-year persistence (lag-1 autocorrelation of the residuals). Temperatures are as measured at the College (MIDAS), with HadUK-Grid adjusted to that level from 1994. Using the alternative site-adjusted College series instead changes the trends by less than 0.01 °C per decade. Results: <a href="https://github.com/TimDaw37/marlborough-weather/blob/main/data/marlborough_trends_summary.json" target="_blank" rel="noopener">data/marlborough_trends_summary.json</a>. The alternative trend views (smooth curve, step changes, hinge, CO2) are described in <a href="methods.html">METHODS.md</a>.</p>
+<h2 id="key-files">Key files</h2>
+<p>Everything public is listed, with a one-line description of each file, in the grouped contents at the foot of the <a href="https://github.com/TimDaw37/marlborough-weather/blob/main/docs/index.html" target="_blank" rel="noopener">interactive page</a>. The main ones:</p>
+<div class="table-wrap"><table class="data"><thead><tr><th>Path</th><th>Contents</th></tr></thead><tbody><tr><td><code>articles/wanham_weather_1954_1978_summaries.md</code></td><td>Year-by-year summaries of the 25 WANHM reports, with page-scan links</td></tr><tr><td><code>data/wanham_*.csv</code>, <code>data/wanham_weather_1954_1978.json</code></td><td>WANHM monthly symbols, printed totals and numbers from the reports (no report text)</td></tr><tr><td><code>data/marlborough_master_1865_2025_annual.csv</code></td><td>Annual master series, 1865–2025, with the source of each year</td></tr><tr><td><code>data/marlborough_college_1865_1993_annual.csv</code></td><td>The College-only part of the series</td></tr><tr><td><code>data/haduk_grid_marlborough_1km_monthly_1961_2025.csv</code>, <code>data/haduk_college_overlap_stats.json</code></td><td>HadUK-Grid at the College cell, and the overlap statistics and offsets applied</td></tr><tr><td><code>data/marlborough_trends_summary.json</code>, <code>data/marlborough_trend_views.json</code></td><td>Straight-line trends and 30-year averages; the five trend views with breakpoints and CO2 R²</td></tr><tr><td><code>data/marlborough_college_1865_1883_*</code>, <code>data/preston_phenology_*</code></td><td>Victorian MCNHS tables and Preston&#x27;s first-flowering dates</td></tr><tr><td><code>data/mwr_marlborough_*.csv</code>, <code>data/midas_*.csv</code>, <code>data/midas_*.json</code></td><td>Met Office <em>Monthly Weather Report</em> values; MIDAS-derived tables; rural-neighbour audit</td></tr><tr><td><code>data/reference/</code></td><td>HadCET, HadUKP, RAF Lyneham, annual CO2 and the Rainfall Rescue sheets</td></tr><tr><td><code>data/reference_midas_meta/</code></td><td>MIDAS Open station metadata (OGL v3)</td></tr><tr><td><code>charts/</code></td><td>Figures 1, 2 and 5 to 9</td></tr><tr><td><code>scripts/</code></td><td>Python scripts to download, build, check and chart everything</td></tr><tr><td><code>METHODS.md</code>, <code>DATA_DICTIONARY.md</code>, <code>CHANGELOG.md</code></td><td>How it was made, every column, what changed</td></tr></tbody></table></div>
+<h2 id="reproducing">Reproducing</h2>
+<pre><code>pip install -r requirements.txt
+python scripts/validate_datasets.py                   # consistency checks on the data files
+python scripts/build_college_master_1865_1993.py --check   # rebuild the College series and compare
+python scripts/build_modern_extension_and_trends.py   # master series, trends, fig5, fig8
+python scripts/build_trend_views.py                   # trend views, fig9
+python scripts/build_interactive_web_explorer.py      # docs/index.html
+python scripts/make_verify_samples.py                 # random sample checks</code></pre>
+<p>Raw MIDAS daily files (<code>data/midas_*/</code>) and HadUK-Grid downloads are not included. To fetch them, register for a free CEDA account (https://accounts.ceda.ac.uk/), set <code>CEDA_API_TOKEN</code> in your environment and run <code>scripts/download_midas_marlborough.py</code>, <code>scripts/download_midas_station_polite.py</code> and <code>scripts/download_haduk_grid_point_polite.py</code> (then <code>scripts/combine_haduk_point_csvs.py</code>). <code>scripts/fetch_reference_hadobs.py</code>, <code>scripts/build_lyneham_reference.py</code> and <code>scripts/fetch_co2_reference.py</code> fetch HadCET and HadUKP, NOAA GHCN-Daily (RAF Lyneham) and annual CO2 without a token. The downloaders make one request at a time and pause between requests. The full order, and what cannot be rebuilt (transcriptions read from scans, and the WANHM dataset builder, whose inputs are held locally), are in <a href="methods.html">METHODS.md</a> sections 12 and 13. The College builder matches the published series except for three annual temperatures (1950, 1957, 1976) that differ by up to 0.02 °C.</p>
+<h2 id="sources-licences-and-thanks">Sources, licences and thanks</h2>
+<ul>
+<li><strong>Code</strong> (<code>scripts/</code>, <code>docs/index.html</code>): <a href="https://github.com/TimDaw37/marlborough-weather/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>.</li>
+<li><strong>Transcriptions, derived data, text and figures</strong>: CC-BY 4.0.</li>
+<li><strong>Met Office data</strong> (MIDAS Open station 00891 and six rural neighbours, <code>dataset-version-202607</code>; <em>Monthly Weather Reports</em>; HadCET; HadUKP; HadUK-Grid) contain public sector information licensed under the <a href="http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener">Open Government Licence v3.0</a>.</li>
+<li><strong>HadUK-Grid</strong>: Met Office; Hollis, D.; Carlisle, E.; Kendon, M.; Packman, S.; Doherty, A. (2026): <em>HadUK-Grid Gridded Climate Observations on a 1km grid over the UK, v1.3.2.ceda (1836–2025)</em>. NERC EDS Centre for Environmental Data Analysis. doi:10.5285/789b3065d74a4c948ab05d33556c86d0. Method: Hollis, D., McCarthy, M., Kendon, M., Legg, T. and Simpson, I. (2019), HadUK-Grid – A new UK dataset of gridded climate observations, <em>Geoscience Data Journal</em>, 6, 151–159.</li>
+<li><strong>Rainfall Rescue</strong>: Hawkins, E. et al. (2022), <em>Geoscience Data Journal</em>, 10(2), 246–261; data CC-BY 4.0, https://github.com/ed-hawkins/rainfall-rescue.</li>
+<li><strong>RAF Lyneham</strong>: NOAA NCEI GHCN-Daily station UKE00102158 (public domain).</li>
+<li><strong>Atmospheric CO2</strong>: NOAA Global Monitoring Laboratory, Mauna Loa annual mean (1959 on); Law Dome ice-core spline, MacFarling Meure, C. et al. (2006), <em>Geophysical Research Letters</em> 33, L14810, via NOAA NCEI Paleoclimatology (1865–1958). NOAA public data, cited.</li>
+<li><strong>MIDAS Open station metadata</strong> (<code>data/reference_midas_meta/</code>): Met Office, OGL v3.</li>
+<li><strong>WANHM (1954–1978) and MCNHS Reports (1865–1883)</strong>: scans via the Biodiversity Heritage Library and Internet Archive; pre-1929 MCNHS volumes are public domain. WANHM is the work of the Wiltshire Archaeological and Natural History Society and its authors: we publish only our own summaries, numbers and short labels, with at most one short quotation per year and a link to the scan of each report.</li>
+<li><strong>Independent check</strong>: The 1984–1996 overlap between Marlborough College (MIDAS 00891) and Eric Gilbert&#x27;s Windrush Weather station agrees closely (monthly temperature r ≈ 0.997, rainfall r ≈ 0.975) and was used only as an independent check. Thanks to Eric Gilbert, https://www.windrushweather.co.uk/.</li>
+</ul>
+</main>
+<footer>
+  <p><a class="back" href="index.html">← A Wiltshire Weather Archive</a></p>
+</footer>
+</body>
+</html>

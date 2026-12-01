@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data dictionary — A Wiltshire Weather Archive</title>
+<style>
+  :root {
+    --bg: #faf8f4;
+    --surface: #ffffff;
+    --ink: #1b2430;
+    --muted: #5a6577;
+    --border: #e2dcd2;
+    --navy: #1b4965;
+    --amber: #ca6702;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.55;
+  }
+  header.hero {
+    background: linear-gradient(135deg, #16384f 0%, #1b4965 55%, #245f73 100%);
+    color: #fff;
+    padding: 1.15rem 1.5rem 1.25rem;
+    border-bottom: 4px solid var(--amber);
+  }
+  header.hero a.back {
+    color: #f4d58d;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  header.hero a.back:hover { text-decoration: underline; }
+  header.hero h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.35rem, 4.2vw, 2rem);
+    margin: 0.45rem 0 0;
+    font-weight: 700;
+    line-height: 1.25;
+    max-width: 46rem;
+  }
+  main.doc {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 1.4rem 1.25rem 3rem;
+  }
+  main.doc h1, main.doc h2, main.doc h3, main.doc h4 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--navy);
+    line-height: 1.3;
+  }
+  main.doc h1 { font-size: 1.6rem; }
+  main.doc h2 {
+    font-size: 1.35rem;
+    border-top: 1px solid var(--border);
+    padding-top: 1.15rem;
+    margin-top: 1.6rem;
+    scroll-margin-top: 0.8rem;
+  }
+  main.doc h3 { font-size: 1.12rem; margin-top: 1.2rem; }
+  main.doc p, main.doc li { font-size: 1.02rem; }
+  main.doc a { color: var(--navy); }
+  main.doc blockquote {
+    margin: 1rem 0;
+    padding: 0.15rem 0 0.15rem 1rem;
+    border-left: 4px solid var(--amber);
+    color: #333;
+    font-style: italic;
+  }
+  main.doc code {
+    font-size: 0.88em;
+    background: #efeae2;
+    padding: 0.1em 0.3em;
+    border-radius: 3px;
+  }
+  main.doc pre {
+    overflow-x: auto;
+    background: #efeae2;
+    padding: 0.8rem 1rem;
+    border-radius: 6px;
+    font-size: 0.82rem;
+  }
+  main.doc pre code { background: none; padding: 0; }
+  .table-wrap { overflow-x: auto; margin: 1rem 0; -webkit-overflow-scrolling: touch; }
+  table.data { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  table.data th, table.data td { padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  table.data th { background: #f5f2ec; color: var(--navy); font-weight: 700; }
+  nav.year-jump { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0 0 1.4rem; }
+  nav.year-jump a {
+    display: inline-block;
+    padding: 0.28rem 0.5rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--navy);
+    text-decoration: none;
+    font-size: 0.86rem;
+    font-variant-numeric: tabular-nums;
+  }
+  nav.year-jump a:hover { background: #f5f2ec; }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    padding: 1.4rem 1rem 2.2rem;
+    border-top: 1px solid var(--border);
+  }
+  footer a.back { color: var(--navy); font-weight: 600; text-decoration: none; }
+  footer a.back:hover { text-decoration: underline; }
+  @media (max-width: 600px) {
+    header.hero { padding: 1rem 1.1rem 1.1rem; }
+    main.doc { padding: 1.1rem 1.05rem 2.4rem; }
+    main.doc p, main.doc li { font-size: 1rem; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <a class="back" href="index.html">← A Wiltshire Weather Archive</a>
+  <h1>Data dictionary</h1>
+</header>
+<main class="doc">
+<p>Every data file in the repository, with its source, licence and columns. Years are calendar years; temperatures are °C unless a column name says <code>_f</code> (°F); rainfall is mm unless <code>_in</code> (inches). Empty cells mean &quot;not available&quot;, never zero. How the files are made: <a href="methods.html">METHODS.md</a>. Licences: code MIT, our transcriptions and derived data CC BY 4.0, Met Office data OGL v3, Rainfall Rescue CC BY 4.0, NOAA data public (cite NOAA). See <a href="https://github.com/TimDaw37/marlborough-weather/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE</a>.</p>
+<p>Contents: <a href="#wanham-weather-reports-19541978">WANHM</a> · <a href="#the-marlborough-series-and-trends">Marlborough series and trends</a> · <a href="#victorian-records-and-preston">Victorian records and Preston</a> · <a href="#midas-monthly-weather-reports-and-rural-neighbours">MIDAS, MWR and rural neighbours</a> · <a href="#reference-data">Reference data</a> · <a href="#charts-and-documents">Charts</a></p>
+<h2 id="wanhm-weather-reports-1954-1978">WANHM weather reports, 1954–1978</h2>
+<p>Source: <em>Wiltshire Archaeological and Natural History Magazine</em>, Vols. 56–74, transcribed from the Internet Archive page scans. Numbers and short labels only; the report text is not published.</p>
+<h3 id="data-wanham-monthly-anomalies-1954-1978-csv-300-rows-25-years-12-months"><code>data/wanham_monthly_anomalies_1954_1978.csv</code> (300 rows: 25 years × 12 months)</h3>
+<div class="table-wrap"><table class="data"><thead><tr><th>Column</th><th>Meaning</th></tr></thead><tbody><tr><td><code>year</code>, <code>month_num</code>, <code>month</code></td><td>Year, month number and abbreviated name</td></tr><tr><td><code>volume</code>, <code>pages</code>, <code>author</code></td><td>WANHM volume, page(s) of the report, author (R. A. U. Jennings 1954–65; T. E. Rogers 1966–78)</td></tr><tr><td><code>raw_column_order</code></td><td>Order of the columns in the printed grid: <code>TRS</code> or <code>RTS</code> (1959 and 1962–65)</td></tr><tr><td><code>raw_sign_convention</code></td><td><code>excess_deficiency</code> (<code>+</code> = more) or <code>better_worse</code> (the 1954–55 rainfall column, where <code>+</code> meant better, that is drier)</td></tr><tr><td><code>raw_T</code>, <code>raw_R</code>, <code>raw_S</code></td><td>Symbols as printed for temperature, rainfall, sunshine (<code>---</code> to <code>+++</code>, <code>O</code> for average)</td></tr><tr><td><code>std_T</code>, <code>std_R</code>, <code>std_S</code></td><td>The same after fixing column order and signs, so <code>+</code> always means warmer, wetter, sunnier</td></tr><tr><td><code>score_T</code>, <code>score_R</code>, <code>score_S</code></td><td>Integer score from −3 (<code>---</code>) to +3 (<code>+++</code>); 0 is average</td></tr><tr><td><code>remark</code></td><td>The short label printed beside the month, where there is one</td></tr><tr><td><code>data_note</code></td><td>Flags for original print errors and other points about the row</td></tr></tbody></table></div>
+<h3 id="data-wanham-annual-totals-1966-1978-csv-13-rows"><code>data/wanham_annual_totals_1966_1978.csv</code> (13 rows)</h3>
+<p>Annual totals and long-term averages as printed for Marlborough College, with comparisons. <code>year</code>, <code>volume</code>, <code>pages</code>, <code>author</code>, <code>station</code>; <code>printed_temp_c</code>/<code>printed_temp_f</code>, <code>printed_rain_mm</code>/<code>printed_rain_in</code> (whichever units were printed); <code>temp_c_std</code>, <code>rain_mm_std</code> (converted); <code>sun_hrs</code>; <code>avg_temp_c_std</code>, <code>avg_rain_mm_std</code>, <code>avg_sun_hrs</code> (printed long-term averages); <code>temp_anom_c</code>, <code>rain_anom_mm</code>, <code>rain_pct_of_avg</code>, <code>sun_anom_hrs</code>, <code>sun_pct_of_avg</code> (year minus average, or per cent of it); <code>ia_identifier</code>, <code>ia_url</code> (the Internet Archive item and the page where the report begins).</p>
+<h3 id="data-wanham-monthly-numeric-1976-1978-csv-39-rows"><code>data/wanham_monthly_numeric_1976_1978.csv</code> (39 rows)</h3>
+<p>The full monthly tables printed in 1976–1978 (and the whole-year row). <code>year</code>, <code>period</code> (month or <code>Year</code>), <code>month_num</code>; temperature: <code>av_max_c</code>, <code>av_min_c</code>, <code>mean_c</code>, <code>air_frost_days</code>, <code>abs_max_c</code>, <code>abs_min_c</code>, <code>lt_mean_temp_c</code>, <code>lt_temp_years</code> (long-term mean and number of years); rain: <code>rain_days</code>, <code>rainfall_mm</code>, <code>lt_mean_rain_mm</code>, <code>lt_rain_years</code>; sunshine: <code>sun_hrs</code>, <code>sun_estimated</code> (True where estimated), <code>sunless_days</code>, <code>lt_mean_sun_hrs</code>, <code>lt_sun_years</code>; <code>print_note</code> flags printing points.</p>
+<h3 id="data-wanham-marlborough-deviations-1968-1977-csv-10-rows-and-data-wanham-marlborough-rainfall-1969-1976-csv-8-rows"><code>data/wanham_marlborough_deviations_1968_1977.csv</code> (10 rows) and <code>data/wanham_marlborough_rainfall_1969_1976.csv</code> (8 rows)</h3>
+<p>Multi-year summaries embedded in the 1976 and 1977 reports. Deviations: <code>year</code>, <code>temp_dev_c</code>, <code>rain_dev_mm</code>, <code>sun_dev_hrs</code> from the printed baseline (<code>baseline_temp_c</code>, <code>baseline_rain_mm</code>, <code>baseline_sun_hrs</code>), <code>source_report_year</code>, <code>source_volume</code>. Rainfall: <code>year</code>, <code>rainfall_mm</code>, <code>source_report_year</code>, <code>source_volume</code>.</p>
+<h3 id="data-wanham-prose-extremes-1954-1978-csv-25-rows"><code>data/wanham_prose_extremes_1954_1978.csv</code> (25 rows)</h3>
+<p>Counts and numbers noted in each report, not the text: <code>year</code>, <code>volume</code>, <code>pages</code>, <code>author</code>, <code>narrative_words</code> (length of the report), <code>temp_mentions</code>, <code>rain_mentions</code>, <code>sun_mentions</code> (the numbers and units mentioned), <code>frost_snow_mention_count</code>, <code>rainday_sunless_mention_count</code>, <code>record_comparisons</code> (labels for comparisons with records), <code>ia_url</code>.</p>
+<h3 id="data-wanham-weather-1954-1978-json"><code>data/wanham_weather_1954_1978.json</code></h3>
+<p>The numeric tables as structured JSON: <code>source</code>, <code>years_covered</code>, <code>station</code>, <code>reports</code> (per-year volume, pages, author, scan link and figures), <code>embedded_tables</code>, and a <code>narrative_note</code> saying that the narrative text is deliberately not included.</p>
+<h3 id="data-validation-analysis-results-json"><code>data/validation_analysis_results.json</code></h3>
+<p>Statistics from checking the WANHM symbols against measured values: <code>test1_internal_calibration_1976_1978</code> (symbols vs the printed monthly numbers), <code>test2_annual_symbolic_vs_instrumental_1966_1978</code>, <code>test3_external_validation_wanham</code> (300 months against MIDAS), <code>test4_homogenization</code>, <code>test5_trends</code>.</p>
+<h2 id="the-marlborough-series-and-trends">The Marlborough series and trends</h2>
+<h3 id="data-marlborough-master-1865-2025-annual-csv-161-rows"><code>data/marlborough_master_1865_2025_annual.csv</code> (161 rows)</h3>
+<p>The assembled annual series.</p>
+<div class="table-wrap"><table class="data"><thead><tr><th>Column</th><th>Meaning</th></tr></thead><tbody><tr><td><code>year</code></td><td>Calendar year</td></tr><tr><td><code>temp_source</code></td><td>Where the temperature came from (Marlborough College NHS adopted mean; Met Office MWR; MIDAS 00891; or &quot;Met Office HadUK-Grid, adjusted to Marlborough College&quot; from 1994). Empty if there is no value</td></tr><tr><td><code>mean_temp_c_raw</code></td><td>Annual mean temperature, (Tmax + Tmin) / 2 as measured at the College, or HadUK-Grid adjusted to the College level from 1994. The series used for trends</td></tr><tr><td><code>mean_temp_c_hom_college_1984</code></td><td>The same series on the College&#x27;s post-1984 level (identical to <code>mean_temp_c_raw</code>)</td></tr><tr><td><code>mean_temp_c_hom_college_pre1984</code></td><td>Alternative on the pre-1984 level: 0.145 °C less for 1984–1993, and 0.044 °C less from 1994</td></tr><tr><td><code>rain_source</code></td><td>Where the rainfall came from (including the bug-corrected, WANHM-printed and bridged cases)</td></tr><tr><td><code>rain_mm_raw</code></td><td>Annual rainfall from the source</td></tr><tr><td><code>rain_mm_college_equiv</code></td><td>College-equivalent rainfall (the HadUK-Grid years are multiplied by 1.0051). Used for trends</td></tr><tr><td><code>hadcet_c</code>, <code>hadseep_mm</code></td><td>Met Office HadCET annual mean and HadSEEP (south-east England) annual rainfall, for context</td></tr><tr><td><code>lyneham_c</code>, <code>lyneham_rain_mm</code></td><td>RAF Lyneham annual values where complete, for context</td></tr><tr><td><code>notes</code></td><td>Per-year notes (gaps, bridged months, defects corrected)</td></tr></tbody></table></div>
+<h3 id="data-marlborough-college-1865-1993-annual-csv-129-rows"><code>data/marlborough_college_1865_1993_annual.csv</code> (129 rows)</h3>
+<p>The College-only part of the series, same columns, before HadUK-Grid.</p>
+<h3 id="data-marlborough-trends-summary-json"><code>data/marlborough_trends_summary.json</code></h3>
+<p><code>series_end</code>, <code>temperature_column</code>, <code>rain_column</code>, <code>temperature_gap_years</code>, <code>rain_gap_years</code>; <code>trends</code> (per-decade straight-line trends with 95% ranges for Marlborough temperature, HadCET and rainfall over 1865–2025, 1921–2025 and 1961–2025, and sensitivity to the pre-1984 column); <code>normals</code> (30-year averages); <code>method</code>.</p>
+<h3 id="data-marlborough-trend-views-json"><code>data/marlborough_trend_views.json</code></h3>
+<p>Five trend views (see METHODS section 10). Top level: <code>about</code>, <code>method</code>, <code>years_used</code> (138), <code>cet_offset_c</code> (−0.46), <code>marlborough</code>, <code>cet</code>, <code>series</code>. Under <code>marlborough</code> and <code>cet</code>: <code>linear</code> (per decade, 95% range, R², lag-1), <code>smooth</code> (LOESS summary), <code>steps</code> (<code>k</code>, <code>breakpoints</code> with <code>first_year_of_new_segment</code>, <code>range90</code>, <code>jump</code>; <code>segments</code> with <code>start</code>, <code>end</code>, <code>n</code>, <code>mean</code>, <code>se</code>, <code>mean_range90</code>; <code>bic_by_k</code>, <code>by_k</code>, <code>min20</code>), <code>hinge</code> (<code>year</code>, <code>year_range90</code>, slopes before and after with 90% ranges, R²), <code>co2</code> (R², r, per doubling and its 95% range, R² for 1961–2025, fit coefficients), <code>comparison</code> (R², typical error, parameters, BIC per view). <code>series</code> has year-aligned arrays: <code>year</code>, <code>marlborough</code>, <code>cet</code>, <code>co2_ppm</code>, and the fitted curves under <code>fits_marlborough</code> and <code>fits_cet</code> (<code>linear</code>, <code>loess</code>, <code>running30</code>, <code>steps</code>, <code>hinge</code>, <code>co2fit</code>).</p>
+<h3 id="data-haduk-grid-marlborough-1km-monthly-1961-2025-csv-780-rows"><code>data/haduk_grid_marlborough_1km_monthly_1961_2025.csv</code> (780 rows)</h3>
+<p>Met Office HadUK-Grid v1.3.2.ceda, 1 km grid cell containing the College (OGL v3): <code>year</code>, <code>month</code>, <code>tasmax_c</code>, <code>tasmin_c</code>, <code>rainfall_mm</code>.</p>
+<h3 id="data-haduk-college-overlap-stats-json"><code>data/haduk_college_overlap_stats.json</code></h3>
+<p>College vs HadUK-Grid over 1961–1993: <code>tmax</code>, <code>tmin</code>, <code>rain</code> (correlations and differences), <code>backtest_annual</code>, <code>offsets_applied</code> (tmax +0.03, tmin −0.006, rain ×1.0051), <code>column_datum_shift_vs_raw_c</code>, <code>grid</code>, <code>note</code>.</p>
+<h3 id="data-lyneham-calibration-results-json"><code>data/lyneham_calibration_results.json</code></h3>
+<p>College against RAF Lyneham for 1966–1978 and the 1979–1983 bridge; the station and the calibration statistics.</p>
+<h2 id="victorian-records-and-preston">Victorian records and Preston</h2>
+<p>Source: <em>Report of the Marlborough College Natural History Society</em>, 1865–1883, read from the Internet Archive scans (public domain).</p>
+<h3 id="data-marlborough-college-1865-1883-monthly-csv-228-rows-and-annual-csv-19-rows"><code>data/marlborough_college_1865_1883_monthly.csv</code> (228 rows) and <code>..._annual.csv</code> (19 rows)</h3>
+<p>One row per month or year. Barometer: <code>barometer_datum</code>, <code>barom_in</code>, <code>barom_hpa</code>. Temperature (each with <code>_f</code> and <code>_c</code>): <code>tmax_abs</code>, <code>tmin_abs</code> (extremes), <code>tmax_mean</code>, <code>tmin_mean</code>, <code>tmean_maxmin</code> ((Tmax + Tmin) / 2), <code>tmean_adopted</code> (Preston&#x27;s adopted mean), <code>dew_point</code>, <code>sun_max_mean</code>, <code>grass_min_mean</code>. Others: <code>humidity_pct</code>, <code>cloud_0_10</code>, <code>rain_days</code>, <code>rain_in</code>, <code>rain_mm</code>, wind (<code>wind_n</code> … <code>wind_nw</code>, <code>wind_calm</code>, <code>wind_miles</code>), <code>source_file</code> (the scan the row came from), <code>notes</code> (Victorian misprints kept as printed). Months add <code>month</code>, <code>month_name</code>.</p>
+<h3 id="data-marlborough-college-1865-1883-json"><code>data/marlborough_college_1865_1883.json</code></h3>
+<p>The same tables with <code>metadata</code>, <code>years</code>, the 1865–1872 <code>general_summary_1865_1872</code> and the multi-year <code>rainfall_1864_1877_in</code> and <code>rain_days_1864_1877</code> tables. <code>data/marlborough_college_1865_1883_validation.json</code> has internal checks and comparisons with HadCET and HadUKP. <code>data/marlborough_college_nhs_survey.json</code> indexes the 11 report volumes surveyed (see also <a href="mcnhs-survey.html">marlborough_college_nhs_survey.md</a>).</p>
+<h3 id="data-preston-phenology-1865-1873-csv-126-rows"><code>data/preston_phenology_1865_1873.csv</code> (126 rows)</h3>
+<p>Preston&#x27;s first-flowering dates for 14 species. <code>preston_num</code>, <code>latin_name</code>, <code>common_name</code>, <code>guild</code>, <code>source_leaf</code> (scan leaf); <code>year</code>, <code>month</code>, <code>day</code>, <code>doy</code> (day of year); <code>preston_prev6wk_temp_f</code>/<code>_c</code>, <code>preston_prev6wk_rain_in_day</code>, <code>preston_prev6wk_rain_days</code> (Preston&#x27;s own six-week summary before flowering); <code>mc_jf_c</code>, <code>mc_jfm_c</code>, <code>mc_fma_c</code>, <code>mc_mam_c</code> (College mean temperature for January–February, January–March, February–April, March–May). <code>data/preston_phenology_summary.json</code> has the per-species slopes (days per °C) and the ten-species spring composite.</p>
+<h2 id="midas-monthly-weather-reports-and-rural-neighbours">MIDAS, Monthly Weather Reports and rural neighbours</h2>
+<p>Source: Met Office MIDAS Open <code>dataset-version-202607</code> (OGL v3) and Met Office <em>Monthly Weather Report</em> (OGL v3). Derived tables only; the raw daily files are not included.</p>
+<ul>
+<li><code>data/midas_marlborough_monthly_1875_1996.csv</code> (965 rows): <code>year</code>, <code>month_num</code>, <code>temp_days</code> (daily values present), <code>avg_max_c</code>, <code>avg_min_c</code>, <code>mean_temp_c</code>, <code>rain_days_obs</code>, <code>rainfall_mm</code> (bug-corrected, day attribution as in METHODS section 3).</li>
+<li><code>data/midas_marlborough_annual_1875_1996.csv</code> (84 rows): <code>year</code>, <code>temp_months</code>, <code>avg_max_c</code>, <code>avg_min_c</code>, <code>mean_temp_c</code>, <code>rain_months</code>, <code>rain_mm</code>, for years with data.</li>
+<li><code>data/midas_master_analysis_results.json</code>: numbers behind the 1960 defect and the checks of MIDAS against the Victorian tables, WANHM and the 1979–83 bridge.</li>
+<li><code>data/midas_marlborough_rural_neighbour_annual.csv</code> (81 rows): annual Tmax, Tmin and Tmean for Marlborough and for Larkhill, Porton, Lambourn, Letcombe Regis, Lacock and Leckford, the rural mean (<code>n_rural</code>, <code>rural_mean_*</code>), the differences (<code>marlborough_minus_rural_*</code>) and the same for the village-station subset (<code>n_villages</code>, <code>villages_mean_*</code>, <code>marlborough_minus_villages_*</code>).</li>
+<li><code>data/midas_marlborough_fixed_effects_rural_1921_1996.csv</code> (76 rows): the fixed-effects composite: College (<code>mc_*</code>), composite (<code>rural_fe_*</code>), difference (<code>mc_minus_rural_*</code>, including <code>mc_minus_rural_dtr</code>, the diurnal range) and <code>lyneham_tmean</code>.</li>
+<li><code>data/midas_rural_neighbours_audit.json</code>: <code>stations</code>, <code>pairwise</code> tests, <code>fixed_effects_offsets</code>, <code>fixed_effects_summary</code>.</li>
+<li><code>data/mwr_marlborough_1884_1885_monthly.csv</code> (24 rows): <code>year</code>, <code>month</code>, <code>tmin_f</code>, <code>tmax_f</code>, <code>tmean_f</code>, <code>tmin_c</code>, <code>tmax_c</code>, <code>tmean_c</code>, <code>rain_in</code>, <code>rain_mm</code>, <code>sunshine_hr</code>, <code>source</code>. Temperatures are unreduced (the 0.369 °C Glaisher reduction is applied in the master).</li>
+<li><code>data/mwr_marlborough_1905_1920_annual.csv</code> (16 rows): <code>year</code>, <code>tmax_f</code>, <code>tmin_f</code>, <code>tmean_f</code>, <code>tmax_c</code>, <code>tmin_c</code>, <code>tmean_c</code>, <code>abs_max_f</code>, <code>abs_min_f</code>, <code>rain_in</code>, <code>rain_mm</code>, <code>source</code>, <code>notes</code>.</li>
+</ul>
+<h2 id="reference-data">Reference data</h2>
+<p>All in <code>data/reference/</code>; third-party, kept for reproducibility and cited in METHODS.</p>
+<ul>
+<li><code>hadcet_monthly.txt</code>: Met Office HadCET monthly mean temperature (OGL v3). <code>HadEWP_monthly_totals.txt</code>, <code>HadSEEP_monthly_totals.txt</code>, <code>HadSWEP_monthly_totals.txt</code>, <code>HadCEP_monthly_totals.txt</code>: Met Office HadUKP regional monthly rainfall (OGL v3). Original text layout, one row per year, months and annual column.</li>
+<li><code>ghcn_lyneham_UKE00102158.csv</code> (24,367 rows): NOAA GHCN-Daily for RAF Lyneham, as downloaded (<code>STATION</code>, <code>DATE</code>, <code>LATITUDE</code>, <code>LONGITUDE</code>, <code>ELEVATION</code>, <code>NAME</code>, <code>PRCP</code>, <code>SNWD</code>, <code>TMAX</code>, <code>TMIN</code> and their <code>_ATTRIBUTES</code>; temperatures and rainfall in tenths, as GHCN gives them).</li>
+<li><code>lyneham_monthly_1960_2026.csv</code> (801 rows): monthly summary derived from it: <code>year</code>, <code>month_num</code>, <code>t_days</code>, <code>avg_max_c</code>, <code>avg_min_c</code>, <code>mean_temp_c</code>, <code>r_days</code>, <code>rainfall_mm</code>.</li>
+<li><code>co2_annual_1865_2025.csv</code> (161 rows): <code>year</code>, <code>co2_ppm</code>, <code>source</code>. Law Dome ice-core spline (MacFarling Meure et al. 2006, via NOAA NCEI) to 1958; NOAA GML Mauna Loa annual mean from 1959.</li>
+<li><code>rainfall_rescue/</code> (25 files): Rainfall Rescue transcriptions (Hawkins et al. 2022, CC BY 4.0) of the Met Office Ten-Year Sheets for Marlborough College and Marlborough–Mildenhall, one file per sheet page, monthly rainfall by year.</li>
+<li><code>data/reference_midas_meta/</code>: MIDAS Open station metadata (<code>rain_station-metadata.csv</code>, <code>temp_station-metadata.csv</code>) and <code>capabilities/</code> (per-station capability files for the seven stations used), OGL v3.</li>
+</ul>
+<h2 id="charts-and-documents">Charts and documents</h2>
+<p><code>charts/</code> holds the figures: fig1 (WANHM heatmap), fig2 (WANHM validation), fig5 (annual series), fig6 (Preston), fig7 (rural comparison), fig8 (warming rates), fig9 (trend views). <code>VERIFY_SAMPLES.md</code> and <code>VERIFY_SAMPLES_auto.json</code> record spot checks of values against their sources. The report, bug report and survey are in the top-level folder.</p>
+</main>
+<footer>
+  <p><a class="back" href="index.html">← A Wiltshire Weather Archive</a></p>
+</footer>
+</body>
+</html>

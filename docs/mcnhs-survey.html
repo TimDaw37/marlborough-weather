@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marlborough College Natural History Society survey — A Wiltshire Weather Archive</title>
+<style>
+  :root {
+    --bg: #faf8f4;
+    --surface: #ffffff;
+    --ink: #1b2430;
+    --muted: #5a6577;
+    --border: #e2dcd2;
+    --navy: #1b4965;
+    --amber: #ca6702;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.55;
+  }
+  header.hero {
+    background: linear-gradient(135deg, #16384f 0%, #1b4965 55%, #245f73 100%);
+    color: #fff;
+    padding: 1.15rem 1.5rem 1.25rem;
+    border-bottom: 4px solid var(--amber);
+  }
+  header.hero a.back {
+    color: #f4d58d;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  header.hero a.back:hover { text-decoration: underline; }
+  header.hero h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.35rem, 4.2vw, 2rem);
+    margin: 0.45rem 0 0;
+    font-weight: 700;
+    line-height: 1.25;
+    max-width: 46rem;
+  }
+  main.doc {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 1.4rem 1.25rem 3rem;
+  }
+  main.doc h1, main.doc h2, main.doc h3, main.doc h4 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--navy);
+    line-height: 1.3;
+  }
+  main.doc h1 { font-size: 1.6rem; }
+  main.doc h2 {
+    font-size: 1.35rem;
+    border-top: 1px solid var(--border);
+    padding-top: 1.15rem;
+    margin-top: 1.6rem;
+    scroll-margin-top: 0.8rem;
+  }
+  main.doc h3 { font-size: 1.12rem; margin-top: 1.2rem; }
+  main.doc p, main.doc li { font-size: 1.02rem; }
+  main.doc a { color: var(--navy); }
+  main.doc blockquote {
+    margin: 1rem 0;
+    padding: 0.15rem 0 0.15rem 1rem;
+    border-left: 4px solid var(--amber);
+    color: #333;
+    font-style: italic;
+  }
+  main.doc code {
+    font-size: 0.88em;
+    background: #efeae2;
+    padding: 0.1em 0.3em;
+    border-radius: 3px;
+  }
+  main.doc pre {
+    overflow-x: auto;
+    background: #efeae2;
+    padding: 0.8rem 1rem;
+    border-radius: 6px;
+    font-size: 0.82rem;
+  }
+  main.doc pre code { background: none; padding: 0; }
+  .table-wrap { overflow-x: auto; margin: 1rem 0; -webkit-overflow-scrolling: touch; }
+  table.data { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  table.data th, table.data td { padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  table.data th { background: #f5f2ec; color: var(--navy); font-weight: 700; }
+  nav.year-jump { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0 0 1.4rem; }
+  nav.year-jump a {
+    display: inline-block;
+    padding: 0.28rem 0.5rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--navy);
+    text-decoration: none;
+    font-size: 0.86rem;
+    font-variant-numeric: tabular-nums;
+  }
+  nav.year-jump a:hover { background: #f5f2ec; }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    padding: 1.4rem 1rem 2.2rem;
+    border-top: 1px solid var(--border);
+  }
+  footer a.back { color: var(--navy); font-weight: 600; text-decoration: none; }
+  footer a.back:hover { text-decoration: underline; }
+  @media (max-width: 600px) {
+    header.hero { padding: 1rem 1.1rem 1.1rem; }
+    main.doc { padding: 1.1rem 1.05rem 2.4rem; }
+    main.doc p, main.doc li { font-size: 1rem; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <a class="back" href="index.html">← A Wiltshire Weather Archive</a>
+  <h1>Marlborough College Natural History Society survey</h1>
+</header>
+<main class="doc">
+<blockquote><strong>Digitization Complete (1865–1883):</strong> All 19 annual 90°-rotated meteorological summary tables (<strong>1865–1883</strong>, 228 monthly rows × 21+ variables) plus the 1865–1872 8-year General Summary and 1864–1877 multi-year rainfall cross-check tables have now been rotated upright, visually transcribed, arithmetically validated (<code>0</code> hard errors; <code>0</code> mismatches across 338 rainfall/rain-day cross-check entries), and externally validated against Met Office HadCET (monthly $r = 0.9944$, Glaisher-reduced offset <code>−0.543°C</code>) and HadEWP (monthly $r = 0.8923$). Outputs: <a href="https://github.com/TimDaw37/marlborough-weather/blob/main/data/marlborough_college_1865_1883_monthly.csv" target="_blank" rel="noopener">`data/marlborough_college_1865_1883_monthly.csv`</a>, <a href="https://github.com/TimDaw37/marlborough-weather/blob/main/data/marlborough_college_1865_1883_annual.csv" target="_blank" rel="noopener">`data/marlborough_college_1865_1883_annual.csv`</a>, <a href="https://github.com/TimDaw37/marlborough-weather/blob/main/data/marlborough_college_1865_1883.json" target="_blank" rel="noopener">`data/marlborough_college_1865_1883.json`</a>, and <a href="https://github.com/TimDaw37/marlborough-weather/blob/main/data/marlborough_college_1865_1883_validation.json" target="_blank" rel="noopener">`data/marlborough_college_1865_1883_validation.json`</a>.</blockquote>
+<h2 id="executive-summary">Executive Summary</h2>
+<p>All hard numerical measurements published in the <em>Wiltshire Archaeological and Natural History Magazine</em> (WANHM) weather reports (1954–1978) come from the <strong>Marlborough College meteorological station</strong> (continuous records from <strong>1865</strong>, sunshine from <strong>1882</strong>). At the close of his 1965 report, R. A. U. Jennings pointed readers to the <em>Report of the Marlborough College Natural History Society</em>—specifically noting a <strong>centenary summary (1865–1964)</strong> in the 1964 report.</p>
+<p>An audit of all <strong>11 digitized volumes</strong> of <em>Report of the Marlborough College Natural History Society</em> on the Internet Archive (<code>reportmarlborou*</code>) reveals two critical findings:</p>
+<ol>
+<li><strong>Severe Archive.org metadata mislabeling (1865–1883, NOT 1896–1965):</strong> Although Internet Archive&#x27;s <code>volume</code> metadata fields claim these scans cover <code>nos. 45–105 (1896–1965)</code>—including a volume supposedly holding <code>1957–1965</code>—<strong>every single one of the 11 scans is actually from the early Victorian run (1865–1883)</strong>. Google Books originally digitized only the pre-1884 public-domain volumes for this deposit, and the catalog volume labels were misaligned during import.</li>
+<li><strong>Rich hidden instrumental tables (1865–1883) obscured by 90° page rotation:</strong> The volumes contain detailed <strong>landscape-printed instrumental meteorological tables</strong> (verified visually on <code>reportmarlborou04socigoog</code>, p. 219) plus monthly narrative summaries (<em>Summary of the Weather for 1876, 1877, 1880, 1881</em>, etc.) and 9-year phenology-vs-weather correlation tables (1865–1874). Because the instrumental tables are rotated 90° on the page, Google Books OCR reads across columns vertically and turns them into gibberish—making them invisible to keyword search even though the scanned tables themselves are crisp and readable.</li>
+</ol>
+<hr>
+<h2 id="verified-inventory-of-internet-archive-volumes-actual-vs-mislabeled">Verified Inventory of Internet Archive Volumes (Actual vs. Mislabeled)</h2>
+<div class="table-wrap"><table class="data"><thead><tr><th>Actual Period Covered</th><th>IA Identifier</th><th>Mislabeled IA <code>volume</code> Field</th><th>Pages</th><th>Notable Weather / Meteorological Content</th></tr></thead><tbody><tr><td><strong>1865–1866</strong> (Midsummer 1865 – Christmas 1866)</td><td><a href="https://archive.org/details/reportmarlborou04socigoog" target="_blank" rel="noopener">`reportmarlborou04socigoog`</a></td><td><code>no. 49; no. 1900</code></td><td>309</td><td>Side-by-side 1865 vs. 1866 monthly landscape instrumental tables (12 variables; verified visually) + monthly barometer/wind notes</td></tr><tr><td><strong>1865–1866</strong> <em>(duplicate scan)</em></td><td><a href="https://archive.org/details/reportmarlborou02socigoog" target="_blank" rel="noopener">`reportmarlborou02socigoog`</a></td><td><em>(blank)</em></td><td>309</td><td>Same 1865–1866 reports as <code>04socigoog</code></td></tr><tr><td><strong>1866–1868</strong> (Christmas 1866 – Midsummer 1868)</td><td><a href="https://archive.org/details/reportmarlborou00unkngoog" target="_blank" rel="noopener">`reportmarlborou00unkngoog`</a></td><td><em>(blank)</em></td><td>453</td><td>Monthly weather remarks + rotated instrumental meteorological tables</td></tr><tr><td><strong>1866–1868</strong> <em>(overlapping scan)</em></td><td><a href="https://archive.org/details/reportmarlborou07socigoog" target="_blank" rel="noopener">`reportmarlborou07socigoog`</a></td><td><code>nos. 70-74; nos. 1921-1925</code></td><td>357</td><td>Overlaps 1866–1868 reports</td></tr><tr><td><strong>1865–1870</strong> (incl. Midsummer 1869 – Midsummer 1870)</td><td><a href="https://archive.org/details/reportmarlborou01socigoog" target="_blank" rel="noopener">`reportmarlborou01socigoog`</a></td><td><code>nos. 75-80; nos. 1926-1931</code></td><td>517</td><td>Early half-yearly reports through Midsummer 1870 + meteorological tables</td></tr><tr><td><strong>1869–1870</strong> <em>(overlapping scan)</em></td><td><a href="https://archive.org/details/reportmarlborou02unkngoog" target="_blank" rel="noopener">`reportmarlborou02unkngoog`</a></td><td><code>()no. 45-47, 1896-98</code></td><td>445</td><td>Midsummer 1869 – Midsummer 1870</td></tr><tr><td><strong>1871–1872</strong> (Midsummer 1871 – Christmas 1872)</td><td><a href="https://archive.org/details/reportmarlborou05socigoog" target="_blank" rel="noopener">`reportmarlborou05socigoog`</a></td><td><code>nos. 81-86; nos. 1932-1937</code></td><td>523</td><td>Half-yearly reports for 1871–1872</td></tr><tr><td><strong>1873–1874</strong> (Midsummer 1873 – Christmas 1874; 17th–20th Reports)</td><td><a href="https://archive.org/details/reportmarlborou01unkngoog" target="_blank" rel="noopener">`reportmarlborou01unkngoog`</a></td><td><code>()no. 87-95, 1938-46</code></td><td>572</td><td>Extensive 9-year (1865–1873/74) phenology + weather tables (mean temp, mean daily rainfall, rainy days vs. first flowering dates)</td></tr><tr><td><strong>1875–1876</strong> (Midsummer 1875 – Christmas 1876)</td><td><a href="https://archive.org/details/reportmarlborou06socigoog" target="_blank" rel="noopener">`reportmarlborou06socigoog`</a></td><td><code>nos. 60-62; nos. 1911-1913</code></td><td>651</td><td><em>Summary of the Weather for 1876</em> (month-by-month prose with exact barometer, max/min/mean temp, rainfall, snow dates, wind) + tables</td></tr><tr><td><strong>1877–1879</strong> (Midsummer 1877 – Christmas 1879)</td><td><a href="https://archive.org/details/reportmarlborou03socigoog" target="_blank" rel="noopener">`reportmarlborou03socigoog`</a></td><td><code>nos. 63-69; nos. 1914-1920</code></td><td>567</td><td><em>Summary of the Weather for 1877</em> + 1878–1879 annual reports</td></tr><tr><td><strong>1880–1883</strong> (Christmas 1880 – Christmas 1883)</td><td><a href="https://archive.org/details/reportmarlborou00socigoog" target="_blank" rel="noopener">`reportmarlborou00socigoog`</a></td><td><code>nos. 98-105; nos. 1957-1965</code></td><td>815</td><td><em>Summary of the Weather for 1880</em> &amp; <em>1881</em> (incl. Jan 18, 1881 blizzard) + 1882–1883 annual reports</td></tr></tbody></table></div>
+<p>*(One additional IA entry, <code>paper-doi-10_1038_009120c0</code>, is a 2-page 1873 Nature review of the 17th Half-Yearly Report.)*</p>
+<hr>
+<h2 id="variables-found-in-the-marlborough-college-instrumental-tables-1865-1883">Variables Found in the Marlborough College Instrumental Tables (1865–1883)</h2>
+<p>Visual inspection of the rotated meteorological table in <code>reportmarlborou04socigoog</code> (leaf <code>n0219</code>, comparing <strong>Jan–June 1866 vs. Jan–June 1865</strong>) shows <strong>12 monthly instrumental columns</strong>—far richer than the 1954–1975 WANHM summaries:</p>
+<ol>
+<li><strong>Mean height of Barometer</strong> (inches, to 0.001 in)</li>
+<li><strong>Monthly barometric range</strong> (inches, to 0.001 in)</li>
+<li><strong>Mean temperature of air</strong> (°F, to 0.1°F)</li>
+<li><strong>Mean daily temperature range</strong> (°F)</li>
+<li><strong>Maximum in shade</strong> (°F)</li>
+<li><strong>Minimum in shade</strong> (°F)</li>
+<li><strong>Maximum in sun</strong> (°F — solar radiation thermometer)</li>
+<li><strong>Minimum on grass</strong> (°F)</li>
+<li><strong>Mean degree of humidity</strong> (%)</li>
+<li><strong>Mean amount of cloud</strong> (0–10 scale)</li>
+<li><strong>Amount of rain</strong> (inches, to 0.001 in)</li>
+<li><strong>Number of days on which rain fell</strong></li>
+</ol>
+<p>By the late 1870s (<code>reportmarlborou06socigoog</code>, <code>03socigoog</code>, <code>00socigoog</code>), the annual <em>Summary of the Weather</em> adds month-by-month prose citing barometric extremes reduced to 32°F/sea level, cold/warm spells, snow dates, and wind direction alongside the tabular appendices.</p>
+<hr>
+<h2 id="where-to-get-the-1884-1965-pre-wanhm-full-marlborough-numerical-series">Where to Get the 1884–1965 Pre-WANHM / Full Marlborough Numerical Series</h2>
+<p>Because Archive.org&#x27;s <em>Marlborough College NHS</em> scans stop at <strong>1883</strong>, the <strong>1884–1965</strong> numerical series (including the <strong>1964 centenary summary</strong>) must be sourced elsewhere:</p>
+<ol>
+<li><strong>Met Office MIDAS Open via CEDA Archive</strong> (<code>https://archive.ceda.ac.uk/</code>): The official digitized UK Land Surface Stations archive includes <strong>Marlborough</strong> station records starting from <strong>1864/1865</strong> (daily rainfall <code>DLY3208</code>, daily max/min temperatures, and climatological observations), freely downloadable as structured CSV without OCR errors.</li>
+<li><strong>HathiTrust Digital Library</strong>: Holds a wider digitized run of <em>Report of the Marlborough College Natural History Society</em> (pre-1929 volumes are generally full-view in the US; post-1929 volumes—including the 1954–1965 reports—are search-only due to copyright).</li>
+<li><strong>Met Office National Meteorological Library &amp; Archive (NMLA)</strong> and <strong>Marlborough College Archives</strong>: Hold the original Rev. T. A. Preston weather diaries (1864 onward) and the complete physical print run of the <em>Report of the Marlborough College Natural History Society</em>, including the <strong>1964 Report (No. 104)</strong> containing the 1865–1964 centenary summary.</li>
+</ol>
+</main>
+<footer>
+  <p><a class="back" href="index.html">← A Wiltshire Weather Archive</a></p>
+</footer>
+</body>
+</html>

@@ -148,7 +148,7 @@ def preston_text():
     h2 = 'The 10-species spring index moved about seven days earlier for each extra degree, 1865\u201373'
     para = (
         f"Against the College January\u2013March mean the index, the average first-flowering day of ten early and mid-spring plants, moved {slope_txt} days earlier for each extra degree (r = {r_txt}) in the nine years 1865\u201373. "
-        f"Rev. T. A. Preston published 124 species tables in <em>MCNHS Report No. 18</em> (Christmas 1873, pp. 96\u2013166). "
+        f"Rev. T. A. Preston published tables for 124 species in <em>MCNHS Report No. 18</em> (Christmas 1873, pp. 96\u2013166). "
         f"For each species he recorded the first flowering date in each of those years, with the mean temperature, mean daily rainfall and number of rainy days in the six weeks before flowering, and he printed nine-year averages of those figures (p. 96 and the tables from p. 105). "
         f"He wrote that each table involved more than 150,000 figures and the 124 tables nearly twenty million (p. 96). "
         f"We have transcribed 14 species ({n_rows} year-observations). "
@@ -943,7 +943,7 @@ __KPI_HTML__
   <section id="tab-preston" class="panel">
     <div class="card">
       <h2>Rev. T. A. Preston's Victorian Phenology Explorer (Marlborough College, 1865–1873)</h2>
-      <p class="desc">Transcribed from Rev. T. A. Preston’s tables in <em>MCNHS Report No. 18</em> (Christmas 1873, pp. 96–166). He published first-flowering dates for 124 species in each of the nine years 1865–1873, with the mean temperature, mean daily rainfall and number of rainy days in the six weeks before flowering, and nine-year averages of those figures (p. 96 and the tables from p. 105). We have transcribed 14 species. Choose one, or the 10-species spring composite.</p>
+      <p class="desc">Transcribed from Rev. T. A. Preston’s tables in <em>MCNHS Report No. 18</em> (Christmas 1873, pp. 96–166). He published tables for 124 species, one table each, with first-flowering dates in each of the nine years 1865–1873, the mean temperature, mean daily rainfall and number of rainy days in the six weeks before flowering, and nine-year averages of those figures (p. 96 and the tables from p. 105). We have transcribed 14 species. Choose one, or the 10-species spring composite.</p>
       <div class="controls">
         <label>Select Species:
           <select id="spSelect"></select>

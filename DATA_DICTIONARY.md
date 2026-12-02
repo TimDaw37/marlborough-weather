@@ -116,7 +116,7 @@ The same tables with `metadata`, `years`, the 1865–1872 `general_summary_1865_
 
 ### `data/preston_phenology_1865_1873.csv` (126 rows)
 
-Preston published 124 species tables for 1865–1873 in *MCNHS Report No. 18* (pp. 96–166). This file is our transcription of first-flowering dates for 14 of those species. `preston_num`, `latin_name`, `common_name`, `guild`, `source_leaf` (scan leaf); `year`, `month`, `day`, `doy` (day of year); `preston_prev6wk_temp_f`/`_c`, `preston_prev6wk_rain_in_day`, `preston_prev6wk_rain_days` (Preston's own six-week summary before flowering); `mc_jf_c`, `mc_jfm_c`, `mc_fma_c`, `mc_mam_c` (College mean temperature for January–February, January–March, February–April, March–May). `data/preston_phenology_summary.json` has the per-species slopes (days per °C) and the ten-species spring composite.
+Preston published tables for 124 species, one table each, for 1865–1873 in *MCNHS Report No. 18* (pp. 96–166). This file is our transcription of first-flowering dates for 14 of those species. `preston_num`, `latin_name`, `common_name`, `guild`, `source_leaf` (scan leaf); `year`, `month`, `day`, `doy` (day of year); `preston_prev6wk_temp_f`/`_c`, `preston_prev6wk_rain_in_day`, `preston_prev6wk_rain_days` (Preston's own six-week summary before flowering); `mc_jf_c`, `mc_jfm_c`, `mc_fma_c`, `mc_mam_c` (College mean temperature for January–February, January–March, February–April, March–May). `data/preston_phenology_summary.json` has the per-species slopes (days per °C) and the ten-species spring composite.
 
 ## MIDAS, Monthly Weather Reports and rural neighbours
 

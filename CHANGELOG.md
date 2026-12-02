@@ -2,7 +2,11 @@
 
 Changes to the archive, newest first.
 
-## Preston phenology on the main page, and a correction to what he published (2 December 2026, local; not yet published)
+## Wording: tables for 124 species, one table each (2 December 2026)
+
+The main page and the Preston tab now say that he published tables for 124 species, one table each, rather than "124 species tables". The note that he wrote that each table involved more than 150,000 figures and the 124 tables nearly twenty million (p. 96) is unchanged.
+
+## Preston phenology on the main page, and a correction to what he published (2 December 2026, published as 1a3b802)
 
 ### Changed
 

@@ -1,0 +1,116 @@
+table_no,latin_name_as_printed,year,field,flag,note,page,ia_leaf
+1,Anemone nemorosa,1865,temp,glyph_resolved,3/8 glyph; read 37.3 from printed variation,105,120
+2,Ranunculus pseudo-fluitans,1870,rain,glyph_resolved,3/8 glyph; read 0.03 from printed variation,105,120
+2,Ranunculus pseudo-fluitans,1871,temp,glyph_resolved,3/8 glyph; read 43.6 from printed variation,105,120
+2,Ranunculus pseudo-fluitans,1871,rain,doubtful,printed 0.04 but Preston's variation implies 0.06 (1871/1872 values may be transposed),105,120
+2,Ranunculus pseudo-fluitans,1872,rain,doubtful,printed 0.06 but Preston's variation implies 0.04 (1871/1872 values may be transposed),105,120
+2,Ranunculus pseudo-fluitans,,table,note,"1871 and 1872 rain values printed 0.04 and 0.06, but variations (0, -0.02) imply 0.06 and 0.04: printed inconsistency, values transcribed as printed.",105,120
+4,Ranunculus auricomus,1865,date,preston_query,"Preston printed ""?"" before this date",106,121
+5,Ranunculus bulbosus,,table,note,"1873 rain variation printed +0.08 (or +0.03, 3/8 glyph); value 0.08 agrees with table 4 for the same date (Ap 11 1873), so printed variation is a Preston slip; value kept.",107,122
+6,Ranunculus arvensis,1867,date,preston_query,"Preston printed ""?"" before this date",107,122
+10,Fumaria officinalis,,table,note,"Printed average date Ap 24 and all nine printed variations agree with each other, but the nine dates average Ap 26: Preston's arithmetic.",109,124
+11,Nasturtium officinale,1865,date,preston_query,"Preston printed ""?"" before this date",110,125
+11,Nasturtium officinale,,table,note,"1865 rainy-days variation printed +12 but value 20 with mean 18 implies +2; value 20 is consistent with table 8 (Jn 3 1865, 21 days); printed variation looks like a slip.",110,125
+13,Cardamine pratensis,1870,date,doubtful,printed Apr 14 (also in duration table) but Preston's variation and average fit Apr 4,111,126
+13,Cardamine pratensis,,table,note,"1870 date clearly printed Ap 14 (also 14 in duration table) but date variation printed -1 (Ap 14 vs Ap 5 = +9): Preston's printed average (Ap 5) also fits Ap 4 better than Ap 14, so the 1870 date is DOUBTFUL (printed 14, his working may have used 4).",111,126
+15,Alliaria officinalis,,table,note,"1873 rain printed 0.05 with variation +0.01 (implies 0.07); value as printed, consistent with neighbouring dates in other tables.",112,127
+16,Draba verna,1871,date,doubtful,reads Feb 28 but variation fits Feb 26 (3/6/8 glyphs alike in scan),112,127
+16,Draba verna,,table,note,1871 date printed Feb 28 (also 28 in duration table) but variation -15 fits Feb 26: DOUBTFUL (28 or 26; 3/6/8 glyphs similar in this scan).,112,127
+17,Helianthemum vulgare,1869,date,preston_query,"Preston printed ""?"" before this date",113,128
+22,Arenaria trinervis,1873,date,preston_query,"Preston printed ""?"" before this date",115,130
+24,Malva sylvestris,1868,date,preston_query,"Preston printed ""?"" before this date",116,131
+30,Geranium Robertianum,1868,date,preston_query,"Preston printed ""?"" before this date",119,134
+30,Geranium Robertianum,,table,note,"1868 date printed with ""?"" before 4 (Preston's own query); earliest given as Ap27/65-9 (1865 and 1869)",119,134
+31,Euonymus europæus,,table,note,"latest printed ""May 29/67-73"" but May 29 is 1866 and 1873 (1867 = May 19); misprint for 66-73",120,135
+32,Medicago lupulina,1865,date,preston_query,"Preston printed ""?"" before this date",120,135
+32,Medicago lupulina,,table,note,"1865 date printed with ""?"" (Preston's query); 1872 duration start reads 18 or 13 (first-flower row and variation give Ap13)",120,135
+33,Trifolium pratense,,table,note,latest printed May 12/73 but May 12 is 1870 (1873 = May 2); misprint for /70,121,136
+35,Lotus corniculatus,1867,date,preston_query,"Preston printed ""?"" before this date",122,137
+35,Lotus corniculatus,,table,note,"1867 date printed with ""?"" (Preston's query)",122,137
+36,Anthyllis vulneraria,1865,date,preston_query,"Preston printed ""?"" before this date",122,137
+36,Anthyllis vulneraria,,table,note,"1865 date printed with ""?"" (Preston's query); 9-yr mean temp glyph 3/8, variations require 47.3",122,137
+37,Vicia Sepium,,table,note,"Latin printed ""Vicia Sepium""",123,138
+38,Lathyrus pratensis,1871,date,preston_query,"Preston printed ""?"" before this date",123,138
+38,Lathyrus pratensis,,table,note,"1871 date printed with ""?"" (Preston's query)",123,138
+40,Onobrychis sativa,,table,note,earliest printed May 12/73 but May 12 is 1870; misprint for /70,124,139
+42,Spiræa Ulmaria,1866,date,preston_query,"Preston printed ""?"" before this date",125,140
+42,Spiræa Ulmaria,,table,note,"1866 date printed with ""?"" (Preston's query)",125,140
+44,Potentilla anserina,,table,note,"earliest printed ""May 25/68"" but 1868 = May 5 and difference 16 fits May 5; misprint",126,141
+46,Potentilla Fragariastrum,,table,note,1872 variation -6 counts Feb24 to Mar2 ignoring the leap day (true gap 7); printed values kept,127,142
+48,Geum urbanum,1866,date,preston_query,"Preston printed ""?"" before this date",128,143
+48,Geum urbanum,,table,note,"1866 date printed with ""?"" (Preston's query)",128,143
+51,Epilobium montanum,1868,date,preston_query,"Preston printed ""?"" before this date",130,145
+51,Epilobium montanum,,table,note,"1868 date printed with ""?"" (Preston's query)",130,145
+52,Ribes sanguineum,,table,note,"average date reads ""Mch. 28"" in this scan but every variation requires Mar 23 (3/8 glyph); mean rainy days reads 28 but variations require 23",130,145
+53,Saxifraga granulata,1869,temp,glyph_resolved,3/8 glyph; read 41.6 from printed variation,131,146
+54,Sanicula europæa,,table,note,1866 temp variation printed +0.8 but 45.6 is 0.8 below the mean 46.4; printed sign error (temperature kept as printed),131,146
+56,Heracleum Sphondylium,,table,note,"1867 rainfall printed ""00.8"", read as 0.08 (variation +0.02 on mean 0.06 confirms)",132,147
+57,Anthriscus sylvestris,,table,note,"duration table shows a second (autumn) flowering in 1869, 1871, 1872 and a lone Nov 3 entry in 1870",133,148
+64,Galium Aparine,,table,note,"latest printed ""May17/73"" but 1873 first flower is May 15 (variation +9 and difference 17 both fit May 15); misprint, May 15 used in check",136,151
+65,Galium Mollugo,1865,rain,doubtful,printed 0.08 but variation implies 0.06,137,152
+65,Galium Mollugo,,table,note,"1865 rainfall printed 0.08 clearly, but variation -0.01 on mean 0.07 implies 0.06: DOUBTFUL (printed value kept)",137,152
+66,Valeriana dioica,1870,flowering_end,doubtful_duration,end Jun 18 or 13,137,152
+66,Valeriana dioica,1872,flowering_end,doubtful_duration,end Jun 18 or 13,137,152
+66,Valeriana dioica,1873,flowering_end,doubtful_duration,end Jun 18 or 13,137,152
+66,Valeriana dioica,,table,note,duration end dates read Jun 18 but 13/18 glyphs alike in this scan,137,152
+67,Petasites vulgaris,1870,date,preston_query,"Preston printed ""?"" before this date",138,153
+67,Petasites vulgaris,,table,note,1870 rainfall 0.09 clear; variation +0.01 on mean 0.09 is a rounding effect,138,153
+70,Chrysanthemum Leucanthemum,,table,note,"mean rainy days printed ""9"" but the years and variations require 19; misprint (dropped digit)",139,154
+75,Crepis Virens,,table,note,"1867 rainfall printed ""00.9"", read as 0.09 (variation +0.01 confirms)",142,157
+76,Hieracium Pilosella,1872,temp,doubtful,printed 44.7 (agrees with own variation) but four other tables give 45.7 for May 5 1872,142,157
+76,Hieracium Pilosella,,table,note,"1873 rain variation printed +0.03 but 0.05 is 0.03 below the mean 0.08; printed sign error (rainfall kept as printed) 1872 temp printed 44.7 (agrees with its own variation -3.0) but four other tables give 45.7 for the same date (May 5 1872): DOUBTFUL, Preston's own inconsistency (printed value kept).",142,157
+77,Ilex Aquifolium,1866,date,preston_query,"Preston printed ""?"" before this date",143,158
+77,Ilex Aquifolium,,table,note,"1866 date printed with ""?"" (Preston's query); 1871 duration printed ""12...26..."" then dots into June with no end figure",143,158
+78,Convolvulus arvensis,1867,all,missing,no observation printed for this year,143,158
+78,Convolvulus arvensis,,table,note,"no 1867 observation (column blank); averages printed ""for 8 years""",143,158
+82,Myosotis arvensis,,table,note,"1871 duration printed ""...11..."" with dots continuing after Nov 11",145,160
+84,Scrophularia nodosa,1871,date,preston_query,"Preston printed ""?"" before this date",146,161
+84,Scrophularia nodosa,,table,note,"1871 date printed with ""?"" (Preston's query)",146,161
+85,Rhinanthus Crista-galli,,table,note,"1872 temperature variation printed ""- .5"" with a digit missing (46.4 against mean 47.9 implies -1.5); left blank",147,162
+88,Thymus Serpyllum,1865,date,preston_query,"Preston printed ""?"" before this date",148,163
+88,Thymus Serpyllum,,table,note,"1865 date printed with ""?"" (Preston's query)",148,163
+89,Nepeta Glechoma,1867,date,preston_query,"Preston printed ""?"" before this date",149,164
+89,Nepeta Glechoma,,table,note,"1867 date printed with ""?"" (Preston's query)",149,164
+92,Ajuga reptans,,table,note,"1869 duration dots stop in June and resume ""...5"" in October (gap in flowering)",150,165
+95,Plantago media,1867,date,preston_query,"Preston printed ""?"" before this date",152,167
+95,Plantago media,,table,note,"common name printed ""Lamb's Lettuce"" (usually Hoary Plantain); kept as printed. 1867 date printed with ""?"" (Preston's query)",152,167
+96,Rumex crispus,1866,date,preston_query,"Preston printed ""?"" before this date",152,167
+96,Rumex crispus,,table,note,"1866 date printed with ""?"" (Preston's query)",152,167
+97,Rumex Acetosella,1865,date,preston_query,"Preston printed ""?"" before this date",153,168
+97,Rumex Acetosella,1871,date,preston_query,"Preston printed ""?"" before this date",153,168
+97,Rumex Acetosella,,table,note,"1865 and 1871 dates printed with ""?"" (Preston's query); 1871 duration ""7....."" in May then isolated entries Aug 2 and Oct 1",153,168
+98,Mercurialis perennis,1871,rain,doubtful,printed 0.04 but variation implies 0.16,153,168
+98,Mercurialis perennis,,table,note,1871 rainfall printed 0.04 clearly but variation +0.06 on mean 0.10 implies 0.16: DOUBTFUL (printed value kept),153,168
+99,Urtica dioica,1865,date,preston_query,"Preston printed ""?"" before this date",154,169
+99,Urtica dioica,,table,note,"1865 date printed with ""?"" (Preston's query)",154,169
+100,Quercus Robur,1866,date,preston_query,"Preston printed ""?"" before this date",154,169
+100,Quercus Robur,,table,note,"1866 date printed with ""?"" (Preston's query)",154,169
+101,Corylus Avellana,1866,rain,doubtful,printed 0.15 but variation implies 0.11 (or a sign error),155,170
+101,Corylus Avellana,1873,date,preston_query,"Preston printed ""?"" before this date",155,170
+101,Corylus Avellana,,table,note,"1866 rainfall printed 0.15 but variation -0.02 on mean 0.13 implies 0.11 (or a sign error): DOUBTFUL (printed value kept). 1873 date printed with ""?"" (Preston's query)",155,170
+104,Orchis mascula,,table,note,1870 temp variation printed +1.0 but 40.9 is 1.0 below the mean 41.9; printed sign error likely (40.9 fits neighbouring April 1870 values; temperature kept as printed),156,171
+107,Listera ovata,,table,note,"1870 rainy days printed 9 with variation -9 on printed mean 19 (unrounded mean 18.7 gives -9.7); minor printed inconsistency, value 9 agrees with neighbouring May 1870 tables",158,173
+108,Iris Pseud-acorus,1866,date,preston_query,"Preston printed ""?"" before this date",158,173
+108,Iris Pseud-acorus,1867,date,preston_query,"Preston printed ""?"" before this date",158,173
+108,Iris Pseud-acorus,,table,note,"1866 and 1867 dates printed with ""?"" (Preston's query)",158,173
+109,Narcissus Pseudo-narcissus,1865,date,preston_query,"Preston printed ""?"" before this date",159,174
+109,Narcissus Pseudo-narcissus,1868,date,preston_query,"Preston printed ""?"" before this date",159,174
+109,Narcissus Pseudo-narcissus,1869,date,preston_query,"Preston printed ""?"" before this date",159,174
+109,Narcissus Pseudo-narcissus,,table,note,"1865, 1868 and 1869 dates printed with ""?"" (Preston's query)",159,174
+110,Galanthus nivalis,1866,date,preston_query,"Preston printed ""?"" before this date",159,174
+110,Galanthus nivalis,,table,note,"1871 date variation printed -8 but Feb 10 is 8 days after the mean Feb 2 (duration table also starts Feb 10); printed sign error. 1866 date printed with ""?"" (Preston's query)",159,174
+113,Arum maculatum,1870,date,preston_query,"Preston printed ""?"" before this date",161,176
+113,Arum maculatum,,table,note,"1868 date variation printed +8 but Apr 10 is 8 days before the mean Apr 18 (also printed as earliest, Ap 10/68); printed sign error. 1870 date printed with ""?"" (Preston's query)",161,176
+114,Carex præcox,1865,date,preston_query,"Preston printed ""?"" before this date",161,176
+114,Carex præcox,1868,date,preston_query,"Preston printed ""?"" before this date",161,176
+114,Carex præcox,1870,date,preston_query,"Preston printed ""?"" before this date",161,176
+114,Carex præcox,1871,date,preston_query,"Preston printed ""?"" before this date",161,176
+114,Carex præcox,,table,note,"1865, 1868, 1870 and 1871 dates printed with ""?"" (Preston's query)",161,176
+116,Phalaris arundinacea,1866,date,preston_query,"Preston printed ""?"" before this date",162,177
+116,Phalaris arundinacea,,table,note,"1866 date printed with ""?"" (Preston's query)",162,177
+117,Anthoxanthum odoratum,1865,date,preston_query,"Preston printed ""?"" before this date",163,178
+117,Anthoxanthum odoratum,,table,note,"1870 temp variation printed -2.0 but 45.3 is 2.0 above the mean 43.3 (45.3 matches other May 12 1870 tables); printed sign error. 1865 date printed with ""?"" (Preston's query) 1873 temp variation printed +0.5 but 42.8 is 0.5 below the mean 43.3 (42.8 fits Apr 20 1873 = 42.5 in five other tables); printed sign error, temperature kept as printed.",163,178
+119,Trisetum flavescens,,table,note,"1868 temp printed 52.5 (odd 5 glyph) but variation +1.8 on mean 50.1 implies 51.9; 52.5 fits neighbouring 1868 values (May 31 = 52.7, Jun 2 = 53.0): variation likely misprinted, temperature kept as printed.",164,179
+122,Dactylis glomerata,,table,note,1872 temp variation printed +2.9 but 43.5 is 2.9 below the mean 46.4 (43.5 fits Apr 29 1872 = 43.6); printed sign error.,165,180
+124,Equisetum arvense,1871,date,preston_query,"Preston printed ""?"" before this date",166,181
+124,Equisetum arvense,,table,note,"1871 date printed with ""?"" (Preston's query)",166,181

@@ -295,7 +295,7 @@ with open(csv_path, 'w', newline='', encoding='utf-8') as f:
 json_path = os.path.join(DATA_DIR, 'preston_phenology_summary.json')
 with open(json_path, 'w', encoding='utf-8') as f:
     json.dump({
-        'source': 'Rev. T. A. Preston, Report of the Marlborough College Natural History Society, No. 18 (Christmas 1873), pp. 96-160 (reportmarlborou01unkngoog)',
+        'source': 'Rev. T. A. Preston, Report of the Marlborough College Natural History Society, No. 18 (Christmas 1873), pp. 96-166 (reportmarlborou01unkngoog)',
         'species_count': len(SPECIES),
         'years': list(range(1865, 1874)),
         'composite_10sp_vs_jfm': {'slope_days_per_c': round(s_jfm, 2), 'r': round(r_jfm, 4), 't_stat_df7': round(t_jfm, 2)},

@@ -1,8 +1,15 @@
 # Changelog
 
-Changes to the archive, newest first. There has been no public release yet; the entries below describe the content prepared for the first one.
+Changes to the archive, newest first.
 
-## Days and nights: maximum and minimum temperature (2 December 2026, local; not yet published)
+## Preston phenology on the main page, and a correction to what he published (2 December 2026, local; not yet published)
+
+### Changed
+
+- **The sentence that Preston "hand-calculated nearly twenty million figures across 123 species"** is replaced. Those twenty million figures are his own words on p. 96 of *MCNHS Report No. 18* (Christmas 1873), referring to the 124 tables, not to 123 species. The appendix runs to p. 166, not p. 160. The page now describes what he recorded: the first flowering date in each of the nine years 1865–1873, with the mean temperature, mean daily rainfall and number of rainy days in the six weeks before flowering, and nine-year averages of those figures (p. 96 and the tables from p. 105). We transcribed 14 species.
+- **A short spring-flowering section** now sits in the main page flow, after the rainfall chart, with the 10-species spring index (about −7 days per +1 °C, r = −0.83, against the College January–March mean, 1865–73). The lead mentions it, and the detailed species explorer remains in the Preston tab.
+
+## Days and nights: maximum and minimum temperature (2 December 2026, published as f59e496)
 
 ### Added
 

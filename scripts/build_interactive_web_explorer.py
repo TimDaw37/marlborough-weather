@@ -131,6 +131,31 @@ def mm_paragraph():
          + ("Central England shows the same: days warmed faster than nights over every span tested." if cet_all else "") )
     return p
 MM_PARA = mm_paragraph()
+
+def preston_text():
+    """Headline and paragraph from preston_phenology_summary.json; method details from the 1873 scan."""
+    f = preston_sum['composite_10sp_vs_jfm']
+    slope, r = f['slope_days_per_c'], f['r']
+    years = preston_sum['years']
+    n_sp, n_rows = preston_sum['species_count'], len(preston_rows)
+    assert years[0] == 1865 and years[-1] == 1873 and len(years) == 9
+    assert n_sp == 14 and n_rows == 126
+    assert -7.2 <= slope <= -6.9, 'headline says about seven days earlier per degree'
+    assert -0.84 <= r <= -0.82, 'headline says r = \u22120.83'
+    assert round(abs(slope)) == 7
+    r_txt = f"{r:.2f}".replace('-', '\u2212')
+    slope_txt = f"{abs(slope):.2f}"
+    h2 = 'The 10-species spring index moved about seven days earlier for each extra degree, 1865\u201373'
+    para = (
+        f"Against the College January\u2013March mean the index, the average first-flowering day of ten early and mid-spring plants, moved {slope_txt} days earlier for each extra degree (r = {r_txt}) in the nine years 1865\u201373. "
+        f"Rev. T. A. Preston published 124 species tables in <em>MCNHS Report No. 18</em> (Christmas 1873, pp. 96\u2013166). "
+        f"For each species he recorded the first flowering date in each of those years, with the mean temperature, mean daily rainfall and number of rainy days in the six weeks before flowering, and he printed nine-year averages of those figures (p. 96 and the tables from p. 105). "
+        f"He wrote that each table involved more than 150,000 figures and the 124 tables nearly twenty million (p. 96). "
+        f"We have transcribed 14 species ({n_rows} year-observations). "
+        f"The <a href=\"#tab-preston\">Preston 1865\u20131873</a> tab lets you look at each one, or at this 10-species composite."
+    )
+    return h2, para
+PRESTON_H2, PRESTON_PARA = preston_text()
 GH = 'https://github.com/TimDaw37/marlborough-weather/blob/main/'
 SUMMARIES = 'articles/wanham_weather_1954_1978_summaries.md'
 # Reading documents served as HTML on GitHub Pages (relative links from docs/).
@@ -744,6 +769,8 @@ __SITE_META__
   svg.chart { max-width: 100%; }
   #svgTemp { min-height: 280px; }
   #svgRain { min-height: 220px; }
+  #svgPrestonMain { width: 100%; height: auto; min-height: 280px; }
+  #spring .chart-frame { overflow-x: visible; }
   @media (max-width: 700px) {
     #svgTemp, #svgRain { min-width: 680px; min-height: 0; }
   }
@@ -795,12 +822,13 @@ __SITE_META__
     <h1>A Wiltshire Weather Archive</h1>
     <p class="subtitle">Marlborough, 1865–__LAST__</p>
     <div class="leads">
-    <p class="lead">This page brings together the Marlborough weather record from several archives: the Marlborough College observations, held as Met Office MIDAS Open at CEDA; the Met Office <em>Monthly Weather Report</em>; the Met Office Ten Year Rainfall Sheets, via <em>Rainfall Rescue</em>; Met Office HadUK-Grid; neighbouring rural stations and RAF Lyneham; Central England Temperature (HadCET); and the Victorian <em>Report of the Marlborough College Natural History Society</em>, from Internet Archive scans.</p>
+    <p class="lead">This page brings together the Marlborough weather record from several archives: the Marlborough College observations, held as Met Office MIDAS Open at CEDA; the Met Office <em>Monthly Weather Report</em>; the Met Office Ten Year Rainfall Sheets, via <em>Rainfall Rescue</em>; Met Office HadUK-Grid; neighbouring rural stations and RAF Lyneham; Central England Temperature (HadCET); and the Victorian <em>Report of the Marlborough College Natural History Society</em>, from Internet Archive scans. A short section below sets the early College temperatures against Rev. T. A. Preston’s first-flowering dates: a 10-species spring index from 1865–73 moves about seven days earlier for each extra degree.</p>
     <p class="lead">The key source, and the one not previously brought together, is the set of 25 annual weather reports printed in the <em>Wiltshire Archaeological and Natural History Magazine</em> (WANHM) for 1954–1978, written for the Wiltshire Archaeological and Natural History Society (WANHS) by <strong>R. A. U. Jennings</strong> (1954–1965) and <strong>T. E. Rogers</strong> (1966–1978). They were read from the Internet Archive page scans. Each sets the year against the average and describes it month by month, including the freeze of early 1963 and the drought of 1976. Year-by-year summaries, with links to the scans, are below; the scans are the authority.</p>
     </div>
     <div class="hero-actions">
       <a class="btn-hero" href="wanhm-summaries.html">Read the year-by-year summaries</a>
       <a class="btn-hero alt" href="#wanham-years">Go to the page scans</a>
+      <a class="btn-hero alt" href="#spring">Spring flowering, 1865–73</a>
       <a class="btn-hero alt" href="#contents">All files in this repository (__NFILES__)</a>
     </div>
   </div>
@@ -863,6 +891,12 @@ __KPI_HTML__
       <p class="desc">Combines visually digitized MCNHS tables (1865–83), MWR (1884–85), Met Office Ten-Year Sheets via Rainfall Rescue (1886–1924), bug-corrected CEDA MIDAS, and WANHM (1967/68/78), then Met Office HadUK-Grid adjusted to Marlborough College (1994–__LAST__).</p>
       <div class="chart-frame"><svg id="svgRain" class="chart" viewBox="0 0 1120 270" role="img" aria-label="Marlborough annual rainfall, 1865 to __LAST__"></svg></div>
     </div>
+    <div class="card" id="spring">
+      <h2>__PRESTON_H2__</h2>
+      <p class="desc">__PRESTON_PARA__</p>
+      <div class="chart-frame"><svg id="svgPrestonMain" class="chart" viewBox="0 0 1120 420" role="img" aria-label="Ten-species spring flowering index against Marlborough College January to March temperature, 1865 to 1873"></svg></div>
+      <div class="legend-row" id="legendPrestonMain" aria-label="Chart key"></div>
+    </div>
   </section>
 
 <div class="tabs-label">Sources in detail</div>
@@ -909,7 +943,7 @@ __KPI_HTML__
   <section id="tab-preston" class="panel">
     <div class="card">
       <h2>Rev. T. A. Preston's Victorian Phenology Explorer (Marlborough College, 1865–1873)</h2>
-      <p class="desc">Visually transcribed from <em>MCNHS Report No. 18</em> (Christmas 1873, pp. 96–160), where Preston hand-calculated nearly twenty million figures across 123 species. Select any species or the 10-species spring composite to explore its biological thermal response.</p>
+      <p class="desc">Transcribed from Rev. T. A. Preston’s tables in <em>MCNHS Report No. 18</em> (Christmas 1873, pp. 96–166). He published first-flowering dates for 124 species in each of the nine years 1865–1873, with the mean temperature, mean daily rainfall and number of rainy days in the six weeks before flowering, and nine-year averages of those figures (p. 96 and the tables from p. 105). We have transcribed 14 species. Choose one, or the 10-species spring composite.</p>
       <div class="controls">
         <label>Select Species:
           <select id="spSelect"></select>
@@ -1006,6 +1040,9 @@ document.querySelectorAll('nav.tabs button').forEach(btn => {
 });
 document.querySelectorAll('a[href="#wanham-years"]').forEach(a => {
   a.addEventListener('click', () => showPanel('wanham'));
+});
+document.querySelectorAll('a[href="#tab-preston"]').forEach(a => {
+  a.addEventListener('click', () => showPanel('preston'));
 });
 
 // OLS Helper
@@ -1502,6 +1539,72 @@ function doyToLabel(doy) {
   const dt = new Date(2021, 0, Math.round(doy));
   return dt.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 }
+function renderPrestonMain() {
+  const c = DATA.preston_sum.composite_annual, f = DATA.preston_sum.composite_10sp_vs_jfm;
+  const svg = document.getElementById('svgPrestonMain');
+  if (!svg) return;
+  const avail = (svg.parentElement && svg.parentElement.clientWidth) || 1000, narrow = avail < 700;
+  const W = narrow ? 360 : 1120, H = narrow ? 430 : 420;
+  const pl = narrow ? 52 : 72, pr = narrow ? 16 : 28, pt = narrow ? 28 : 24, pb = narrow ? 58 : 64;
+  const fs = narrow ? 11 : 13;
+  const pts = c.map(r => ({ y: r.year, x: r.jfm_c, doy: r.composite10_doy }));
+  const xs = pts.map(p => p.x), ys = pts.map(p => p.doy);
+  const minX = Math.floor(Math.min(...xs) - 0.4), maxX = Math.ceil(Math.max(...xs) + 0.4);
+  const minY = Math.floor(Math.min(...ys) - 6), maxY = Math.ceil(Math.max(...ys) + 6);
+  const xS = v => pl + (v - minX) / (maxX - minX) * (W - pl - pr);
+  const yS = v => pt + (1 - (v - minY) / (maxY - minY)) * (H - pt - pb);
+  const fit = ols(pts.map(p => [p.x, p.doy]));
+  let h = `<text x="${pl}" y="${narrow ? 16 : 16}" font-size="${fs}" font-weight="700" fill="#1b4965">${narrow ? 'First flowering against January\u2013March temperature' : 'Ten-species spring index against the College January\u2013March mean, 1865\u20131873'}</text>`;
+  for (let i = 0; i <= 4; i++) {
+    const v = minY + (maxY - minY) * i / 4, yy = yS(v);
+    h += `<line x1="${pl}" x2="${W - pr}" y1="${yy}" y2="${yy}" stroke="#e6e2da" stroke-dasharray="3,3"/>`;
+    h += `<text x="${pl - 8}" y="${yy + 4}" text-anchor="end" font-size="${fs - 1}" fill="#5a6577">${doyToLabel(v)}</text>`;
+  }
+  const xStep = narrow ? 1 : 0.5;
+  for (let xv = Math.ceil(minX); xv <= maxX + 1e-9; xv += 1) {
+    const xx = xS(xv);
+    h += `<line x1="${xx}" x2="${xx}" y1="${pt}" y2="${H - pb}" stroke="#eee9df"/>`;
+    h += `<text x="${xx}" y="${H - pb + 18}" text-anchor="middle" font-size="${fs - 1}" fill="#5a6577">${xv}\u00b0C</text>`;
+  }
+  h += `<text x="${pl + (W - pl - pr) / 2}" y="${H - 14}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="#1b2430">January\u2013March mean temperature at the College (\u00b0C)</text>`;
+  if (fit) h += `<line x1="${xS(minX)}" y1="${yS(fit.b + fit.m * minX)}" x2="${xS(maxX)}" y2="${yS(fit.b + fit.m * maxX)}" stroke="#1b4965" stroke-width="2.4"/>`;
+  for (const p of pts) {
+    const cx = xS(p.x), cy = yS(p.doy);
+    const col = p.x < (minX + maxX) / 2 ? '#1e6091' : '#ca6702';
+    const dy = (p.y === 1867 || p.y === 1871 || p.y === 1868) ? 16 : -12;
+    h += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${narrow ? 5 : 7}" fill="${col}" stroke="#fff" stroke-width="1.3"/>`;
+    h += `<text x="${cx.toFixed(1)}" y="${(cy + dy).toFixed(1)}" text-anchor="middle" font-size="${fs - 1}" font-weight="700" fill="#1b2430">${p.y}</text>`;
+  }
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.innerHTML = h;
+  const catcher = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+  catcher.setAttribute('x', pl); catcher.setAttribute('y', pt);
+  catcher.setAttribute('width', W - pl - pr); catcher.setAttribute('height', H - pt - pb);
+  catcher.setAttribute('fill', 'transparent'); catcher.style.cursor = 'crosshair';
+  svg.appendChild(catcher);
+  catcher.addEventListener('mousemove', e => {
+    const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) * W / r.width, y = (e.clientY - r.top) * H / r.height;
+    let best = pts[0], bd = 1e9;
+    for (const p of pts) { const d = (xS(p.x) - x) ** 2 + (yS(p.doy) - y) ** 2; if (d < bd) { bd = d; best = p; } }
+    showTip(e, `<strong>${best.y}</strong><br>January\u2013March mean ${best.x.toFixed(2)} \u00b0C<br>10-species mean first flowering: ${doyToLabel(best.doy)} (day ${best.doy.toFixed(1)})`);
+  });
+  catcher.addEventListener('mouseleave', hideTip);
+  const sw = (c, t, line) => line
+    ? `<span class="legend-item"><span class="lsw" style="border-top:3px solid ${c}"></span>${t}</span>`
+    : `<span class="legend-item"><span class="swatch" style="background:${c};border-radius:50%"></span>${t}</span>`;
+  document.getElementById('legendPrestonMain').innerHTML =
+    sw('#1e6091', 'A cooler January\u2013March (each year)') +
+    sw('#ca6702', 'A warmer January\u2013March (each year)') +
+    sw('#1b4965', 'Fitted line: about seven days earlier for each extra degree', true);
+}
+let prestonMainNarrow = null;
+window.addEventListener('resize', () => {
+  const el = document.getElementById('svgPrestonMain');
+  if (!el || !el.parentElement) return;
+  const n = el.parentElement.clientWidth < 700;
+  if (n !== prestonMainNarrow) { prestonMainNarrow = n; renderPrestonMain(); }
+});
+
 function initPreston() {
   const sel = document.getElementById('spSelect');
   sel.innerHTML = `<option value="COMPOSITE">★ 10-Species Early/Mid-Spring Composite (Jan–Apr Flora)</option>` +
@@ -1605,6 +1708,7 @@ let mmNarrow = document.getElementById('svgMaxMin').parentElement.clientWidth < 
 window.addEventListener('resize', () => { const n = document.getElementById('svgMaxMin').parentElement.clientWidth < 700; if (n !== mmNarrow) { mmNarrow = n; renderMaxMin(); } });
 renderHeatmap();
 initPreston();
+renderPrestonMain();
 </script>
 </body>
 </html>
@@ -1628,7 +1732,7 @@ kpis = [
 ]
 KPI_HTML = '\n'.join(f'  <div class="kpi"><div class="lbl">{a}</div><div class="val">{b}</div><div class="sub">{c}</div></div>' for a, b, c in kpis)
 html_final = (HTML.replace('__WAN_TABLE__', WAN_TABLE).replace('__CONTENTS_HTML__', CONTENTS_HTML).replace('__KPI_HTML__', KPI_HTML).replace('__GH__', GH).replace('__NFILES__', str(N_FILES)).replace('__NMB__', f'{N_BYTES/1048576:.1f}').replace('__VOLLO__', str(VOLS[0])).replace('__VOLHI__', str(VOLS[-1])).replace('__LAST__', str(LAST)).replace('__LASTM1__', str(LAST - 1))
-              .replace('__MM_PARA__', MM_PARA).replace('__NR__', str(nr)).replace('__NYRS__', str(nyrs))
+              .replace('__MM_PARA__', MM_PARA).replace('__PRESTON_H2__', PRESTON_H2).replace('__PRESTON_PARA__', PRESTON_PARA).replace('__NR__', str(nr)).replace('__NYRS__', str(nyrs))
               .replace('__PAYLOAD_JSON__', json.dumps(payload, separators=(',', ':'))))
 out_html = os.path.join(WEB_DIR, 'marlborough_160yr_climate_explorer.html')
 with open(out_html, 'w', encoding='utf-8') as f:

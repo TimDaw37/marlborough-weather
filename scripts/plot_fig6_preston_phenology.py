@@ -126,7 +126,7 @@ ax2.legend(handles=leg_patches, loc='center right', bbox_to_anchor=(0.99, 0.21),
 fig.suptitle("Victorian Ecological Validation: Rev. T. A. Preston's Marlborough College Phenology Tables (1865–1873)",
              fontsize=12.8, fontweight='bold', y=0.98)
 fig.text(0.5, 0.01,
-         "Source: Visually verified from MCNHS Report No. 18 (Christmas 1873, pp. 96–160) and the Marlborough College 1865–1883 instrumental summaries.",
+         "Source: Visually verified from MCNHS Report No. 18 (Christmas 1873, pp. 96–166) and the Marlborough College 1865–1883 instrumental summaries.",
          ha='center', fontsize=8.2, color='#4a5568', style='italic')
 
 plt.tight_layout(rect=[0, 0.035, 1, 0.94])

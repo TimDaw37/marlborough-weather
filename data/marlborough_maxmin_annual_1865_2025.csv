@@ -1,0 +1,162 @@
+year,tmax_c,tmin_c,source,tmax_c_pre1984_site,tmin_c_pre1984_site,haduk_cell_tmax_c,haduk_cell_tmin_c,hadcet_tmax_c,hadcet_tmin_c
+1865,14.50,4.61,Marlborough College NHS tables (1865-1883),14.50,4.61,,,,
+1866,13.39,5.06,Marlborough College NHS tables (1865-1883),13.39,5.06,,,,
+1867,12.61,4.22,Marlborough College NHS tables (1865-1883),12.61,4.22,,,,
+1868,14.56,5.11,Marlborough College NHS tables (1865-1883),14.56,5.11,,,,
+1869,13.56,4.67,Marlborough College NHS tables (1865-1883),13.56,4.67,,,,
+1870,13.28,,Marlborough College NHS tables (1865-1883),13.28,,,,,
+1871,12.78,4.67,Marlborough College NHS tables (1865-1883),12.78,4.67,,,,
+1872,13.56,5.56,Marlborough College NHS tables (1865-1883),13.56,5.56,,,,
+1873,12.78,4.72,Marlborough College NHS tables (1865-1883),12.78,4.72,,,,
+1874,13.28,4.39,Marlborough College NHS tables (1865-1883),13.28,4.39,,,,
+1875,13.22,5.44,Marlborough College NHS tables (1865-1883),13.22,5.44,,,,
+1876,13.89,5.61,Marlborough College NHS tables (1865-1883),13.89,5.61,,,,
+1877,13.50,5.17,Marlborough College NHS tables (1865-1883),13.50,5.17,,,,
+1878,13.50,5.56,Marlborough College NHS tables (1865-1883),13.50,5.56,,,12.79,5.73
+1879,11.50,4.00,Marlborough College NHS tables (1865-1883),11.50,4.00,,,10.54,4.33
+1880,13.56,5.11,Marlborough College NHS tables (1865-1883),13.56,5.11,,,12.57,5.61
+1881,12.72,4.44,Marlborough College NHS tables (1865-1883),12.72,4.44,,,12.15,5.01
+1882,13.00,5.50,Marlborough College NHS tables (1865-1883),13.00,5.50,,,13.02,5.93
+1883,12.94,4.83,Marlborough College NHS tables (1865-1883),12.94,4.83,,,12.73,5.34
+1884,13.60,5.33,Met Office MWR (1884-1885),13.60,5.33,13.63,5.19,13.64,6.06
+1885,12.55,4.45,Met Office MWR (1884-1885),12.55,4.45,12.56,4.28,12.30,4.86
+1886,,,,,,12.68,4.00,12.19,5.29
+1887,,,,,,12.61,2.94,12.24,4.36
+1888,,,,,,11.91,3.57,11.59,4.90
+1889,12.76,4.31,Marlborough College (CEDA MIDAS 00891),12.76,4.31,12.73,4.10,12.50,5.55
+1890,12.49,3.86,Marlborough College (CEDA MIDAS 00891),12.49,3.86,12.76,3.72,12.39,5.15
+1891,,,,,,12.55,3.53,12.17,4.85
+1892,12.28,3.10,Marlborough College (CEDA MIDAS 00891),12.28,3.10,12.42,3.11,11.88,4.49
+1893,14.46,4.21,Marlborough College (CEDA MIDAS 00891),14.46,4.21,14.69,4.43,14.15,5.87
+1894,,,,,,13.16,4.68,12.72,5.92
+1895,,,,,,13.16,3.59,12.50,4.91
+1896,,,,,,13.48,4.44,12.92,5.77
+1897,,,,,,13.36,4.82,12.91,5.98
+1898,,,,,,13.99,5.14,13.64,6.56
+1899,,,,,,14.29,4.60,13.65,5.77
+1900,,,,,,13.46,4.55,13.16,6.04
+1901,,,,,,13.01,3.73,12.91,5.39
+1902,,,,,,12.59,3.99,12.25,5.51
+1903,,,,,,12.88,4.55,12.55,6.11
+1904,,,,,,12.88,3.95,12.53,5.51
+1905,12.94,4.22,Met Office MWR (1905-1920),12.94,4.22,12.91,4.21,12.62,5.70
+1906,13.78,4.17,Met Office MWR (1905-1920),13.78,4.17,13.72,4.15,13.24,5.70
+1907,12.83,4.28,Met Office MWR (1905-1920),12.83,4.28,12.83,4.13,12.43,5.33
+1908,13.33,4.11,Met Office MWR (1905-1920),13.33,4.11,13.29,4.18,12.82,5.73
+1909,12.50,3.50,Met Office MWR (1905-1920),12.50,3.50,12.51,3.50,12.24,4.94
+1910,12.83,4.67,Met Office MWR (1905-1920),12.83,4.67,12.85,4.63,12.63,5.76
+1911,14.44,4.78,Met Office MWR (1905-1920),14.44,4.78,14.38,4.84,13.89,6.28
+1912,13.28,4.56,Met Office MWR (1905-1920),13.28,4.56,13.05,4.61,12.84,5.90
+1913,13.67,5.11,Met Office MWR (1905-1920),13.67,5.11,13.58,5.09,13.32,6.33
+1914,14.00,4.33,Met Office MWR (1905-1920),14.00,4.33,13.97,4.46,13.73,6.07
+1915,13.17,3.94,Met Office MWR (1905-1920),13.17,3.94,13.14,3.91,12.74,5.19
+1916,13.06,4.28,Met Office MWR (1905-1920),13.06,4.28,13.03,4.31,12.76,5.67
+1917,12.33,3.78,Met Office MWR (1905-1920),12.33,3.78,12.36,3.70,12.14,4.96
+1918,13.56,4.67,Met Office MWR (1905-1920),13.56,4.67,13.58,4.62,13.22,5.85
+1919,12.72,3.61,Met Office MWR (1905-1920),12.72,3.61,12.65,3.51,12.22,4.83
+1920,13.28,4.83,Met Office MWR (1905-1920),13.28,4.83,13.33,4.81,13.02,6.15
+1921,15.10,4.79,Marlborough College (CEDA MIDAS 00891),15.10,4.79,15.09,4.89,14.48,6.54
+1922,12.75,3.79,Marlborough College (CEDA MIDAS 00891),12.75,3.79,12.65,3.78,12.21,5.19
+1923,13.00,4.44,Marlborough College (CEDA MIDAS 00891),13.00,4.44,12.99,4.37,12.50,5.73
+1924,,,,,,12.85,4.73,12.54,6.04
+1925,13.21,4.22,Marlborough College (CEDA MIDAS 00891),13.21,4.22,13.17,4.23,12.72,5.67
+1926,13.91,5.13,Marlborough College (CEDA MIDAS 00891),13.91,5.13,13.56,5.03,13.14,6.34
+1927,12.82,4.87,Marlborough College (CEDA MIDAS 00891),12.82,4.87,12.75,4.75,12.46,6.01
+1928,13.89,4.51,Marlborough College (CEDA MIDAS 00891),13.89,4.51,13.80,4.51,13.24,5.94
+1929,13.65,3.33,Marlborough College (CEDA MIDAS 00891),13.65,3.33,13.57,3.47,12.97,5.16
+1930,13.38,4.96,Marlborough College (CEDA MIDAS 00891),13.38,4.96,13.29,4.91,12.80,6.15
+1931,12.44,4.69,Marlborough College (CEDA MIDAS 00891),12.44,4.69,12.45,4.52,12.37,5.67
+1932,13.04,4.80,Marlborough College (CEDA MIDAS 00891),13.04,4.80,12.97,4.71,12.85,5.97
+1933,13.97,4.25,Marlborough College (CEDA MIDAS 00891),13.97,4.25,13.91,4.37,13.72,6.01
+1934,14.23,4.50,Marlborough College (CEDA MIDAS 00891),14.23,4.50,14.13,4.63,13.82,6.24
+1935,13.76,4.95,Marlborough College (CEDA MIDAS 00891),13.76,4.95,13.68,4.93,13.34,6.13
+1936,13.20,4.57,Marlborough College (CEDA MIDAS 00891),13.20,4.57,13.07,4.53,12.82,5.88
+1937,13.69,4.57,Marlborough College (CEDA MIDAS 00891),13.69,4.57,13.53,4.66,13.08,6.10
+1938,14.10,4.91,Marlborough College (CEDA MIDAS 00891),14.10,4.91,14.02,4.94,13.88,6.54
+1939,13.53,5.04,Marlborough College (CEDA MIDAS 00891),13.53,5.04,13.43,4.94,13.21,6.18
+1940,13.67,3.51,Marlborough College (CEDA MIDAS 00891),13.67,3.51,13.52,3.71,12.96,5.16
+1941,13.17,4.05,Marlborough College (CEDA MIDAS 00891),13.17,4.05,13.04,4.14,12.64,5.60
+1942,13.22,3.93,Marlborough College (CEDA MIDAS 00891),13.22,3.93,13.11,4.04,12.74,5.48
+1943,14.46,4.55,Marlborough College (CEDA MIDAS 00891),14.46,4.55,14.31,4.74,13.83,6.27
+1944,13.68,4.20,Marlborough College (CEDA MIDAS 00891),13.68,4.20,13.62,4.37,13.22,5.95
+1945,,,,,,14.11,5.19,13.91,6.66
+1946,13.14,4.63,Marlborough College (CEDA MIDAS 00891),13.14,4.63,13.12,4.60,13.01,5.90
+1947,13.84,4.22,Marlborough College (CEDA MIDAS 00891),13.84,4.22,13.69,4.46,13.33,5.97
+1948,14.30,4.96,Marlborough College (CEDA MIDAS 00891),14.30,4.96,14.15,4.99,13.74,6.31
+1949,15.20,5.20,Marlborough College (CEDA MIDAS 00891),15.20,5.20,15.02,5.31,14.62,6.66
+1950,13.39,4.72,Marlborough College (CEDA MIDAS 00891),13.39,4.72,13.21,4.75,12.91,5.95
+1951,13.36,4.52,Marlborough College (CEDA MIDAS 00891),13.36,4.52,13.15,4.63,12.80,5.79
+1952,13.32,4.12,Marlborough College (CEDA MIDAS 00891),13.32,4.12,13.11,4.34,12.72,5.52
+1953,13.97,4.69,Marlborough College (CEDA MIDAS 00891),13.97,4.69,13.71,4.81,13.55,6.20
+1954,13.07,4.59,Marlborough College (CEDA MIDAS 00891),13.07,4.59,12.87,4.65,12.66,5.86
+1955,13.59,3.86,Marlborough College (CEDA MIDAS 00891),13.59,3.86,13.43,4.12,13.20,5.46
+1956,12.87,3.79,Marlborough College (CEDA MIDAS 00891),12.87,3.79,12.66,3.93,12.47,5.27
+1957,13.98,5.24,Marlborough College (CEDA MIDAS 00891),13.98,5.24,13.91,5.22,13.72,6.39
+1958,13.27,4.96,Marlborough College (CEDA MIDAS 00891),13.27,4.96,13.06,4.92,12.88,6.02
+1959,14.90,4.57,Marlborough College (CEDA MIDAS 00891),14.90,4.57,14.75,4.97,14.65,6.40
+1960,13.50,5.05,Marlborough College (CEDA MIDAS 00891),13.50,5.05,13.29,5.01,13.36,6.14
+1961,14.06,4.65,Marlborough College (CEDA MIDAS 00891),14.06,4.65,13.86,4.87,13.73,6.17
+1962,,,,,,12.23,3.57,12.18,5.05
+1963,,,,,,11.63,3.65,12.07,4.97
+1964,,,,,,13.07,4.61,13.14,5.81
+1965,12.58,3.75,Marlborough College (CEDA MIDAS 00891),12.58,3.75,12.60,4.00,12.57,5.41
+1966,13.16,4.67,Marlborough College (CEDA MIDAS 00891),13.16,4.67,13.10,4.82,12.87,6.07
+1967,13.21,5.20,Marlborough College (CEDA MIDAS 00891),13.21,5.20,13.22,5.05,13.04,6.24
+1968,12.70,4.91,Marlborough College (CEDA MIDAS 00891),12.70,4.91,12.72,4.82,12.73,5.92
+1969,13.13,4.37,Marlborough College (CEDA MIDAS 00891),13.13,4.37,13.16,4.53,12.86,5.78
+1970,13.26,4.50,Marlborough College (CEDA MIDAS 00891),13.26,4.50,13.40,4.68,13.23,5.98
+1971,13.51,4.58,Marlborough College (CEDA MIDAS 00891),13.51,4.58,13.58,4.71,13.41,6.04
+1972,12.85,4.66,Marlborough College (CEDA MIDAS 00891),12.85,4.66,12.85,4.59,12.71,5.72
+1973,13.45,4.43,Marlborough College (CEDA MIDAS 00891),13.45,4.43,13.56,4.52,13.32,5.83
+1974,12.98,5.24,Marlborough College (CEDA MIDAS 00891),12.98,5.24,13.09,4.89,13.09,6.01
+1975,13.79,5.14,Marlborough College (CEDA MIDAS 00891),13.79,5.14,13.87,4.98,13.78,6.09
+1976,14.21,4.79,Marlborough College (CEDA MIDAS 00891),14.21,4.79,14.09,4.94,13.86,6.13
+1977,12.88,5.32,Marlborough College (CEDA MIDAS 00891),12.88,5.32,12.91,4.95,12.81,5.99
+1978,13.05,4.84,Marlborough College (CEDA MIDAS 00891),13.05,4.84,13.01,4.71,12.82,5.88
+1979,12.36,4.18,Marlborough College (CEDA MIDAS 00891),12.36,4.18,12.43,4.10,12.27,5.20
+1980,12.95,4.70,Marlborough College (CEDA MIDAS 00891),12.95,4.70,12.99,4.68,12.91,5.79
+1981,12.89,4.51,Marlborough College (CEDA MIDAS 00891),12.89,4.51,12.89,4.63,12.72,5.65
+1982,13.81,5.10,Marlborough College (CEDA MIDAS 00891),13.81,5.10,13.78,5.14,13.52,6.04
+1983,13.77,5.38,Marlborough College (CEDA MIDAS 00891),13.77,5.38,13.82,5.38,13.68,6.43
+1984,13.91,4.72,Marlborough College (CEDA MIDAS 00891),13.80,4.66,13.86,4.84,13.56,5.89
+1985,12.43,4.45,Marlborough College (CEDA MIDAS 00891),12.32,4.39,12.48,4.33,12.37,5.34
+1986,12.38,4.30,Marlborough College (CEDA MIDAS 00891),12.27,4.24,12.41,4.10,12.35,5.16
+1987,12.73,4.80,Marlborough College (CEDA MIDAS 00891),12.62,4.74,12.77,4.65,12.47,5.58
+1988,13.42,5.23,Marlborough College (CEDA MIDAS 00891),13.31,5.17,13.43,5.17,13.28,6.21
+1989,,,,,,14.96,5.52,14.47,6.45
+1990,15.20,5.10,Marlborough College (CEDA MIDAS 00891),15.09,5.04,14.97,5.44,14.58,6.61
+1991,13.57,4.81,Marlborough College (CEDA MIDAS 00891),13.46,4.75,13.28,4.80,13.24,5.77
+1992,14.04,5.35,Marlborough College (CEDA MIDAS 00891),13.93,5.29,13.72,5.23,13.48,6.14
+1993,13.46,5.19,Marlborough College (CEDA MIDAS 00891),13.35,5.13,13.31,4.99,13.06,5.89
+1994,14.11,5.74,"Met Office HadUK-Grid, adjusted to Marlborough College",14.08,5.72,14.08,5.74,13.82,6.64
+1995,14.72,5.46,"Met Office HadUK-Grid, adjusted to Marlborough College",14.69,5.44,14.69,5.46,14.49,6.50
+1996,13.07,4.73,"Met Office HadUK-Grid, adjusted to Marlborough College",13.03,4.71,13.04,4.73,12.95,5.45
+1997,14.57,5.55,"Met Office HadUK-Grid, adjusted to Marlborough College",14.54,5.53,14.54,5.56,14.43,6.59
+1998,14.10,5.70,"Met Office HadUK-Grid, adjusted to Marlborough College",14.07,5.68,14.07,5.70,13.87,6.73
+1999,14.56,5.68,"Met Office HadUK-Grid, adjusted to Marlborough College",14.52,5.66,14.53,5.68,14.37,6.86
+2000,14.09,5.68,"Met Office HadUK-Grid, adjusted to Marlborough College",14.05,5.66,14.06,5.68,13.84,6.65
+2001,13.91,5.28,"Met Office HadUK-Grid, adjusted to Marlborough College",13.88,5.26,13.88,5.28,13.64,6.27
+2002,14.53,6.05,"Met Office HadUK-Grid, adjusted to Marlborough College",14.49,6.03,14.50,6.06,14.28,6.90
+2003,15.01,5.27,"Met Office HadUK-Grid, adjusted to Marlborough College",14.97,5.25,14.98,5.27,14.78,6.25
+2004,14.42,5.80,"Met Office HadUK-Grid, adjusted to Marlborough College",14.38,5.78,14.39,5.80,14.16,6.87
+2005,14.49,5.56,"Met Office HadUK-Grid, adjusted to Marlborough College",14.46,5.54,14.46,5.56,14.24,6.80
+2006,14.82,6.20,"Met Office HadUK-Grid, adjusted to Marlborough College",14.79,6.18,14.79,6.20,14.60,7.30
+2007,14.66,5.76,"Met Office HadUK-Grid, adjusted to Marlborough College",14.62,5.74,14.63,5.77,14.26,6.92
+2008,13.98,5.36,"Met Office HadUK-Grid, adjusted to Marlborough College",13.94,5.34,13.95,5.36,13.64,6.48
+2009,14.13,5.31,"Met Office HadUK-Grid, adjusted to Marlborough College",14.10,5.29,14.10,5.32,13.88,6.57
+2010,13.17,4.19,"Met Office HadUK-Grid, adjusted to Marlborough College",13.13,4.17,13.14,4.19,12.67,5.22
+2011,14.98,6.05,"Met Office HadUK-Grid, adjusted to Marlborough College",14.95,6.03,14.95,6.06,14.58,7.03
+2012,13.81,5.15,"Met Office HadUK-Grid, adjusted to Marlborough College",13.77,5.13,13.78,5.16,13.47,6.16
+2013,13.66,5.00,"Met Office HadUK-Grid, adjusted to Marlborough College",13.62,4.98,13.63,5.00,13.33,6.06
+2014,15.16,6.21,"Met Office HadUK-Grid, adjusted to Marlborough College",15.12,6.19,15.13,6.21,14.78,7.29
+2015,14.63,5.76,"Met Office HadUK-Grid, adjusted to Marlborough College",14.59,5.74,14.60,5.76,14.21,6.59
+2016,14.49,5.60,"Met Office HadUK-Grid, adjusted to Marlborough College",14.46,5.58,14.46,5.61,14.20,6.62
+2017,14.73,6.01,"Met Office HadUK-Grid, adjusted to Marlborough College",14.69,5.99,14.70,6.02,14.33,7.01
+2018,15.08,5.90,"Met Office HadUK-Grid, adjusted to Marlborough College",15.04,5.88,15.05,5.91,14.75,6.78
+2019,14.76,5.56,"Met Office HadUK-Grid, adjusted to Marlborough College",14.73,5.54,14.73,5.56,14.34,6.51
+2020,15.22,6.09,"Met Office HadUK-Grid, adjusted to Marlborough College",15.18,6.07,15.19,6.10,14.75,6.93
+2021,14.36,5.66,"Met Office HadUK-Grid, adjusted to Marlborough College",14.32,5.64,14.33,5.67,14.09,6.60
+2022,15.72,6.10,"Met Office HadUK-Grid, adjusted to Marlborough College",15.68,6.08,15.69,6.11,15.31,7.04
+2023,15.25,6.43,"Met Office HadUK-Grid, adjusted to Marlborough College",15.22,6.41,15.22,6.44,14.96,7.30
+2024,14.81,6.50,"Met Office HadUK-Grid, adjusted to Marlborough College",14.77,6.48,14.78,6.50,14.56,7.37
+2025,15.66,6.15,"Met Office HadUK-Grid, adjusted to Marlborough College",15.63,6.13,15.63,6.16,15.33,7.12

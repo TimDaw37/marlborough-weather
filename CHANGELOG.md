@@ -2,7 +2,19 @@
 
 Changes to the archive, newest first. There has been no public release yet; the entries below describe the content prepared for the first one.
 
-## Audit fixes (2 December 2026, local; not yet published)
+## Days and nights: maximum and minimum temperature (2 December 2026, local; not yet published)
+
+### Added
+
+- **Mean annual maximum and minimum temperature, 1865–2025** (`data/marlborough_maxmin_annual_1865_2025.csv`, `data/marlborough_maxmin_summary.json`): the College series, the HadUK-Grid 1 km cell at the College for 1884–2025, and Met Office HadCET maximum and minimum from 1878 as a national check. New scripts `scripts/download_haduk_maxmin_early.py` (HadUK-Grid monthly maximum and minimum, 1884–1960) and `scripts/build_maxmin_series.py`; new data `data/haduk_grid_marlborough_1km_tasmax_tasmin_monthly_1884_2025.csv` and `data/reference/hadcet_maxtemp_monthly_totals.txt`, `hadcet_mintemp_monthly_totals.txt`; new chart `charts/fig10_marlborough_max_min.png`.
+- **Page:** a "Days and nights" chart with the gap between day and night underneath, a legend for every line, a tick-box for central England and one that removes the 1984 site-move step, and a short plain-English summary. At the Marlborough grid cell nights warmed slightly more than days over the whole record, but days have warmed faster than nights since the 1960s, so the night-led pattern fits only the earlier record.
+- **The 1984 site move** is handled as in the mean series: the College columns are as measured, and `*_pre1984_site` columns remove the post-1984 step (+0.112 °C maximum, +0.061 °C minimum against the grid cell).
+
+### Fixed
+
+- **Narrow screens:** text sub-pages no longer scroll sideways at 390 px (code blocks scroll inside the page, long file names and links wrap, images fit the width).
+
+## Audit fixes (2 December 2026)
 
 ### Fixed
 

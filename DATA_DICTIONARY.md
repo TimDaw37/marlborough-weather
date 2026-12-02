@@ -82,6 +82,18 @@ Five trend views (see METHODS section 10). Top level: `about`, `method`, `years_
 
 Met Office HadUK-Grid v1.3.2.ceda, 1 km grid cell containing the College (OGL v3): `year`, `month`, `tasmax_c`, `tasmin_c`, `rainfall_mm`.
 
+### `data/marlborough_maxmin_annual_1865_2025.csv` (161 rows)
+
+Mean annual daily maximum and minimum temperature (°C), one row per year, blanks where there is no complete year. `year`; `tmax_c`, `tmin_c`: the College series as measured (Victorian tables, Monthly Weather Reports and MIDAS 00891 to 1993), then the HadUK-Grid cell plus the College offset from 1994; `source`: which of these each year comes from; `tmax_c_pre1984_site`, `tmin_c_pre1984_site`: the same with the 1984 site-move step removed (identical before 1984); `haduk_cell_tmax_c`, `haduk_cell_tmin_c`: the HadUK-Grid 1 km cell at the College, mean of the 12 monthly values, 1884–2025; `hadcet_tmax_c`, `hadcet_tmin_c`: Met Office HadCET annual means, 1878–2025.
+
+### `data/marlborough_maxmin_summary.json`
+
+Built with the file above: `overlap_stats` (College minus HadUK-Grid for `tmax` and `tmin`: offsets, `step_after_1984_c` and its standard error), `offsets_applied`, `step_removed_from_1984_readings`, `college_minus_haduk_by_era`, `period_means` (30-year means for each series), `changes_between_period_means`, `trends_c_per_decade` (slope with 95% range for maximum, minimum and the day-minus-night gap, for the grid cell, HadCET and the College series), `years_with_data` and a `note`.
+
+### `data/haduk_grid_marlborough_1km_tasmax_tasmin_monthly_1884_2025.csv` (1,704 rows)
+
+Monthly HadUK-Grid v1.3.2 values for the 1 km cell at the College: `year`, `month`, `tasmax_c`, `tasmin_c`. 1884–1960 from `scripts/download_haduk_maxmin_early.py`; 1961–2025 is the same as in `haduk_grid_marlborough_1km_monthly_1961_2025.csv`.
+
 ### `data/haduk_college_overlap_stats.json`
 
 College vs HadUK-Grid over 1961–1993: `tmax`, `tmin`, `rain` (correlations and differences), `backtest_annual`, `offsets_applied` (tmax +0.03, tmin −0.006, rain ×1.0051), `column_datum_shift_vs_raw_c`, `grid`, `note`.
@@ -123,7 +135,7 @@ Source: Met Office MIDAS Open `dataset-version-202607` (OGL v3) and Met Office *
 
 All in `data/reference/`; third-party, kept for reproducibility and cited in METHODS.
 
-- `hadcet_monthly.txt`: Met Office HadCET monthly mean temperature (OGL v3). `HadEWP_monthly_totals.txt`, `HadSEEP_monthly_totals.txt`, `HadSWEP_monthly_totals.txt`, `HadCEP_monthly_totals.txt`: Met Office HadUKP regional monthly rainfall (OGL v3). Original text layout, one row per year, months and annual column.
+- `hadcet_monthly.txt`: Met Office HadCET monthly mean temperature (OGL v3). `hadcet_maxtemp_monthly_totals.txt` and `hadcet_mintemp_monthly_totals.txt`: the matching monthly mean daily maximum and minimum, 1878 onward, as published (-99.9 marks a missing month). `HadEWP_monthly_totals.txt`, `HadSEEP_monthly_totals.txt`, `HadSWEP_monthly_totals.txt`, `HadCEP_monthly_totals.txt`: Met Office HadUKP regional monthly rainfall (OGL v3). Original text layout, one row per year, months and annual column.
 - `ghcn_lyneham_UKE00102158.csv` (24,367 rows): NOAA GHCN-Daily for RAF Lyneham, as downloaded (`STATION`, `DATE`, `LATITUDE`, `LONGITUDE`, `ELEVATION`, `NAME`, `PRCP`, `SNWD`, `TMAX`, `TMIN` and their `_ATTRIBUTES`; temperatures and rainfall in tenths, as GHCN gives them).
 - `lyneham_monthly_1960_2026.csv` (801 rows): monthly summary derived from it: `year`, `month_num`, `t_days`, `avg_max_c`, `avg_min_c`, `mean_temp_c`, `r_days`, `rainfall_mm`.
 - `co2_annual_1865_2025.csv` (161 rows): `year`, `co2_ppm`, `source`. Law Dome ice-core spline (MacFarling Meure et al. 2006, via NOAA NCEI) to 1958; NOAA GML Mauna Loa annual mean from 1959.

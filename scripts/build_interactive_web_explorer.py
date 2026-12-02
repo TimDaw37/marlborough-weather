@@ -94,6 +94,43 @@ payload = {
 import ast, subprocess
 TV = json.load(open(os.path.join(DATA_DIR, 'marlborough_trend_views.json'), encoding='utf-8'))
 payload['tv'] = TV
+
+# 1c. Days and nights (maximum and minimum), built by scripts/build_maxmin_series.py
+MM_SUM = json.load(open(os.path.join(DATA_DIR, 'marlborough_maxmin_summary.json'), encoding='utf-8'))
+_mm = list(csv.DictReader(open(os.path.join(DATA_DIR, 'marlborough_maxmin_annual_1865_2025.csv'), newline='', encoding='utf-8')))
+def _mv(r, k):
+    return float(r[k]) if r[k] != '' else None
+payload['mm'] = {
+    'y': [int(r['year']) for r in _mm],
+    'tx': [_mv(r, 'tmax_c') for r in _mm], 'tn': [_mv(r, 'tmin_c') for r in _mm],
+    'px': [_mv(r, 'tmax_c_pre1984_site') for r in _mm], 'pn': [_mv(r, 'tmin_c_pre1984_site') for r in _mm],
+    'hx': [_mv(r, 'haduk_cell_tmax_c') for r in _mm], 'hn': [_mv(r, 'haduk_cell_tmin_c') for r in _mm],
+    'cx': [_mv(r, 'hadcet_tmax_c') for r in _mm], 'cn': [_mv(r, 'hadcet_tmin_c') for r in _mm],
+    'stats': {k: MM_SUM[k] for k in ('overlap_stats', 'college_minus_haduk_by_era', 'period_means', 'trends_c_per_decade')},
+}
+def mm_paragraph():
+    """Plain-English headline, every number taken from marlborough_maxmin_summary.json."""
+    ch = {(c['from'], c['to']): c for c in MM_SUM['changes_between_period_means']['haduk_cell']}[('1884-1913', '1996-2025')]
+    t = MM_SUM['trends_c_per_decade']; h = t['haduk_cell']; c = t['hadcet']
+    full, since61 = h['1884-2025'], h['1961-2025']
+    cet_all = all(v['tmax']['per_decade'] > v['tmin']['per_decade'] for v in c.values())
+    col = MM_SUM['period_means']['college_measured_1921_1993']
+    dn = col['1984-1993']['tmin'] - col['1921-1950']['tmin']; dx = col['1984-1993']['tmax'] - col['1921-1950']['tmax']
+    # The wording below is only true if the data say so; stop the build if a future rebuild changes the picture.
+    assert ch['tmin'] > ch['tmax'], 'headline claims nights warmed more over 1884-1913 to 1996-2025'
+    assert full['dtr']['ci95_low'] <= 0 <= full['dtr']['ci95_high'], 'headline says the full-record trends are not different'
+    assert dn > 0 > dx, 'headline claims College minima rose while maxima fell to 1984-93'
+    assert since61['dtr']['ci95_low'] > 0, 'headline claims days warmed faster since 1961'
+    sg = lambda v, d=2: ('+' if v >= 0 else '\u2212') + f'{abs(v):.{d}f}'
+    p = (f"<strong>The short answer: nights did warm a little more than days over the whole record, but only the early part of the record fits the idea that warming is mainly warmer nights.</strong> "
+         f"At the Marlborough grid cell the average night warmed by {ch['tmin']:.2f}\u00a0\u00b0C and the average day by {ch['tmax']:.2f}\u00a0\u00b0C between 1884\u20131913 and 1996\u20132025. "
+         f"Over 1884\u20132025 the straight-line trends are {sg(full['tmin']['per_decade'], 3)} (nights) and {sg(full['tmax']['per_decade'], 3)} (days) \u00b0C per decade, which are not statistically different. "
+         f"The College\u2019s own thermometers show the night-led pattern up to the 1980s: the mean minimum rose {dn:.2f}\u00a0\u00b0C from 1921\u201350 to 1984\u201393 while the mean maximum fell {abs(dx):.2f}\u00a0\u00b0C (as measured, before the 1984 site move is allowed for). "
+         f"Since 1961 it has reversed: days have warmed faster than nights, {sg(since61['tmax']['per_decade'], 3)} against {sg(since61['tmin']['per_decade'], 3)}\u00a0\u00b0C per decade, "
+         f"so the gap between day and night has widened by {sg(since61['dtr']['per_decade'], 3)}\u00a0\u00b0C per decade (95% range {sg(since61['dtr']['ci95_low'], 2)} to {sg(since61['dtr']['ci95_high'], 2)}). "
+         + ("Central England shows the same: days warmed faster than nights over every span tested." if cet_all else "") )
+    return p
+MM_PARA = mm_paragraph()
 GH = 'https://github.com/TimDaw37/marlborough-weather/blob/main/'
 SUMMARIES = 'articles/wanham_weather_1954_1978_summaries.md'
 # Reading documents served as HTML on GitHub Pages (relative links from docs/).
@@ -228,6 +265,11 @@ DESC = {
     'data/marlborough_trends_summary.json': 'Linear trends, normals and method',
     'data/marlborough_trend_views.json': 'Five trend views: breakpoint years, segment means, hinge, CO2 R\u00b2, fitted curves',
     'data/haduk_grid_marlborough_1km_monthly_1961_2025.csv': 'Met Office HadUK-Grid monthly values for the College 1 km cell (OGL)',
+    'data/haduk_grid_marlborough_1km_tasmax_tasmin_monthly_1884_2025.csv': 'Met Office HadUK-Grid monthly maximum and minimum for the College 1 km cell, 1884\u20132025 (OGL)',
+    'data/marlborough_maxmin_annual_1865_2025.csv': 'Mean annual maximum and minimum temperature: College, HadUK-Grid cell and HadCET, 1865\u20132025',
+    'data/marlborough_maxmin_summary.json': 'Maximum and minimum: offsets, the 1984 step, 30-year means and trends',
+    'data/reference/hadcet_maxtemp_monthly_totals.txt': 'Met Office HadCET monthly mean daily maximum (OGL)',
+    'data/reference/hadcet_mintemp_monthly_totals.txt': 'Met Office HadCET monthly mean daily minimum (OGL)',
     'data/haduk_college_overlap_stats.json': 'Offsets that join HadUK-Grid to the College record (overlap 1961\u20131993)',
     'data/lyneham_calibration_results.json': 'Calibration of RAF Lyneham against the College',
     'data/marlborough_college_1865_1883.json': 'Victorian MCNHS tables as structured JSON',
@@ -260,6 +302,7 @@ DESC = {
     'charts/fig7_rural_uhi_homogenization_1921_1996.png': 'College against the rural composite',
     'charts/fig8_marlborough_warming_rates.png': 'Warming rates for several periods',
     'charts/fig9_marlborough_trend_views.png': 'Five trend views, each compared with HadCET',
+    'charts/fig10_marlborough_max_min.png': 'Days and nights: mean daily maximum and minimum, 1865\u20132025',
 }
 
 SCRIPT_DESC = {
@@ -804,6 +847,17 @@ __SITE_META__
     <div class="kpi-strip inner">
 __KPI_HTML__
     </div>
+    <div class="card" id="daynight">
+      <h2>Days and nights: mean daily maximum and minimum, 1865–__LAST__</h2>
+      <p class="desc">__MM_PARA__</p>
+      <div class="controls">
+        <label><input type="checkbox" id="chkMmCet"> Add central England (HadCET) as a national check</label>
+        <label><input type="checkbox" id="chkMmPre"> Remove the 1984 site-move step from the College series</label>
+      </div>
+      <div class="chart-frame"><svg id="svgMaxMin" class="chart" viewBox="0 0 1120 480" role="img" aria-label="Marlborough mean daily maximum and minimum temperature, 1865 to __LAST__, with the gap between day and night below"></svg></div>
+      <div class="legend-row" id="legendMaxMin" aria-label="Chart key"></div>
+      <details class="tv-cmp"><summary>The numbers behind this: 30-year means, trends and the 1984 site move</summary><div id="mmTable"></div></details>
+    </div>
     <div class="card">
       <h2>Annual rainfall (__NR__ / __NYRS__ years, College-equivalent mm)</h2>
       <p class="desc">Combines visually digitized MCNHS tables (1865–83), MWR (1884–85), Met Office Ten-Year Sheets via Rainfall Rescue (1886–1924), bug-corrected CEDA MIDAS, and WANHM (1967/68/78), then Met Office HadUK-Grid adjusted to Marlborough College (1994–__LAST__).</p>
@@ -1109,6 +1163,117 @@ function renderTvNotes(view) {
   const rows = TM.comparison.map((m, i) => `<tr><td>${m.model.replace('CO2', 'CO\u2082')}</td><td class="num">${m.r2.toFixed(3)}</td><td class="num">${TC.comparison[i].r2.toFixed(3)}</td><td class="num">${m.rmse.toFixed(2)}</td><td class="num">${m.params}</td><td class="num">${m.bic}</td></tr>`).join('');
   cmpEl.innerHTML = `<div class="table-wrap"><table class="data"><thead><tr><th>View</th><th class="num">R\u00b2 Marlborough</th><th class="num">R\u00b2 HadCET</th><th class="num">Typical error (\u00b0C)</th><th class="num">Free parameters</th><th class="num">BIC (lower = better)</th></tr></thead><tbody>${rows}</tbody></table></div>
     <p style="color:var(--muted);margin:0.5rem 0 0">More flexible views fit better by construction; BIC charges for the extra parameters. The straight line is clearly worse than the others, but the others are close to each other, and with year-to-year persistence differences of a few BIC units are not decisive. ${TV.years_used} years used (years without a Marlborough value are skipped). Method: <a href="methods.html">METHODS.md</a>; results: <a href="__GH__data/marlborough_trend_views.json" target="_blank" rel="noopener">marlborough_trend_views.json</a>; figure: <a href="__GH__charts/fig9_marlborough_trend_views.png" target="_blank" rel="noopener">fig9</a>.</p>`;
+}
+
+// ---- Days and nights: mean daily maximum and minimum (data/marlborough_maxmin_annual_1865_2025.csv) ----
+const MM_HOT = '#c2410c', MM_COLD = '#1d4ed8', MM_GAP = '#0f172a', MM_GREY = '#8795a8';
+function mmLoess(xs, ys, span) {
+  const n = xs.length, k = Math.max(3, Math.ceil(span * n)), out = [];
+  for (const x0 of xs) {
+    const d = xs.map(x => Math.abs(x - x0)), h = [...d].sort((a, b) => a - b)[k - 1] || 1;
+    let sw = 0, swx = 0, swy = 0, swxx = 0, swxy = 0;
+    for (let i = 0; i < n; i++) {
+      const u = d[i] / h, w = u < 1 ? Math.pow(1 - u * u * u, 3) : 0, x = xs[i] - x0;
+      sw += w; swx += w * x; swy += w * ys[i]; swxx += w * x * x; swxy += w * x * ys[i];
+    }
+    const den = sw * swxx - swx * swx;
+    out.push(Math.abs(den) < 1e-12 ? swy / sw : (swxx * swy - swx * swxy) / den);
+  }
+  return out;
+}
+function renderMaxMin() {
+  const M = DATA.mm, svg = document.getElementById('svgMaxMin');
+  const useCet = document.getElementById('chkMmCet').checked, usePre = document.getElementById('chkMmPre').checked;
+  const avail = svg.parentElement.clientWidth || 1000, narrow = avail < 700;
+  // Narrow screens get their own layout (fewer, larger labels, taller panels) so the text stays readable without sideways scrolling.
+  const W = narrow ? 360 : 1120, H = narrow ? 600 : 480, pl = narrow ? 42 : 62, pr = narrow ? 10 : 18;
+  const p1t = narrow ? 26 : 22, p1b = narrow ? 372 : 300, p2t = narrow ? 432 : 346, p2b = narrow ? 548 : 432;
+  const fs = narrow ? 11 : 12, r = narrow ? 2 : 2.6, xStep = narrow ? 40 : 20, xFirst = narrow ? 1880 : 1880;
+  const y0 = 1865, y1 = M.y[M.y.length - 1];
+  const xS = y => pl + (y - y0) / (y1 - y0) * (W - pl - pr);
+  const idx = M.y.map((y, i) => i);
+  const col = (k) => idx.filter(i => M[k][i] !== null).map(i => [M.y[i], M[k][i]]);
+  const tx = col(usePre ? 'px' : 'tx'), tn = col(usePre ? 'pn' : 'tn'), hx = col('hx'), hn = col('hn'), cx = col('cx'), cn = col('cn');
+  const gap = hx.map(([y, v], i) => [y, v - hn[i][1]]);
+  const cgap = cx.filter(([y]) => cn.some(p => p[0] === y)).map(([y, v]) => [y, v - cn.find(p => p[0] === y)[1]]);
+  const sm = pts => { const l = mmLoess(pts.map(p => p[0]), pts.map(p => p[1]), 0.3); return pts.map((p, i) => [p[0], l[i]]); };
+  const all1 = [...tx, ...tn, ...hx, ...hn, ...(useCet ? [...cx, ...cn] : [])].map(p => p[1]);
+  const lo = Math.floor(Math.min(...all1) / 2) * 2 - 0, hi = Math.ceil(Math.max(...all1) / 2) * 2;
+  const yA = v => p1b - (v - lo) / (hi - lo) * (p1b - p1t);
+  const all2 = [...gap, ...(useCet ? cgap : [])].map(p => p[1]);
+  const g0 = Math.floor((Math.min(...all2) - 0.05) * 2) / 2, g1 = Math.ceil((Math.max(...all2) + 0.05) * 2) / 2;
+  const yB = v => p2b - (v - g0) / (g1 - g0) * (p2b - p2t);
+  const poly = (pts, yf) => pts.map(([y, v]) => `${xS(y).toFixed(1)},${yf(v).toFixed(1)}`).join(' ');
+  const smH = sm(hx), smN = sm(hn), smG = sm(gap);
+  let h = '';
+  for (let v = lo; v <= hi; v += 2) h += `<line x1="${pl}" x2="${W - pr}" y1="${yA(v)}" y2="${yA(v)}" stroke="#e6e2da" stroke-dasharray="3,3"/><text x="${pl - 6}" y="${yA(v) + 4}" text-anchor="end" font-size="${fs - 1}" fill="#5a6577">${v}\u00b0C</text>`;
+  const gs = (g1 - g0) > 2.6 ? 1 : 0.5;
+  for (let v = g0; v <= g1 + 1e-9; v += gs) h += `<line x1="${pl}" x2="${W - pr}" y1="${yB(v)}" y2="${yB(v)}" stroke="#e6e2da" stroke-dasharray="3,3"/><text x="${pl - 6}" y="${yB(v) + 4}" text-anchor="end" font-size="${fs - 1}" fill="#5a6577">${v.toFixed(1)}\u00b0C</text>`;
+  for (let y = xFirst; y <= 2020; y += xStep) h += `<line x1="${xS(y)}" x2="${xS(y)}" y1="${p1t}" y2="${p2b}" stroke="#eee9df"/><text x="${xS(y)}" y="${p2b + 18}" text-anchor="middle" font-size="${fs - 1}" fill="#5a6577">${y}</text>`;
+  h += `<text x="${pl}" y="${p1t - 10}" font-size="${fs}" font-weight="700" fill="#1b4965">${narrow ? 'Mean daily maximum and minimum, each year' : 'Mean daily maximum (days) and minimum (nights), each year'}</text>`;
+  h += `<text x="${pl}" y="${p2t - 10}" font-size="${fs}" font-weight="700" fill="#1b4965">${narrow ? 'Gap: maximum minus minimum' : 'How far days run ahead of nights (maximum minus minimum)'}</text>`;
+  // the 1984 site move
+  h += `<line x1="${xS(1984)}" x2="${xS(1984)}" y1="${p1t}" y2="${p2b}" stroke="#7a8699" stroke-width="1" stroke-dasharray="1,3"/><text x="${xS(1984) - 4}" y="${p1b - 5}" text-anchor="end" font-size="${fs - 1}" fill="#5a6577">1984: College site moved</text>`;
+  if (useCet) {
+    h += `<polyline fill="none" stroke="${MM_HOT}" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.8" points="${poly(cx, yA)}"/>`;
+    h += `<polyline fill="none" stroke="${MM_COLD}" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.8" points="${poly(cn, yA)}"/>`;
+  }
+  h += `<polyline fill="none" stroke="${MM_HOT}" stroke-width="1" opacity="0.45" points="${poly(hx, yA)}"/><polyline fill="none" stroke="${MM_COLD}" stroke-width="1" opacity="0.45" points="${poly(hn, yA)}"/>`;
+  h += `<polyline fill="none" stroke="${MM_HOT}" stroke-width="3" points="${poly(smH, yA)}"/><polyline fill="none" stroke="${MM_COLD}" stroke-width="3" points="${poly(smN, yA)}"/>`;
+  for (const [y, v] of tx) h += `<circle cx="${xS(y).toFixed(1)}" cy="${yA(v).toFixed(1)}" r="${r}" fill="#fff" stroke="${MM_HOT}" stroke-width="1.1"/>`;
+  for (const [y, v] of tn) h += `<circle cx="${xS(y).toFixed(1)}" cy="${yA(v).toFixed(1)}" r="${r}" fill="#fff" stroke="${MM_COLD}" stroke-width="1.1"/>`;
+  if (useCet) h += `<polyline fill="none" stroke="${MM_GREY}" stroke-width="1.5" stroke-dasharray="6,4" points="${poly(cgap, yB)}"/>`;
+  h += `<polyline fill="none" stroke="${MM_GAP}" stroke-width="1" opacity="0.4" points="${poly(gap, yB)}"/><polyline fill="none" stroke="${MM_GAP}" stroke-width="3" points="${poly(smG, yB)}"/>`;
+  // direct labels on the smooth curves
+  const lab = (arr, yf, yr, text, c, dy) => { const p = arr.find(q => q[0] === yr); return `<text x="${xS(yr)}" y="${yf(p[1]) + dy}" font-size="${fs}" font-weight="700" fill="${c}" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">${text}</text>`; };
+  h += lab(smH, yA, narrow ? 1915 : 1905, 'Days (maximum)', MM_HOT, -22) + lab(smN, yA, narrow ? 1915 : 1905, 'Nights (minimum)', MM_COLD, 26) + lab(smG, yB, narrow ? 1915 : 1905, 'Gap', MM_GAP, 30);
+  h += `<line id="mmHover" x1="0" x2="0" y1="${p1t}" y2="${p2b}" stroke="#1b4965" stroke-width="1" opacity="0"/>`;
+  h += `<rect id="mmCatch" x="${pl}" y="${p1t}" width="${W - pl - pr}" height="${p2b - p1t}" fill="transparent" style="cursor:crosshair"/>`;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.innerHTML = h;
+  const at = (arr, y) => { const p = arr.find(q => q[0] === y); return p ? p[1] : null; };
+  const f1 = v => v === null ? '\u2014' : v.toFixed(2) + ' \u00b0C';
+  const hov = svg.querySelector('#mmHover'), catcher = svg.querySelector('#mmCatch');
+  const move = e => {
+    const r = svg.getBoundingClientRect(), xs = (e.clientX - r.left) * W / r.width;
+    const y = Math.max(y0, Math.min(y1, Math.round(y0 + (xs - pl) / (W - pl - pr) * (y1 - y0))));
+    hov.setAttribute('x1', xS(y)); hov.setAttribute('x2', xS(y)); hov.setAttribute('opacity', 0.5);
+    const g = at(gap, y), hxv = at(hx, y), hnv = at(hn, y), txv = at(tx, y), tnv = at(tn, y), cxv = at(cx, y), cnv = at(cn, y);
+    let t = `<strong>${y}</strong>`;
+    if (txv !== null) t += `<br>College series (${usePre ? 'old-site datum' : 'as measured, or grid adjusted to College'}): max ${f1(txv)}, min ${f1(tnv)}`;
+    if (hxv !== null) t += `<br>HadUK-Grid cell: max ${f1(hxv)}, min ${f1(hnv)}, gap ${f1(g)}`;
+    if (useCet && cxv !== null) t += `<br>Central England: max ${f1(cxv)}, min ${f1(cnv)}`;
+    showTip(e, t);
+  };
+  catcher.addEventListener('mousemove', move);
+  catcher.addEventListener('mouseleave', () => { hov.setAttribute('opacity', 0); hideTip(); });
+  const sw = (c, t, dash, w, dot) => dot
+    ? `<span class="legend-item"><span class="swatch" style="background:#fff;border:2px solid ${c};border-radius:50%"></span>${t}</span>`
+    : `<span class="legend-item"><span class="lsw" style="border-top:${w || 3}px ${dash || 'solid'} ${c}"></span>${t}</span>`;
+  let lg = sw(MM_HOT, 'Days: mean daily maximum, smooth curve', 'solid', 4) + sw(MM_COLD, 'Nights: mean daily minimum, smooth curve', 'solid', 4)
+    + sw(MM_HOT, 'Days, each year (Met Office grid cell at the College)', 'solid', 1) + sw(MM_COLD, 'Nights, each year (Met Office grid cell at the College)', 'solid', 1)
+    + sw(MM_HOT, 'Days, College thermometers to 1993 then grid adjusted to the College', '', 0, true) + sw(MM_COLD, 'Nights, same series', '', 0, true)
+    + sw(MM_GAP, 'Gap between day and night, smooth curve', 'solid', 4) + sw(MM_GAP, 'Gap, each year (grid cell)', 'solid', 1);
+  if (useCet) lg += sw(MM_HOT, 'Central England (HadCET) maximum', 'dashed', 2) + sw(MM_COLD, 'Central England (HadCET) minimum', 'dashed', 2) + sw(MM_GREY, 'Central England gap', 'dashed', 2);
+  document.getElementById('legendMaxMin').innerHTML = lg;
+}
+function renderMaxMinTables() {
+  const S = DATA.mm.stats, f = (v, d = 2) => (v >= 0 ? '+' : '\u2212') + Math.abs(v).toFixed(d);
+  const per = (name) => Object.entries(S.period_means[name]).filter(([k]) => ['1884-1913', '1878-1907', '1921-1950', '1951-1980', '1981-2010', '1996-2025'].includes(k))
+    .map(([k, v]) => `<tr><td>${k.replace('-', '\u2013')}</td><td class="num">${v.tmax.toFixed(2)}</td><td class="num">${v.tmin.toFixed(2)}</td><td class="num">${(v.tmax - v.tmin).toFixed(2)}</td></tr>`).join('');
+  const tr = (name) => Object.entries(S.trends_c_per_decade[name]).map(([k, v]) =>
+    `<tr><td>${k.replace('-', '\u2013')}</td><td class="num">${f(v.tmax.per_decade, 3)} (${f(v.tmax.ci95_low, 2)} to ${f(v.tmax.ci95_high, 2)})</td><td class="num">${f(v.tmin.per_decade, 3)} (${f(v.tmin.ci95_low, 2)} to ${f(v.tmin.ci95_high, 2)})</td><td class="num">${f(v.dtr.per_decade, 3)}</td></tr>`).join('');
+  const head = '<thead><tr><th>Period</th><th class="num">Mean max (\u00b0C)</th><th class="num">Mean min (\u00b0C)</th><th class="num">Gap (\u00b0C)</th></tr></thead>';
+  const thead = '<thead><tr><th>Years</th><th class="num">Maximum, \u00b0C per decade (95% range)</th><th class="num">Minimum, \u00b0C per decade (95% range)</th><th class="num">Gap, \u00b0C per decade</th></tr></thead>';
+  const eras = Object.entries(S.college_minus_haduk_by_era).filter(([, v]) => v).map(([k, v]) => `<tr><td>${k}</td><td class="num">${v.n_years}</td><td class="num">${f(v.tmax)}</td><td class="num">${f(v.tmin)}</td></tr>`).join('');
+  const ov = S.overlap_stats;
+  document.getElementById('mmTable').innerHTML =
+    `<h4 style="margin:0.6rem 0 0.2rem">Thirty-year means, Marlborough grid cell (HadUK-Grid)</h4><div class="table-wrap"><table class="data">${head}<tbody>${per('haduk_cell')}</tbody></table></div>`
+    + `<h4 style="margin:0.6rem 0 0.2rem">Thirty-year means, central England (HadCET, national check)</h4><div class="table-wrap"><table class="data">${head}<tbody>${per('hadcet')}</tbody></table></div>`
+    + `<h4 style="margin:0.6rem 0 0.2rem">Straight-line trends, Marlborough grid cell</h4><div class="table-wrap"><table class="data">${thead}<tbody>${tr('haduk_cell')}</tbody></table></div>`
+    + `<h4 style="margin:0.6rem 0 0.2rem">Straight-line trends, central England (HadCET)</h4><div class="table-wrap"><table class="data">${thead}<tbody>${tr('hadcet')}</tbody></table></div>`
+    + `<h4 style="margin:0.6rem 0 0.2rem">College thermometers minus the grid cell, by period</h4><div class="table-wrap"><table class="data"><thead><tr><th>Period</th><th class="num">Years</th><th class="num">Max (\u00b0C)</th><th class="num">Min (\u00b0C)</th></tr></thead><tbody>${eras}</tbody></table></div>`
+    + `<p style="color:var(--muted);margin:0.5rem 0 0">The 1984 site move: after 1984 the College readings sit ${f(ov.tmax.step_after_1984_c)} \u00b0C (maximum) and ${f(ov.tmin.step_after_1984_c)} \u00b0C (minimum) higher against the grid cell than before, so the box above can remove that step. Grid values before 1994 used the College readings, so this is a consistency check rather than an independent test. Before 1921 the readings were not made in a Stevenson screen and are not adjusted. Files: <a href="__GH__data/marlborough_maxmin_annual_1865_2025.csv" target="_blank" rel="noopener">marlborough_maxmin_annual_1865_2025.csv</a>, <a href="__GH__data/marlborough_maxmin_summary.json" target="_blank" rel="noopener">marlborough_maxmin_summary.json</a>; figure: <a href="__GH__charts/fig10_marlborough_max_min.png" target="_blank" rel="noopener">fig10</a>. Method: <a href="methods.html">METHODS.md</a>.</p>`;
 }
 
 function renderExplorer() {
@@ -1433,6 +1598,11 @@ function downloadCSV(which) {
 }
 
 renderExplorer();
+renderMaxMin();
+renderMaxMinTables();
+['chkMmCet', 'chkMmPre'].forEach(id => document.getElementById(id).addEventListener('change', renderMaxMin));
+let mmNarrow = document.getElementById('svgMaxMin').parentElement.clientWidth < 700;
+window.addEventListener('resize', () => { const n = document.getElementById('svgMaxMin').parentElement.clientWidth < 700; if (n !== mmNarrow) { mmNarrow = n; renderMaxMin(); } });
 renderHeatmap();
 initPreston();
 </script>
@@ -1458,7 +1628,7 @@ kpis = [
 ]
 KPI_HTML = '\n'.join(f'  <div class="kpi"><div class="lbl">{a}</div><div class="val">{b}</div><div class="sub">{c}</div></div>' for a, b, c in kpis)
 html_final = (HTML.replace('__WAN_TABLE__', WAN_TABLE).replace('__CONTENTS_HTML__', CONTENTS_HTML).replace('__KPI_HTML__', KPI_HTML).replace('__GH__', GH).replace('__NFILES__', str(N_FILES)).replace('__NMB__', f'{N_BYTES/1048576:.1f}').replace('__VOLLO__', str(VOLS[0])).replace('__VOLHI__', str(VOLS[-1])).replace('__LAST__', str(LAST)).replace('__LASTM1__', str(LAST - 1))
-              .replace('__NR__', str(nr)).replace('__NYRS__', str(nyrs))
+              .replace('__MM_PARA__', MM_PARA).replace('__NR__', str(nr)).replace('__NYRS__', str(nyrs))
               .replace('__PAYLOAD_JSON__', json.dumps(payload, separators=(',', ':'))))
 out_html = os.path.join(WEB_DIR, 'marlborough_160yr_climate_explorer.html')
 with open(out_html, 'w', encoding='utf-8') as f:

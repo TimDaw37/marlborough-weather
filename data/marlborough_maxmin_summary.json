@@ -1,0 +1,560 @@
+{
+ "grid": "HadUK-Grid v1.3.2.ceda, 1 km, monthly; cell nearest 51.416 N, 1.735 W (MIDAS 00891)",
+ "overlap": "1961-1993",
+ "overlap_stats": {
+  "tmax": {
+   "n_months": 384,
+   "offset_college_minus_haduk_c": 0.03,
+   "offset_1961_1983_c": -0.005,
+   "offset_1984_1993_c": 0.107,
+   "step_after_1984_c": 0.112,
+   "step_se_c": 0.028,
+   "sd_monthly_difference_c": 0.269,
+   "r_monthly": 0.9988
+  },
+  "tmin": {
+   "n_months": 384,
+   "offset_college_minus_haduk_c": -0.006,
+   "offset_1961_1983_c": -0.025,
+   "offset_1984_1993_c": 0.036,
+   "step_after_1984_c": 0.061,
+   "step_se_c": 0.035,
+   "sd_monthly_difference_c": 0.337,
+   "r_monthly": 0.9963
+  }
+ },
+ "offsets_applied": {
+  "tmax_c": 0.03,
+  "tmin_c": -0.006
+ },
+ "offsets_pre1984_site_applied_from_1994": {
+  "tmax_c": -0.005,
+  "tmin_c": -0.025
+ },
+ "step_removed_from_1984_readings": {
+  "tmax_c": 0.112,
+  "tmin_c": 0.061
+ },
+ "years_with_data": {
+  "tmax_c": 140,
+  "tmin_c": 139,
+  "tmax_c_pre1984_site": 140,
+  "tmin_c_pre1984_site": 139,
+  "haduk_cell_tmax_c": 142,
+  "haduk_cell_tmin_c": 142,
+  "hadcet_tmax_c": 148,
+  "hadcet_tmin_c": 148
+ },
+ "college_minus_haduk_by_era": {
+  "MWR/Glaisher era 1884-1885": {
+   "n_years": 2,
+   "tmax": -0.02,
+   "tmin": 0.15
+  },
+  "MWR 1905-1920": {
+   "n_years": 16,
+   "tmax": 0.03,
+   "tmin": 0.01
+  },
+  "Stevenson screen 1921-1950": {
+   "n_years": 28,
+   "tmax": 0.1,
+   "tmin": -0.04
+  },
+  "1951-1983": {
+   "n_years": 30,
+   "tmax": 0.05,
+   "tmin": -0.04
+  },
+  "after the 1984 move, 1984-1993": {
+   "n_years": 9,
+   "tmax": 0.1,
+   "tmin": 0.04
+  }
+ },
+ "period_means": {
+  "haduk_cell": {
+   "1884-1913": {
+    "n_years": 30,
+    "tmax": 13.13,
+    "tmin": 4.21
+   },
+   "1921-1950": {
+    "n_years": 30,
+    "tmax": 13.53,
+    "tmin": 4.57
+   },
+   "1951-1980": {
+    "n_years": 30,
+    "tmax": 13.18,
+    "tmin": 4.61
+   },
+   "1981-2010": {
+    "n_years": 30,
+    "tmax": 13.92,
+    "tmin": 5.25
+   },
+   "1996-2025": {
+    "n_years": 30,
+    "tmax": 14.5,
+    "tmin": 5.68
+   },
+   "1878-1907": {
+    "n_years": 24,
+    "tmax": 13.09,
+    "tmin": 4.14
+   },
+   "1966-1983": {
+    "n_years": 18,
+    "tmax": 13.25,
+    "tmin": 4.78
+   },
+   "1984-1993": {
+    "n_years": 10,
+    "tmax": 13.52,
+    "tmin": 4.91
+   }
+  },
+  "hadcet": {
+   "1884-1913": {
+    "n_years": 30,
+    "tmax": 12.76,
+    "tmin": 5.55
+   },
+   "1921-1950": {
+    "n_years": 30,
+    "tmax": 13.17,
+    "tmin": 5.98
+   },
+   "1951-1980": {
+    "n_years": 30,
+    "tmax": 13.05,
+    "tmin": 5.84
+   },
+   "1981-2010": {
+    "n_years": 30,
+    "tmax": 13.69,
+    "tmin": 6.27
+   },
+   "1996-2025": {
+    "n_years": 30,
+    "tmax": 14.22,
+    "tmin": 6.68
+   },
+   "1878-1907": {
+    "n_years": 30,
+    "tmax": 12.63,
+    "tmin": 5.45
+   },
+   "1966-1983": {
+    "n_years": 18,
+    "tmax": 13.09,
+    "tmin": 5.93
+   },
+   "1984-1993": {
+    "n_years": 10,
+    "tmax": 13.29,
+    "tmin": 5.9
+   }
+  },
+  "college_equiv": {
+   "1884-1913": {
+    "n_years": 15,
+    "tmax": 13.18,
+    "tmin": 4.31
+   },
+   "1921-1950": {
+    "n_years": 28,
+    "tmax": 13.63,
+    "tmin": 4.51
+   },
+   "1951-1980": {
+    "n_years": 27,
+    "tmax": 13.33,
+    "tmin": 4.64
+   },
+   "1981-2010": {
+    "n_years": 29,
+    "tmax": 13.93,
+    "tmin": 5.25
+   },
+   "1996-2025": {
+    "n_years": 30,
+    "tmax": 14.53,
+    "tmin": 5.68
+   },
+   "1878-1907": {
+    "n_years": 15,
+    "tmax": 12.99,
+    "tmin": 4.49
+   },
+   "1966-1983": {
+    "n_years": 18,
+    "tmax": 13.22,
+    "tmin": 4.81
+   },
+   "1984-1993": {
+    "n_years": 9,
+    "tmax": 13.46,
+    "tmin": 4.88
+   }
+  },
+  "college_equiv_pre1984_site": {
+   "1884-1913": {
+    "n_years": 15,
+    "tmax": 13.18,
+    "tmin": 4.31
+   },
+   "1921-1950": {
+    "n_years": 28,
+    "tmax": 13.63,
+    "tmin": 4.51
+   },
+   "1951-1980": {
+    "n_years": 27,
+    "tmax": 13.33,
+    "tmin": 4.64
+   },
+   "1981-2010": {
+    "n_years": 29,
+    "tmax": 13.87,
+    "tmin": 5.22
+   },
+   "1996-2025": {
+    "n_years": 30,
+    "tmax": 14.49,
+    "tmin": 5.66
+   },
+   "1878-1907": {
+    "n_years": 15,
+    "tmax": 12.99,
+    "tmin": 4.49
+   },
+   "1966-1983": {
+    "n_years": 18,
+    "tmax": 13.22,
+    "tmin": 4.81
+   },
+   "1984-1993": {
+    "n_years": 9,
+    "tmax": 13.35,
+    "tmin": 4.82
+   }
+  },
+  "college_measured_1921_1993": {
+   "1921-1950": {
+    "n_years": 28,
+    "tmax": 13.63,
+    "tmin": 4.51
+   },
+   "1951-1980": {
+    "n_years": 27,
+    "tmax": 13.33,
+    "tmin": 4.64
+   },
+   "1966-1983": {
+    "n_years": 18,
+    "tmax": 13.22,
+    "tmin": 4.81
+   },
+   "1984-1993": {
+    "n_years": 9,
+    "tmax": 13.46,
+    "tmin": 4.88
+   }
+  }
+ },
+ "changes_between_period_means": {
+  "haduk_cell": [
+   {
+    "from": "1884-1913",
+    "to": "1996-2025",
+    "tmax": 1.37,
+    "tmin": 1.47
+   },
+   {
+    "from": "1921-1950",
+    "to": "1996-2025",
+    "tmax": 0.97,
+    "tmin": 1.11
+   },
+   {
+    "from": "1951-1980",
+    "to": "1996-2025",
+    "tmax": 1.32,
+    "tmin": 1.07
+   }
+  ],
+  "hadcet": [
+   {
+    "from": "1878-1907",
+    "to": "1996-2025",
+    "tmax": 1.59,
+    "tmin": 1.23
+   },
+   {
+    "from": "1921-1950",
+    "to": "1996-2025",
+    "tmax": 1.05,
+    "tmin": 0.7
+   },
+   {
+    "from": "1951-1980",
+    "to": "1996-2025",
+    "tmax": 1.17,
+    "tmin": 0.84
+   }
+  ]
+ },
+ "trends_c_per_decade": {
+  "haduk_cell": {
+   "1884-2025": {
+    "tmax": {
+     "n_years": 142,
+     "per_decade": 0.105,
+     "ci95_low": 0.067,
+     "ci95_high": 0.144
+    },
+    "tmin": {
+     "n_years": 142,
+     "per_decade": 0.125,
+     "ci95_low": 0.098,
+     "ci95_high": 0.151
+    },
+    "dtr": {
+     "n_years": 142,
+     "per_decade": -0.019,
+     "ci95_low": -0.039,
+     "ci95_high": 0.001
+    }
+   },
+   "1921-2025": {
+    "tmax": {
+     "n_years": 105,
+     "per_decade": 0.139,
+     "ci95_low": 0.074,
+     "ci95_high": 0.203
+    },
+    "tmin": {
+     "n_years": 105,
+     "per_decade": 0.15,
+     "ci95_low": 0.11,
+     "ci95_high": 0.191
+    },
+    "dtr": {
+     "n_years": 105,
+     "per_decade": -0.012,
+     "ci95_low": -0.045,
+     "ci95_high": 0.022
+    }
+   },
+   "1961-2025": {
+    "tmax": {
+     "n_years": 65,
+     "per_decade": 0.364,
+     "ci95_low": 0.276,
+     "ci95_high": 0.452
+    },
+    "tmin": {
+     "n_years": 65,
+     "per_decade": 0.276,
+     "ci95_low": 0.212,
+     "ci95_high": 0.339
+    },
+    "dtr": {
+     "n_years": 65,
+     "per_decade": 0.088,
+     "ci95_low": 0.039,
+     "ci95_high": 0.138
+    }
+   },
+   "1994-2025": {
+    "tmax": {
+     "n_years": 32,
+     "per_decade": 0.339,
+     "ci95_low": 0.128,
+     "ci95_high": 0.55
+    },
+    "tmin": {
+     "n_years": 32,
+     "per_decade": 0.217,
+     "ci95_low": 0.041,
+     "ci95_high": 0.393
+    },
+    "dtr": {
+     "n_years": 32,
+     "per_decade": 0.122,
+     "ci95_low": -0.013,
+     "ci95_high": 0.257
+    }
+   }
+  },
+  "hadcet": {
+   "1878-2025": {
+    "tmax": {
+     "n_years": 148,
+     "per_decade": 0.119,
+     "ci95_low": 0.089,
+     "ci95_high": 0.15
+    },
+    "tmin": {
+     "n_years": 148,
+     "per_decade": 0.089,
+     "ci95_low": 0.067,
+     "ci95_high": 0.112
+    },
+    "dtr": {
+     "n_years": 148,
+     "per_decade": 0.03,
+     "ci95_low": 0.015,
+     "ci95_high": 0.045
+    }
+   },
+   "1921-2025": {
+    "tmax": {
+     "n_years": 105,
+     "per_decade": 0.146,
+     "ci95_low": 0.092,
+     "ci95_high": 0.2
+    },
+    "tmin": {
+     "n_years": 105,
+     "per_decade": 0.094,
+     "ci95_low": 0.054,
+     "ci95_high": 0.135
+    },
+    "dtr": {
+     "n_years": 105,
+     "per_decade": 0.052,
+     "ci95_low": 0.028,
+     "ci95_high": 0.075
+    }
+   },
+   "1961-2025": {
+    "tmax": {
+     "n_years": 65,
+     "per_decade": 0.318,
+     "ci95_low": 0.232,
+     "ci95_high": 0.404
+    },
+    "tmin": {
+     "n_years": 65,
+     "per_decade": 0.223,
+     "ci95_low": 0.159,
+     "ci95_high": 0.287
+    },
+    "dtr": {
+     "n_years": 65,
+     "per_decade": 0.095,
+     "ci95_low": 0.05,
+     "ci95_high": 0.139
+    }
+   },
+   "1994-2025": {
+    "tmax": {
+     "n_years": 32,
+     "per_decade": 0.282,
+     "ci95_low": 0.066,
+     "ci95_high": 0.498
+    },
+    "tmin": {
+     "n_years": 32,
+     "per_decade": 0.186,
+     "ci95_low": 0.007,
+     "ci95_high": 0.365
+    },
+    "dtr": {
+     "n_years": 32,
+     "per_decade": 0.096,
+     "ci95_low": -0.038,
+     "ci95_high": 0.23
+    }
+   }
+  },
+  "college_equiv": {
+   "1921-2025": {
+    "tmax": {
+     "n_years": 99,
+     "per_decade": 0.124,
+     "ci95_low": 0.059,
+     "ci95_high": 0.189
+    },
+    "tmin": {
+     "n_years": 99,
+     "per_decade": 0.158,
+     "ci95_low": 0.12,
+     "ci95_high": 0.195
+    },
+    "dtr": {
+     "n_years": 99,
+     "per_decade": -0.034,
+     "ci95_low": -0.076,
+     "ci95_high": 0.009
+    }
+   },
+   "1961-2025": {
+    "tmax": {
+     "n_years": 61,
+     "per_decade": 0.354,
+     "ci95_low": 0.263,
+     "ci95_high": 0.446
+    },
+    "tmin": {
+     "n_years": 61,
+     "per_decade": 0.259,
+     "ci95_low": 0.193,
+     "ci95_high": 0.324
+    },
+    "dtr": {
+     "n_years": 61,
+     "per_decade": 0.095,
+     "ci95_low": 0.029,
+     "ci95_high": 0.162
+    }
+   }
+  },
+  "college_equiv_pre1984_site": {
+   "1921-2025": {
+    "tmax": {
+     "n_years": 99,
+     "per_decade": 0.118,
+     "ci95_low": 0.052,
+     "ci95_high": 0.184
+    },
+    "tmin": {
+     "n_years": 99,
+     "per_decade": 0.154,
+     "ci95_low": 0.117,
+     "ci95_high": 0.192
+    },
+    "dtr": {
+     "n_years": 99,
+     "per_decade": -0.036,
+     "ci95_low": -0.079,
+     "ci95_high": 0.006
+    }
+   },
+   "1961-2025": {
+    "tmax": {
+     "n_years": 61,
+     "per_decade": 0.348,
+     "ci95_low": 0.254,
+     "ci95_high": 0.443
+    },
+    "tmin": {
+     "n_years": 61,
+     "per_decade": 0.256,
+     "ci95_low": 0.189,
+     "ci95_high": 0.322
+    },
+    "dtr": {
+     "n_years": 61,
+     "per_decade": 0.093,
+     "ci95_low": 0.026,
+     "ci95_high": 0.159
+    }
+   }
+  }
+ },
+ "note": "HadUK-Grid used College observations until the station closed, so agreement in 1961-1993 is not an independent test; before 1921 the early readings were not made in a Stevenson screen and are not adjusted for exposure. HadCET covers central England and is a national check, not a Marlborough series."
+}

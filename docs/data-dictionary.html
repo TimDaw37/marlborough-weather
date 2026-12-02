@@ -59,7 +59,9 @@
     max-width: 46rem;
     margin: 0 auto;
     padding: 1.4rem 1.25rem 3rem;
+    overflow-wrap: anywhere;
   }
+  main.doc img { max-width: 100%; height: auto; }
   main.doc h1, main.doc h2, main.doc h3, main.doc h4 {
     font-family: Georgia, "Times New Roman", serif;
     color: var(--navy);
@@ -75,7 +77,7 @@
   }
   main.doc h3 { font-size: 1.12rem; margin-top: 1.2rem; }
   main.doc p, main.doc li { font-size: 1.02rem; }
-  main.doc a { color: var(--navy); }
+  main.doc a { color: var(--navy); overflow-wrap: anywhere; }
   main.doc blockquote {
     margin: 1rem 0;
     padding: 0.15rem 0 0.15rem 1rem;
@@ -88,15 +90,18 @@
     background: #efeae2;
     padding: 0.1em 0.3em;
     border-radius: 3px;
+    overflow-wrap: anywhere;
   }
   main.doc pre {
     overflow-x: auto;
+    overflow-wrap: normal;
     background: #efeae2;
     padding: 0.8rem 1rem;
     border-radius: 6px;
     font-size: 0.82rem;
   }
-  main.doc pre code { background: none; padding: 0; }
+  main.doc pre code { background: none; padding: 0; overflow-wrap: normal; white-space: pre; }
+  main.doc pre { max-width: 100%; box-sizing: border-box; }
   .table-wrap { overflow-x: auto; margin: 1rem 0; -webkit-overflow-scrolling: touch; }
   table.data { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
   table.data th, table.data td { padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
@@ -166,6 +171,12 @@
 <p>Five trend views (see METHODS section 10). Top level: <code>about</code>, <code>method</code>, <code>years_used</code> (138), <code>cet_offset_c</code> (−0.46), <code>marlborough</code>, <code>cet</code>, <code>series</code>. Under <code>marlborough</code> and <code>cet</code>: <code>linear</code> (per decade, 95% range, R², lag-1), <code>smooth</code> (LOESS summary), <code>steps</code> (<code>k</code>, <code>breakpoints</code> with <code>first_year_of_new_segment</code>, <code>range90</code>, <code>jump</code>; <code>segments</code> with <code>start</code>, <code>end</code>, <code>n</code>, <code>mean</code>, <code>se</code>, <code>mean_range90</code>; <code>bic_by_k</code>, <code>by_k</code>, <code>min20</code>), <code>hinge</code> (<code>year</code>, <code>year_range90</code>, slopes before and after with 90% ranges, R²), <code>co2</code> (R², r, per doubling and its 95% range, R² for 1961–2025, fit coefficients), <code>comparison</code> (R², typical error, parameters, BIC per view). <code>series</code> has year-aligned arrays: <code>year</code>, <code>marlborough</code>, <code>cet</code>, <code>co2_ppm</code>, and the fitted curves under <code>fits_marlborough</code> and <code>fits_cet</code> (<code>linear</code>, <code>loess</code>, <code>running30</code>, <code>steps</code>, <code>hinge</code>, <code>co2fit</code>).</p>
 <h3 id="data-haduk-grid-marlborough-1km-monthly-1961-2025-csv-780-rows"><code>data/haduk_grid_marlborough_1km_monthly_1961_2025.csv</code> (780 rows)</h3>
 <p>Met Office HadUK-Grid v1.3.2.ceda, 1 km grid cell containing the College (OGL v3): <code>year</code>, <code>month</code>, <code>tasmax_c</code>, <code>tasmin_c</code>, <code>rainfall_mm</code>.</p>
+<h3 id="data-marlborough-maxmin-annual-1865-2025-csv-161-rows"><code>data/marlborough_maxmin_annual_1865_2025.csv</code> (161 rows)</h3>
+<p>Mean annual daily maximum and minimum temperature (°C), one row per year, blanks where there is no complete year. <code>year</code>; <code>tmax_c</code>, <code>tmin_c</code>: the College series as measured (Victorian tables, Monthly Weather Reports and MIDAS 00891 to 1993), then the HadUK-Grid cell plus the College offset from 1994; <code>source</code>: which of these each year comes from; <code>tmax_c_pre1984_site</code>, <code>tmin_c_pre1984_site</code>: the same with the 1984 site-move step removed (identical before 1984); <code>haduk_cell_tmax_c</code>, <code>haduk_cell_tmin_c</code>: the HadUK-Grid 1 km cell at the College, mean of the 12 monthly values, 1884–2025; <code>hadcet_tmax_c</code>, <code>hadcet_tmin_c</code>: Met Office HadCET annual means, 1878–2025.</p>
+<h3 id="data-marlborough-maxmin-summary-json"><code>data/marlborough_maxmin_summary.json</code></h3>
+<p>Built with the file above: <code>overlap_stats</code> (College minus HadUK-Grid for <code>tmax</code> and <code>tmin</code>: offsets, <code>step_after_1984_c</code> and its standard error), <code>offsets_applied</code>, <code>step_removed_from_1984_readings</code>, <code>college_minus_haduk_by_era</code>, <code>period_means</code> (30-year means for each series), <code>changes_between_period_means</code>, <code>trends_c_per_decade</code> (slope with 95% range for maximum, minimum and the day-minus-night gap, for the grid cell, HadCET and the College series), <code>years_with_data</code> and a <code>note</code>.</p>
+<h3 id="data-haduk-grid-marlborough-1km-tasmax-tasmin-monthly-1884-2025-csv-1-704-rows"><code>data/haduk_grid_marlborough_1km_tasmax_tasmin_monthly_1884_2025.csv</code> (1,704 rows)</h3>
+<p>Monthly HadUK-Grid v1.3.2 values for the 1 km cell at the College: <code>year</code>, <code>month</code>, <code>tasmax_c</code>, <code>tasmin_c</code>. 1884–1960 from <code>scripts/download_haduk_maxmin_early.py</code>; 1961–2025 is the same as in <code>haduk_grid_marlborough_1km_monthly_1961_2025.csv</code>.</p>
 <h3 id="data-haduk-college-overlap-stats-json"><code>data/haduk_college_overlap_stats.json</code></h3>
 <p>College vs HadUK-Grid over 1961–1993: <code>tmax</code>, <code>tmin</code>, <code>rain</code> (correlations and differences), <code>backtest_annual</code>, <code>offsets_applied</code> (tmax +0.03, tmin −0.006, rain ×1.0051), <code>column_datum_shift_vs_raw_c</code>, <code>grid</code>, <code>note</code>.</p>
 <h3 id="data-lyneham-calibration-results-json"><code>data/lyneham_calibration_results.json</code></h3>
@@ -193,7 +204,7 @@
 <h2 id="reference-data">Reference data</h2>
 <p>All in <code>data/reference/</code>; third-party, kept for reproducibility and cited in METHODS.</p>
 <ul>
-<li><code>hadcet_monthly.txt</code>: Met Office HadCET monthly mean temperature (OGL v3). <code>HadEWP_monthly_totals.txt</code>, <code>HadSEEP_monthly_totals.txt</code>, <code>HadSWEP_monthly_totals.txt</code>, <code>HadCEP_monthly_totals.txt</code>: Met Office HadUKP regional monthly rainfall (OGL v3). Original text layout, one row per year, months and annual column.</li>
+<li><code>hadcet_monthly.txt</code>: Met Office HadCET monthly mean temperature (OGL v3). <code>hadcet_maxtemp_monthly_totals.txt</code> and <code>hadcet_mintemp_monthly_totals.txt</code>: the matching monthly mean daily maximum and minimum, 1878 onward, as published (-99.9 marks a missing month). <code>HadEWP_monthly_totals.txt</code>, <code>HadSEEP_monthly_totals.txt</code>, <code>HadSWEP_monthly_totals.txt</code>, <code>HadCEP_monthly_totals.txt</code>: Met Office HadUKP regional monthly rainfall (OGL v3). Original text layout, one row per year, months and annual column.</li>
 <li><code>ghcn_lyneham_UKE00102158.csv</code> (24,367 rows): NOAA GHCN-Daily for RAF Lyneham, as downloaded (<code>STATION</code>, <code>DATE</code>, <code>LATITUDE</code>, <code>LONGITUDE</code>, <code>ELEVATION</code>, <code>NAME</code>, <code>PRCP</code>, <code>SNWD</code>, <code>TMAX</code>, <code>TMIN</code> and their <code>_ATTRIBUTES</code>; temperatures and rainfall in tenths, as GHCN gives them).</li>
 <li><code>lyneham_monthly_1960_2026.csv</code> (801 rows): monthly summary derived from it: <code>year</code>, <code>month_num</code>, <code>t_days</code>, <code>avg_max_c</code>, <code>avg_min_c</code>, <code>mean_temp_c</code>, <code>r_days</code>, <code>rainfall_mm</code>.</li>
 <li><code>co2_annual_1865_2025.csv</code> (161 rows): <code>year</code>, <code>co2_ppm</code>, <code>source</code>. Law Dome ice-core spline (MacFarling Meure et al. 2006, via NOAA NCEI) to 1958; NOAA GML Mauna Loa annual mean from 1959.</li>

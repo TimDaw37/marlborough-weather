@@ -123,6 +123,21 @@ SITE_TITLES = {
     'PRE_PUBLISH_VERIFICATION.md': 'Pre-publication checks',
 }
 
+SITE_DESC = {
+    SUMMARIES: 'Year-by-year summaries of the 25 Marlborough weather reports in the Wiltshire Archaeological and Natural History Magazine, 1954\u20131978, with links to the page scans.',
+    'METHODS.md': 'How the Marlborough weather series is built: sources, series rules, trend views and how to reproduce every file.',
+    'DATA_DICTIONARY.md': 'Every data file in A Wiltshire Weather Archive and what its columns mean.',
+    'CHANGELOG.md': 'What has changed in A Wiltshire Weather Archive, and what is deliberately left out.',
+    'CEDA_MIDAS_00891_Marlborough_Bug_Report.md': 'Report of three rainfall ingestion defects in Met Office MIDAS station 00891 (Marlborough College), written for CEDA.',
+    'VERIFY_SAMPLES.md': 'Spot checks of Marlborough values against the original sources.',
+    'README.md': 'Overview of A Wiltshire Weather Archive: what is in it, how the series is built and how to reproduce it.',
+    'WANHM_Weather_Records_Report.md': 'The full report: sources, methods, findings and caveats for the Marlborough weather archive.',
+    'marlborough_college_nhs_survey.md': 'Survey of the Marlborough College Natural History Society reports, 1865\u20131883, used for Victorian weather and phenology.',
+    'PRE_PUBLISH_VERIFICATION.md': 'Checklist and record of the checks made before the archive was published.',
+}
+INDEX_DESC = ('Marlborough, Wiltshire weather 1865\u20132025: the 25 WANHM weather reports (1954\u20131978) summarised with page scans, '
+              'a 160-year temperature and rainfall series with trend views, and all data and scripts.')
+
 def file_anchor(p, hashid=None):
     """href (and target) for a repository path, from a page in docs/."""
     if p in SITE_HTML:
@@ -326,8 +341,8 @@ def _sz(n):
     return f'{n/1024:.0f} KB' if n < 1024 * 1024 else f'{n/1048576:.1f} MB'
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from reading_pages import write_reading_pages, add_blank_targets
-write_reading_pages(BASE, SITE_HTML, SITE_TITLES, wan_years, GH)
+from reading_pages import write_reading_pages, add_blank_targets, site_meta, tidy_text
+write_reading_pages(BASE, SITE_HTML, SITE_TITLES, wan_years, GH, SITE_DESC)
 _files = public_files()
 _by = {}
 for p in _files:
@@ -346,11 +361,12 @@ N_FILES = len(_files)
 N_BYTES = sum(os.path.getsize(os.path.join(BASE, p)) for p in _files)
 
 HTML = r"""<!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>A Wiltshire Weather Archive</title>
+__SITE_META__
 <style>
   :root {
     --bg: #faf8f4;
@@ -536,12 +552,18 @@ HTML = r"""<!DOCTYPE html>
     margin-top: 0.55rem;
   }
   .legend-item { display: inline-flex; align-items: center; gap: 0.35rem; }
+  .lsw { display: inline-block; width: 22px; height: 0; border-top: 3px solid #888; flex: none; }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; margin: 0.4rem 0; }
+  .tv-cmp, #tvCmp { max-width: 100%; min-width: 0; }
   .swatch { width: 11px; height: 11px; border-radius: 2px; display: inline-block; }
   /* Heatmap */
   .hm-grid { overflow-x: auto; }
   table.hm { border-collapse: collapse; width: 100%; min-width: 680px; font-size: 0.78rem; }
   table.hm th { padding: 0.35rem 0.3rem; color: var(--muted); font-weight: 700; text-align: center; }
   table.hm td.yr { font-weight: 700; color: var(--navy); padding: 0.25rem 0.45rem; white-space: nowrap; }
+  /* keep the Year column in view when the table is scrolled sideways (phones) */
+  table.hm th:first-child, table.hm td.yr { position: sticky; left: 0; background: #fff; z-index: 2; box-shadow: 1px 0 0 var(--border); }
+  table.hm th:first-child { z-index: 3; }
   table.hm td.cell {
     text-align: center;
     padding: 0.3rem 0.15rem;
@@ -713,6 +735,8 @@ HTML = r"""<!DOCTYPE html>
     #svgRain { min-height: 180px; }
     .tv-wrap.with-sc { grid-template-columns: 1fr; }
     .legend-row { font-size: 0.72rem; gap: 0.45rem 0.7rem; }
+    .controls label.tv-label { display: flex; flex-direction: column; align-items: stretch; gap: 0.2rem; width: 100%; }
+    .controls label.tv-label select { width: 100%; max-width: 100%; }
     table.data { font-size: 0.78rem; }
     table.data th, table.data td { padding: 0.4rem 0.45rem; }
     #prestonGrid { display: block !important; }
@@ -756,7 +780,7 @@ HTML = r"""<!DOCTYPE html>
         <label>To <input id="yrEnd" type="number" min="1866" max="__LAST__" value="__LAST__" style="width:68px"></label>
         <label><input id="chkWmo30" type="checkbox" checked> 30-Yr WMO Normal</label>
         <label><input id="chkHadCET" type="checkbox" checked> HadCET (shifted by the mean difference)</label>
-        <label>Trend view
+        <label class="tv-label">Trend view
           <select id="trendView">
             <option value="linear">a. Single straight line</option>
             <option value="smooth" selected>b. Smooth curve (LOESS, 30-year mean)</option>
@@ -770,14 +794,7 @@ HTML = r"""<!DOCTYPE html>
       </div>
       <div class="live-stats" id="liveStats"></div>
       <div class="chart-frame"><svg id="svgTemp" class="chart" viewBox="0 0 1120 330" role="img" aria-label="Marlborough annual mean temperature, 1865 to __LAST__"></svg></div>
-      <div class="legend-row">
-        <span class="legend-item"><span class="swatch" style="background:#1b4965"></span>1865–1883 Victorian MCNHS</span>
-        <span class="legend-item"><span class="swatch" style="background:#7b2cbf"></span>1884–85 &amp; 1905–20 Met Office MWR</span>
-        <span class="legend-item"><span class="swatch" style="background:#0a9396"></span>1889–1993 CEDA MIDAS + WANHM</span>
-        
-        <span class="legend-item"><span class="swatch" style="background:#16384f;height:4px"></span>30-Yr Trailing WMO Normal</span>
-        <span class="legend-item"><span class="swatch" style="background:#d1495b"></span>1994–__LAST__ Met Office HadUK-Grid, adjusted to Marlborough College</span>
-      </div>
+      <div class="legend-row" id="legendTemp" aria-label="Chart key"></div>
       <div class="tv-wrap" id="tvWrap">
         <div id="tvNote" class="detail-box"></div>
         <svg id="svgCo2Sc" class="chart" viewBox="0 0 360 270" style="display:none"></svg>
@@ -846,7 +863,7 @@ __KPI_HTML__
         <span id="spMeta" style="color:var(--muted);font-size:0.83rem"></span>
       </div>
       <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:1.2rem;align-items:start" id="prestonGrid">
-        <svg id="svgPreston" class="chart" viewBox="0 0 640 370"></svg>
+        <svg id="svgPreston" class="chart" viewBox="0 0 640 370" role="img" aria-label="Preston spring phenology: first-flowering day of the year against Marlborough College temperature, 1865 to 1873"></svg>
         <div style="overflow-x:auto">
           <table class="data" id="tblPreston"></table>
         </div>
@@ -908,7 +925,7 @@ __KPI_HTML__
 <div class="tooltip" id="tip"></div>
 
 <footer>
-  <div class="wrap">Compiled from <em>The Wiltshire Archaeological and Natural History Magazine</em> (1954–1978), <em>Marlborough College Natural History Society Reports</em> (1865–1883), Met Office <em>Monthly Weather Reports</em> (1884–1885, 1905–1920), Met Office Ten-Year Sheets / <em>Rainfall Rescue</em>, and Met Office CEDA MIDAS Open (<code>00891_marlborough</code>). Year-by-year summaries of the WANHM weather reports, with links to the page scans (see also the <a href="#contents">list of every file</a>): <a href="wanhm-summaries.html">WANHM year-by-year summaries</a>. Also on this site: <a href="methods.html">methods</a>, <a href="data-dictionary.html">data dictionary</a> and <a href="changelog.html">changelog</a>. The 1984–1996 overlap between Marlborough College (MIDAS 00891) and Eric Gilbert's Windrush Weather station agrees closely (monthly temperature r ≈ 0.997, rainfall r ≈ 0.975) and was used only as an independent check. Thanks to Eric Gilbert, https://www.windrushweather.co.uk/.
+  <div class="wrap">Compiled from <em>The Wiltshire Archaeological and Natural History Magazine</em> (1954–1978), <em>Marlborough College Natural History Society Reports</em> (1865–1883), Met Office <em>Monthly Weather Reports</em> (1884–1885, 1905–1920), Met Office Ten-Year Sheets / <em>Rainfall Rescue</em>, and Met Office CEDA MIDAS Open (<code>00891_marlborough</code>). Year-by-year summaries of the WANHM weather reports, with links to the page scans (see also the <a href="#contents">list of every file</a>): <a href="wanhm-summaries.html">WANHM year-by-year summaries</a>. Also on this site: <a href="methods.html">methods</a>, <a href="data-dictionary.html">data dictionary</a> and <a href="changelog.html">changelog</a>. The 1984–1996 overlap between Marlborough College (MIDAS 00891) and Eric Gilbert's Windrush Weather station agrees closely (monthly temperature r ≈ 0.997, rainfall r ≈ 0.975) and was used only as an independent check. Thanks to Eric Gilbert, https://www.windrushweather.co.uk/. Compiled by Tim Daw, Sarsen.org.
   </div>
 </footer>
 
@@ -989,6 +1006,26 @@ function tvStep(arr, y1, y2, xS, yS, off) {
   }
   return d;
 }
+// LOESS and the centred running mean get their own colours, so neither is mistaken for HadUK-Grid (red) or the trailing normal (navy).
+const COL_LOESS = '#e08e0b', COL_RUN30 = '#111827', COL_FIT = '#9b2226', COL_CMP = '#6f7a86';
+function renderLegend(view, showHC, showWmo, cmp) {
+  const dot = (c, t) => `<span class="legend-item"><span class="swatch" style="background:${c};border-radius:50%"></span>${t}</span>`;
+  const ln = (c, t, dash, w) => `<span class="legend-item"><span class="lsw" style="border-top:${w || 3}px ${dash || 'solid'} ${c}"></span>${t}</span>`;
+  let h = dot('#1b4965', '1865\u201383 Victorian College records (MCNHS)')
+    + dot('#7b2cbf', '1884\u201385 &amp; 1905\u201320 Met Office Monthly Weather Report')
+    + dot('#0a9396', '1889\u201393 &amp; 1921\u201393 College record (MIDAS at CEDA)')
+    + dot('#d1495b', '1994\u2013__LAST__ Met Office HadUK-Grid, adjusted to Marlborough College');
+  if (showHC) h += ln('#b0b8c1', 'HadCET (central England), shifted to match Marlborough', 'solid', 3);
+  if (showWmo) h += ln('#16384f', 'Trailing 30-year normal (WMO)', 'solid', 4);
+  if (view === 'smooth') h += ln(COL_LOESS, 'Smooth curve (LOESS)', 'solid', 3) + ln(COL_RUN30, 'Centred 30-year running mean', 'dotted', 3);
+  else if (view === 'linear') h += ln(COL_FIT, 'Straight-line trend', 'dashed', 3);
+  else if (view === 'steps') h += ln(COL_FIT, 'Step-change fit (flat segments)', 'solid', 3);
+  else if (view === 'hinge') h += ln(COL_FIT, 'Hinge fit (two lines, one bend)', 'solid', 3);
+  else if (view === 'co2') h += ln(COL_FIT, 'Straight-line fit to ln CO\u2082', 'solid', 3) + ln('#6c757d', 'Atmospheric CO\u2082 (right-hand axis)', 'dashed', 2);
+  if (cmp && view !== 'none') h += ln(COL_CMP, 'The same fit for HadCET', view === 'linear' ? 'dotted' : 'dashed', 3);
+  document.getElementById('legendTemp').innerHTML = h;
+}
+
 function drawTrendView(view, y1, y2, xS, yS, sub, tFit) {
   const cmp = document.getElementById('chkTvCet').checked;
   const RED = '#9b2226', GREY = '#6f7a86', F = TS.fits_marlborough, G = TS.fits_cet;
@@ -1001,8 +1038,8 @@ function drawTrendView(view, y1, y2, xS, yS, sub, tFit) {
       if (f) h += `<line x1="${xS(y1)}" y1="${yS(f.b + f.m*y1 + OFF)}" x2="${xS(y2)}" y2="${yS(f.b + f.m*y2 + OFF)}" stroke="${GREY}" stroke-width="2" stroke-dasharray="2,4"/>`;
     }
   } else if (view === 'smooth') {
-    h += `<polyline fill="none" stroke="#d1495b" stroke-width="2.8" points="${tvPoly(F.loess, y1, y2, xS, yS, 0)}"/>`;
-    h += `<polyline fill="none" stroke="#16384f" stroke-width="2.2" stroke-dasharray="2,3" points="${tvPoly(F.running30, y1, y2, xS, yS, 0)}"/>`;
+    h += `<polyline fill="none" stroke="${COL_LOESS}" stroke-width="2.8" points="${tvPoly(F.loess, y1, y2, xS, yS, 0)}"/>`;
+    h += `<polyline fill="none" stroke="${COL_RUN30}" stroke-width="2.4" stroke-dasharray="1.5,3.5" stroke-linecap="round" points="${tvPoly(F.running30, y1, y2, xS, yS, 0)}"/>`;
     if (cmp) h += `<polyline fill="none" stroke="${GREY}" stroke-width="2" stroke-dasharray="6,4" points="${tvPoly(G.loess, y1, y2, xS, yS, OFF)}"/>`;
   } else if (view === 'steps') {
     for (const b of TM.steps.breakpoints) if (b.range90) h += band(b.range90[0] - 0.5, b.range90[1] - 0.5, RED);
@@ -1030,7 +1067,7 @@ function renderTvNotes(view) {
     t = `<p><strong>a. Single straight line.</strong> One line through every annual mean: <strong>${sg2(L.per_decade)} \u00b0C per decade</strong> (95% range ${sg2(L.ci95[0])} to ${sg2(L.ci95[1])}, widened for year-to-year persistence), about ${(L.per_decade*16).toFixed(1)} \u00b0C over the 160 years; R\u00b2 ${L.r2}. HadCET at the same years, same method: ${sg2(Lc.per_decade)} \u00b0C per decade. The line drawn follows the span selected above.</p>
          <p class="lim"><strong>Limits.</strong> It assumes steady change. The points sit below the line early, and above it after about 1990, so the line understates recent warming and overstates early warming. Use it as a single headline number, not a description of the shape.</p>`;
   } else if (view === 'smooth') {
-    t = `<p><strong>b. Smooth curve.</strong> The red curve is a LOESS fit (each point a straight-line fit to the nearest 30% of years); the dotted navy line is a centred 30-year running mean. LOESS runs from ${S.loess_first.toFixed(2)} \u00b0C in 1865 to ${S.loess_last.toFixed(2)} \u00b0C in 2025, rising ${sg2(S.last30_per_decade)} \u00b0C per decade over the last 30 years. It follows a slow rise to the 1970s and a steeper one after. R\u00b2 ${S.r2} (about ${S.edf} effective parameters).</p>
+    t = `<p><strong>b. Smooth curve.</strong> The orange curve is a LOESS fit (each point a straight-line fit to the nearest 30% of years); the dotted black line is a centred 30-year running mean. LOESS runs from ${S.loess_first.toFixed(2)} \u00b0C in 1865 to ${S.loess_last.toFixed(2)} \u00b0C in 2025, rising ${sg2(S.last30_per_decade)} \u00b0C per decade over the last 30 years. It follows a slow rise to the 1970s and a steeper one after. R\u00b2 ${S.r2} (about ${S.edf} effective parameters).</p>
          <p class="lim"><strong>Limits.</strong> The window length sets how bumpy the curve is. The ends are less reliable because there are fewer neighbouring years, and there is no uncertainty band. The 1886\u20131904 temperature gap is bridged, not measured.</p>`;
   } else if (view === 'steps') {
     const bp = ST.breakpoints.map(b => `<strong>${b.first_year_of_new_segment}</strong> (90% range ${b.range90[0]}\u2013${b.range90[1]}; jump ${sg2(b.jump)} \u00b0C)`).join('; ');
@@ -1069,8 +1106,8 @@ function renderTvNotes(view) {
     sc.innerHTML = g;
   } else { wrap.classList.remove('with-sc'); sc.style.display = 'none'; sc.innerHTML = ''; }
   // comparison table
-  const rows = TM.comparison.map((m, i) => `<tr><td>${m.model}</td><td class="num">${m.r2.toFixed(3)}</td><td class="num">${TC.comparison[i].r2.toFixed(3)}</td><td class="num">${m.rmse.toFixed(2)}</td><td class="num">${m.params}</td><td class="num">${m.bic}</td></tr>`).join('');
-  cmpEl.innerHTML = `<table class="data"><thead><tr><th>View</th><th class="num">R\u00b2 Marlborough</th><th class="num">R\u00b2 HadCET</th><th class="num">Typical error (\u00b0C)</th><th class="num">Free parameters</th><th class="num">BIC (lower = better)</th></tr></thead><tbody>${rows}</tbody></table>
+  const rows = TM.comparison.map((m, i) => `<tr><td>${m.model.replace('CO2', 'CO\u2082')}</td><td class="num">${m.r2.toFixed(3)}</td><td class="num">${TC.comparison[i].r2.toFixed(3)}</td><td class="num">${m.rmse.toFixed(2)}</td><td class="num">${m.params}</td><td class="num">${m.bic}</td></tr>`).join('');
+  cmpEl.innerHTML = `<div class="table-wrap"><table class="data"><thead><tr><th>View</th><th class="num">R\u00b2 Marlborough</th><th class="num">R\u00b2 HadCET</th><th class="num">Typical error (\u00b0C)</th><th class="num">Free parameters</th><th class="num">BIC (lower = better)</th></tr></thead><tbody>${rows}</tbody></table></div>
     <p style="color:var(--muted);margin:0.5rem 0 0">More flexible views fit better by construction; BIC charges for the extra parameters. The straight line is clearly worse than the others, but the others are close to each other, and with year-to-year persistence differences of a few BIC units are not decisive. ${TV.years_used} years used (years without a Marlborough value are skipped). Method: <a href="methods.html">METHODS.md</a>; results: <a href="__GH__data/marlborough_trend_views.json" target="_blank" rel="noopener">marlborough_trend_views.json</a>; figure: <a href="__GH__charts/fig9_marlborough_trend_views.png" target="_blank" rel="noopener">fig9</a>.</p>`;
 }
 
@@ -1178,6 +1215,7 @@ function renderExplorer() {
 
   htmlT += drawTrendView(view, y1, y2, xS, yS, sub, tFit);
   renderTvNotes(view);
+  renderLegend(view, showHC, showWmo, document.getElementById('chkTvCet').checked);
 
   for (const d of sub) {
     if (d.tp === null) continue;
@@ -1333,6 +1371,7 @@ function renderPreston() {
   document.getElementById('tblPreston').innerHTML = rowsHtml;
 
   const svg = document.getElementById('svgPreston');
+  svg.setAttribute('aria-label', 'Scatter chart of first-flowering day of the year against temperature, 1865 to 1873. ' + title + '. ' + meta);
   const W=640, H=370, pad={l:66, r:26, t:34, b:46};
   const pw=W-pad.l-pad.r, ph=H-pad.t-pad.b;
   const xs = pts.map(p=>p.x), ys = pts.map(p=>p.doy);
@@ -1426,7 +1465,8 @@ with open(out_html, 'w', encoding='utf-8') as f:
     f.write(html_final)
 docs_html = os.path.join(BASE, 'docs', 'index.html')
 os.makedirs(os.path.dirname(docs_html), exist_ok=True)
-html_final = add_blank_targets(html_final)
+html_final = html_final.replace('__SITE_META__', site_meta('A Wiltshire Weather Archive', INDEX_DESC, ''))
+html_final = tidy_text(add_blank_targets(html_final))
 with open(docs_html, 'w', encoding='utf-8') as f:
     f.write(html_final)
 explorer_docs = os.path.join(BASE, 'docs', 'marlborough_160yr_climate_explorer.html')

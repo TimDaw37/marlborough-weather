@@ -2,6 +2,10 @@ import os
 import re
 import csv
 import json
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from wanham_figures import extract_figures
 
 PROJ_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRATCH_DIR = os.path.join(os.environ.get("SCRATCH_DIR", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scratch")), 'scratch')
@@ -387,9 +391,9 @@ def main():
             title = f"The Weather for {yr}"
 
         # Extract quantitative mentions from narrative only (so OCR table garbage isn't included!)
-        temps = list(dict.fromkeys(re.findall(r'[\-–]?\d+(?:[\.,·]\d+)?\s*(?:°|deg\.?|degrees?)\s*[CF]\.?', narr, re.I)))
-        rains = list(dict.fromkeys(re.findall(r'\d+(?:[\.,·]\d+)?\s*(?:mm|ins?\.?|inches?|cms?)\b', narr, re.I)))
-        suns = list(dict.fromkeys(re.findall(r'[\d,]+(?:\.\d+)?\s*(?:hrs?\.?|hours?)\b', narr, re.I)))
+        # (wanham_figures reads decimal points the OCR garbled, skips years and range hyphens, and drops anything implausible.)
+        _fig, _dropped = extract_figures(narr)
+        temps, rains, suns = _fig["temps"], _fig["rains"], _fig["suns"]
         # Records are stored as short factual labels ("driest since 1938"), not as sentence fragments.
         recs = list(dict.fromkeys(f"{m.group(1).lower()} since {m.group(2)}" for m in re.finditer(r'(driest|wettest|warmest|coldest|coolest|sunniest|dullest|mildest|hottest|lowest|highest|least|most)[^\.]{0,75}?since\s+(\d{4}(?:/\d{2,4})?)', narr, re.I)))
         frosts = list(dict.fromkeys(re.sub(r'\s+', ' ', x).strip() for x in re.findall(r'[^\.]{0,45}(?:air[\s\-]?frost|ground[\s\-]?frost|screen[\s\-]?frost|snow)[^\.]{0,55}', narr, re.I)))[:4]

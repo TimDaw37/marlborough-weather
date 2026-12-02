@@ -36,7 +36,7 @@ Multi-year summaries embedded in the 1976 and 1977 reports. Deviations: `year`, 
 
 ### `data/wanham_prose_extremes_1954_1978.csv` (25 rows)
 
-Counts and numbers noted in each report, not the text: `year`, `volume`, `pages`, `author`, `narrative_words` (length of the report), `temp_mentions`, `rain_mentions`, `sun_mentions` (the numbers and units mentioned), `frost_snow_mention_count`, `rainday_sunless_mention_count`, `record_comparisons` (labels for comparisons with records), `ia_url`.
+Counts and numbers noted in each report, not the text: `year`, `volume`, `pages`, `author`, `narrative_words` (length of the report), `temp_mentions`, `rain_mentions`, `sun_mentions` (the numbers and units mentioned, read by `scripts/wanham_figures.py`: years, range hyphens, snow depths and implausible values are left out, and a figure that cannot be read reliably is dropped rather than guessed), `frost_snow_mention_count`, `rainday_sunless_mention_count`, `record_comparisons` (labels for comparisons with records), `ia_url`.
 
 ### `data/wanham_weather_1954_1978.json`
 

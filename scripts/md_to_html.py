@@ -114,38 +114,35 @@ def md_to_html(src: str, rewrite=None) -> str:
             para = []
 
     def inline_and_links(text: str) -> str:
-        # images
-        def img_sub(m):
-            return f'<img src="{html.escape(m.group(2), quote=True)}" alt="{html.escape(m.group(1), quote=True)}">'
+        """Render inline markdown. Code, images and links are set aside first so that bold and italic can wrap them."""
+        stash: list[str] = []
 
-        pieces = []
-        buf = text
+        def put(s: str) -> str:
+            stash.append(s)
+            return f"\x00{len(stash) - 1}\x00"
 
-        # split out links and images first
-        pattern = re.compile(r"!\[([^\]]*)\]\(([^)]+)\)|\[([^\]]+)\]\(([^)]+)\)|`([^`]+)`")
-        pos = 0
-        built = []
-        for m in pattern.finditer(buf):
-            built.append(_emph(html.escape(buf[pos:m.start()])))
-            if m.group(0).startswith("!["):
-                url, _extra = rewrite(m.group(2))
-                built.append(
-                    f'<img src="{html.escape(url, quote=True)}" alt="{html.escape(m.group(1), quote=True)}">'
-                )
-            elif m.group(0).startswith("["):
-                url, extra = rewrite(m.group(4))
-                lab = _emph(html.escape(m.group(3)))
-                built.append(f'<a href="{html.escape(url, quote=True)}"{extra}>{lab}</a>')
-            else:
-                built.append(f"<code>{html.escape(m.group(5))}</code>")
-            pos = m.end()
-        built.append(_emph(html.escape(buf[pos:])))
-        return "".join(built)
+        def emph(s: str) -> str:
+            s = re.sub(r"\*\*(?=\S)(.+?)(?<=\S)\*\*", r"<strong>\1</strong>", s)
+            s = re.sub(r"(?<![*\w])\*(?=\S)(.+?)(?<=\S)\*(?![*\w])", r"<em>\1</em>", s)
+            return s
 
-    def _emph(s: str) -> str:
-        s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
-        s = re.sub(r"(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)", r"<em>\1</em>", s)
-        return s
+        text = re.sub(r"`([^`]+)`", lambda m: put(f"<code>{html.escape(m.group(1))}</code>"), text)
+
+        def img(m):
+            url, _extra = rewrite(m.group(2))
+            return put(f'<img src="{html.escape(url, quote=True)}" alt="{html.escape(m.group(1), quote=True)}">')
+
+        text = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", img, text)
+
+        def link(m):
+            url, extra = rewrite(m.group(2))
+            return put(f'<a href="{html.escape(url, quote=True)}"{extra}>{emph(html.escape(m.group(1)))}</a>')
+
+        text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", link, text)
+        text = emph(html.escape(text))
+        while "\x00" in text:
+            text = re.sub(r"\x00(\d+)\x00", lambda m: stash[int(m.group(1))], text)
+        return text
 
     def is_table_row(line: str) -> bool:
         return bool(line.strip()) and line.strip().startswith("|") and line.strip().endswith("|")

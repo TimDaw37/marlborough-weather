@@ -1,26 +1,26 @@
 year,volume,pages,author,narrative_words,temp_mentions,rain_mentions,sun_mentions,frost_snow_mention_count,rainday_sunless_mention_count,record_comparisons,ia_url
 1954,56,18,Reginald Jennings (Marlborough),256,,,,0,0,,https://archive.org/details/wiltshirearchaeo56hage/page/leaf36/mode/1up
 1955,56,416,R. A. U. Jennings (Marlborough),264,20°F,,,1,0,,https://archive.org/details/wiltshirearchaeo56hage/page/leaf466/mode/1up
-1956,57,114,R. A. U. Jennings,284,80°F. ; 70°F,,,2,0,,https://archive.org/details/wiltshirearchaeo57hage/page/leaf150/mode/1up
+1956,57,114,R. A. U. Jennings,284,80°F ; 70°F,,,2,0,,https://archive.org/details/wiltshirearchaeo57hage/page/leaf150/mode/1up
 1957,57,137,R. A. U. Jennings,210,80°F,,,0,0,,https://archive.org/details/wiltshirearchaeo57hage/page/leaf173/mode/1up
 1958,57,275,R. A. U. Jennings,252,28°F,,,1,1,,https://archive.org/details/wiltshirearchaeo57hage/page/leaf357/mode/1up
 1959,57,432,R. A. U. Jennings,172,,,,0,0,,https://archive.org/details/wiltshirearchaeo57hage/page/leaf544/mode/1up
 1960,58,71,R. A. U. Jennings,221,,,,1,0,,https://archive.org/details/wiltshirearchaeo58hage/page/leaf103/mode/1up
 1961,58,251,R. A. U. Jennings,228,,,,0,0,lowest since 1947,https://archive.org/details/wiltshirearchaeo58hage/page/leaf315/mode/1up
-1962,58,476,R. A. U. Jennings,205,2° F.,,,0,0,lowest since 1877,https://archive.org/details/wiltshirearchaeo58hage/page/leaf572/mode/1up
-1963,59,211,R. A. U. Jennings,489,7° F. ; 3° F.,1963 in,,2,0,,https://archive.org/details/wiltshirearchaeo59hage/page/leaf231/mode/1up
+1962,58,476,R. A. U. Jennings,205,2°F,,,0,0,lowest since 1877,https://archive.org/details/wiltshirearchaeo58hage/page/leaf572/mode/1up
+1963,59,211,R. A. U. Jennings,489,23.7°F ; 27.3°F,,,2,0,,https://archive.org/details/wiltshirearchaeo59hage/page/leaf231/mode/1up
 1964,60,176,R. A. U. Jennings,309,,,,1,0,,https://archive.org/details/wiltshirearchaeo60hage/page/leaf184/mode/1up
 1965,61,119,R. A. U. Jennings,198,,,,0,0,,https://archive.org/details/wiltshirearchaeo6119wilt/page/leaf129/mode/1up
-1966,62,153-154,T. E. Rogers,621,6° F. ; 40° F. ; 72° F. ; 53° F. ; 39° F. ; 42° F.,62 inches ; 7 inches ; 50 inches ; 86 inches ; 90 inches ; 43 inches,68 hours ; 149 hours ; 105 hours ; 5 hours,2,0,,https://archive.org/details/wiltshirearchaeo6219wilt/page/leaf169/mode/1up
-1967,63,133-134,T. E. Rogers,499,81° F.,4.91 inches ; 1.88 inches ; 10.87 inches ; 6.19 inches ; 1.86 inches ; 0.31 inches,200 hours,2,1,,https://archive.org/details/wiltshirearchaeo6319wilt/page/leaf143/mode/1up
-1968,64,151-152,T. E. Rogers,515,86° F. ; -5 °F ; 8 °F.,4 inches,,3,0,wettest since 1928,https://archive.org/details/wiltshirearchaeo6419wilt/page/leaf169/mode/1up
-1969,65,15-16,T. E. Rogers,336,,86 inches ; 2 inches,8 hours,3,0,driest since 1964,https://archive.org/details/wiltshirearchaeo6519wilt/page/leaf25/mode/1up
-1970,66,20-21,T. E. Rogers,448,60°F ; 28°F,54 inches ; 20 inches ; 52 inches ; 29 inches,,4,0,coolest since 1958 ; driest since 1865,https://archive.org/details/wiltshirearchaeo6619wilt/page/leaf28/mode/1up
-1971,67,20-21,T. E. Rogers,415,4°C ; 25°F,1971 in ; 8 mm ; 37 ins ; 89 ins ; 69 mm ; 37 mm ; 3 mm,7 hrs,4,0,warmest since 1955,https://archive.org/details/wiltshirearchaeo6719wilt/page/leaf26/mode/1up
-1972,68,32-33,T. E. Rogers,525,-8°C ; 2°F ; -5°C ; -3°F ; -0°C ; -8°F ; 5°F ; 248°C ; -6°F ; 9°C,20 cms ; 1 cm ; 7 mm ; 21 ins ; 5 mm ; 85 ins ; 2 mm ; 07 ins ; 1 mm ; 31 ins,,4,0,coldest since 1916 ; driest since 1947,https://archive.org/details/wiltshirearchaeo6819wilt_0/page/leaf38/mode/1up
-1973,69,44-45,T. E. Rogers,409,-9°C ; 84°F,0 mm ; 1 inches,,0,0,lowest since 1953 ; most since 1959 ; driest since 1933 ; least since 1964,https://archive.org/details/wiltshirearchaeo6919wilt/page/leaf48/mode/1up
-1974,70,13-14,T. E. Rogers,456,6.9 degrees C ; 44.4degrees F,261.8mm ; 10.3ins ; 169.9mm ; 6.7ins ; 301mm ; 11.8ins,,2,1,wettest since 1937 ; warmest since 1921 ; driest since 1956 ; sunniest since 1959 ; driest since 1938 ; coolest since 1914,https://archive.org/details/wiltshirearchaeo7019wilt/page/leaf29/mode/1up
-1975,71,14-15,T. E. Rogers,537,15 deg. C ; 59 deg. F ; 25 deg. C ; 77 deg. F ; 20 deg. C ; 68 deg. F ; 30 deg. C ; 86 deg. F ; 32.1 deg. C ; 89.8 deg. F,104mm ; 253.0mm ; 10.0ins,,3,0,driest since 1964 ; warmest since 1921 ; warmest since 1868 ; warmest since 1959,https://archive.org/details/wiltshirearchaeo7119wilt/page/leaf18/mode/1up
-1976,72,19-21,T. E. Rogers,774,5.0 degrees C ; 3.42 degrees C. ; 32 degrees C ; 90 degrees F ; 96 degrees F ; 30 degrees C ; 86 degrees F ; -13.3 degrees C,826.5mm ; 757mm ; 465mm ; 581.4mm ; 22.9 inches ; 8 inches ; 6cms ; 2cms,284 hours,1,0,,https://archive.org/details/wiltshirearchaeo7219wilt/page/leaf23/mode/1up
-1977,73,19-21,T. E. Rogers,666,5.7°C ; 22° F ; 26.6°C ; 80°F ; 32.6°C ; 91°F,,,4,0,wettest since 1951 ; dullest since 1964 ; wettest since 1966,https://archive.org/details/wiltshirearchaeo7319wilt/page/leaf23/mode/1up
-1978,74,21-22,T. E. Rogers,332,,37.5 mm ; 1.47 inches ; 225.2 mm ; 8.86 inches ; 5 cms ; 94.7 mm ; 3.7 inches,,2,0,wettest since 1950 ; warmest since 1969,https://archive.org/details/wiltshirearchaeo7419wilt/page/leaf25/mode/1up
+1966,62,153-154,T. E. Rogers,621,6°F ; 40°F ; 72°F ; 53°F ; 39°F ; 42°F,0.62 inches ; 5.50 inches ; 2.86 inches ; 1.90 inches ; 6.43 inches,68 hours ; 149 hours ; 105 hours ; 5 hours,2,0,,https://archive.org/details/wiltshirearchaeo6219wilt/page/leaf169/mode/1up
+1967,63,133-134,T. E. Rogers,499,81°F,4.91 inches ; 1.88 inches ; 10.87 inches ; 6.19 inches ; 1.86 inches ; 0.31 inches,200 hours,2,1,,https://archive.org/details/wiltshirearchaeo6319wilt/page/leaf143/mode/1up
+1968,64,151-152,T. E. Rogers,515,86°F ; 53.5°F ; 53.8°F,,,3,0,wettest since 1928,https://archive.org/details/wiltshirearchaeo6419wilt/page/leaf169/mode/1up
+1969,65,15-16,T. E. Rogers,336,,6.86 inches ; 0.2 inches,72.8 hours,3,0,driest since 1964,https://archive.org/details/wiltshirearchaeo6519wilt/page/leaf25/mode/1up
+1970,66,20-21,T. E. Rogers,448,60°F ; 28°F,0.54 inches ; 0.20 inches ; 0.52 inches ; 7.29 inches,,4,0,coolest since 1958 ; driest since 1865,https://archive.org/details/wiltshirearchaeo6619wilt/page/leaf28/mode/1up
+1971,67,20-21,T. E. Rogers,415,−4°C ; 25°F,161.8 mm ; 6.37 inches ; 5.89 inches ; 69 mm ; 37 mm ; 14.3 mm,191.7 hours,4,0,warmest since 1955,https://archive.org/details/wiltshirearchaeo6719wilt/page/leaf26/mode/1up
+1972,68,32-33,T. E. Rogers,525,1.8°C ; 35.2°F ; −11.5°C ; 11.3°F ; 11.0°C ; 51.8°F ; 17.5°C ; 63.5°F ; 24.8°C ; 76.6°F ; 24.9°C ; 76.8°F,30.7 mm ; 1.21 inches ; 21.5 mm ; 0.85 inches ; 27.2 mm ; 1.07 inches ; 84.1 mm ; 3.31 inches,,4,0,coldest since 1916 ; driest since 1947,https://archive.org/details/wiltshirearchaeo6819wilt_0/page/leaf38/mode/1up
+1973,69,44-45,T. E. Rogers,409,28.9°C ; 84°F,638.0 mm ; 25.1 inches,,0,0,lowest since 1953 ; most since 1959 ; driest since 1933 ; least since 1964,https://archive.org/details/wiltshirearchaeo6919wilt/page/leaf48/mode/1up
+1974,70,13-14,T. E. Rogers,456,6.9°C ; 44.4°F,261.8 mm ; 10.3 inches ; 169.9 mm ; 6.7 inches ; 301 mm ; 11.8 inches,,2,1,wettest since 1937 ; warmest since 1921 ; driest since 1956 ; sunniest since 1959 ; driest since 1938 ; coolest since 1914,https://archive.org/details/wiltshirearchaeo7019wilt/page/leaf29/mode/1up
+1975,71,14-15,T. E. Rogers,537,15°C ; 59°F ; 25°C ; 77°F ; 20°C ; 68°F ; 30°C ; 86°F ; 32.1°C ; 89.8°F,104 mm ; 4.1 inches ; 253.0 mm ; 10.0 inches,,3,0,driest since 1964 ; warmest since 1921 ; warmest since 1868 ; warmest since 1959,https://archive.org/details/wiltshirearchaeo7119wilt/page/leaf18/mode/1up
+1976,72,19-21,T. E. Rogers,774,5.0°C ; 3.42°C ; 32°C ; 90°F ; 96°F ; 30°C ; 86°F ; −13.3°C,826.5 mm ; 757 mm ; 465 mm ; 581.4 mm ; 22.9 inches ; 8 inches,284 hours,1,0,,https://archive.org/details/wiltshirearchaeo7219wilt/page/leaf23/mode/1up
+1977,73,19-21,T. E. Rogers,666,−5.7°C ; 22°F ; 26.6°C ; 80°F ; 32.6°C ; 91°F,,,4,0,wettest since 1951 ; dullest since 1964 ; wettest since 1966,https://archive.org/details/wiltshirearchaeo7319wilt/page/leaf23/mode/1up
+1978,74,21-22,T. E. Rogers,332,,37.5 mm ; 1.47 inches ; 225.2 mm ; 8.86 inches ; 94.7 mm ; 3.7 inches,,2,0,wettest since 1950 ; warmest since 1969,https://archive.org/details/wiltshirearchaeo7419wilt/page/leaf25/mode/1up

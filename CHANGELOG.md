@@ -2,6 +2,14 @@
 
 Changes to the archive, newest first. There has been no public release yet; the entries below describe the content prepared for the first one.
 
+## Audit fixes (2 December 2026, local; not yet published)
+
+### Fixed
+
+- **WANHM "figures mentioned" were mis-read in many years.** The numbers quoted in the reports had been taken with a simple pattern that read a year as inches (1963, 1971), lost decimal points and signs, split one value into fragments, and treated range hyphens as minus signs. They are now read by `scripts/wanham_figures.py` (decimal separators, years, ranges, sign, plausible bounds, and °C/°F and mm/inch pairs must agree), and `data/wanham_prose_extremes_1954_1978.csv` is regenerated with `scripts/refresh_wanham_figures.py`. Figures that cannot be read reliably are dropped.
+- **Methods, report and bug-report pages** showed literal `**` where bold text contained code; the Markdown converter now handles emphasis around code and links.
+- **Page:** the model-fit table scrolls inside its card on phones; the Trend view control stacks on narrow screens; the temperature chart legend names the HadCET line, the LOESS curve and the centred 30-year mean; the rainfall chart has hover tooltips; the WANHM heatmap keeps its Year column in view; every page has a description, a favicon and Open Graph tags and `lang="en-GB"`; the Preston chart has a text description; "R. A. U. Jennings" no longer breaks across lines.
+
 ## First public release (prepared 1 December 2026)
 
 ### Added

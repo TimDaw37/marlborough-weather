@@ -2,6 +2,49 @@
 import html as htmlmod
 import os
 import re
+from urllib.parse import quote
+
+SITE_URL = "https://timdaw37.github.io/marlborough-weather/"
+SITE_NAME = "A Wiltshire Weather Archive"
+AUTHOR = "Tim Daw, Sarsen.org"
+# A chart made by this archive (charts/fig5), used for link previews. No third-party images.
+OG_IMAGE = "https://raw.githubusercontent.com/TimDaw37/marlborough-weather/main/charts/fig5_marlborough_1865_2025.png"
+OG_IMAGE_ALT = "Marlborough annual mean temperature and rainfall, 1865 to 2025"
+_FAVICON_SVG = (
+    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='#1b4965'/>"
+    "<polyline points='4,22 10,18 15,20 21,12 28,8' fill='none' stroke='#f4d58d' stroke-width='3' stroke-linecap='round' "
+    "stroke-linejoin='round'/></svg>"
+)
+FAVICON = "data:image/svg+xml," + quote(_FAVICON_SVG, safe="")
+
+NBSP = "\u00a0"
+
+
+def tidy_text(html_text):
+    """Keep initials together with the surname so a name never breaks across lines."""
+    for name in ("R. A. U. Jennings", "T. E. Rogers"):
+        html_text = html_text.replace(name, name.replace(" ", NBSP))
+    return html_text
+
+
+def site_meta(title, description, page=""):
+    """<meta>, favicon and Open Graph tags shared by the index and the sub-pages."""
+    e = lambda s: htmlmod.escape(s, quote=True)
+    url = SITE_URL + page
+    return (
+        f'<meta name="description" content="{e(description)}">\n'
+        f'<meta name="author" content="{e(AUTHOR)}">\n'
+        f'<link rel="icon" href="{e(FAVICON)}">\n'
+        f'<meta property="og:type" content="website">\n'
+        f'<meta property="og:site_name" content="{e(SITE_NAME)}">\n'
+        f'<meta property="og:locale" content="en_GB">\n'
+        f'<meta property="og:title" content="{e(title)}">\n'
+        f'<meta property="og:description" content="{e(description)}">\n'
+        f'<meta property="og:url" content="{e(url)}">\n'
+        f'<meta property="og:image" content="{e(OG_IMAGE)}">\n'
+        f'<meta property="og:image:alt" content="{e(OG_IMAGE_ALT)}">\n'
+        f'<meta name="twitter:card" content="summary_large_image">'
+    )
 
 from md_to_html import md_to_html
 
@@ -172,7 +215,7 @@ def add_blank_targets(html_text):
     return re.sub(r'<a\s[^>]*href="([^"]*)"[^>]*>', repl, html_text)
 
 
-def write_reading_pages(base, site_html, site_titles, wan_years, gh):
+def write_reading_pages(base, site_html, site_titles, wan_years, gh, site_desc=None):
     docs_dir = os.path.join(base, "docs")
     os.makedirs(docs_dir, exist_ok=True)
     back = '<a class="back" href="index.html">\u2190 A Wiltshire Weather Archive</a>'
@@ -191,6 +234,7 @@ def write_reading_pages(base, site_html, site_titles, wan_years, gh):
         body = md_to_html(text, rewrite=_rw)
         title = site_titles.get(src) or dest
         body = re.sub(r"^<h1[^>]*>.*?</h1>\s*", "", body, count=1, flags=re.S)
+        meta = site_meta(title + " \u2014 " + SITE_NAME, (site_desc or {}).get(src) or title, dest)
         year_nav = ""
         if dest == "wanhm-summaries.html" and wan_years:
             links = "".join(f'<a href="#y{w["year"]}">{w["year"]}</a>' for w in wan_years)
@@ -201,6 +245,7 @@ def write_reading_pages(base, site_html, site_titles, wan_years, gh):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{htmlmod.escape(title)} — A Wiltshire Weather Archive</title>
+{meta}
 <style>{DOC_CSS}</style>
 </head>
 <body>
@@ -213,11 +258,12 @@ def write_reading_pages(base, site_html, site_titles, wan_years, gh):
 </main>
 <footer>
   <p>{back}</p>
+  <p>Compiled by {htmlmod.escape(AUTHOR)}.</p>
 </footer>
 </body>
 </html>
 """
-        page = add_blank_targets(page)
+        page = tidy_text(add_blank_targets(page))
         out_fp = os.path.join(docs_dir, dest)
         with open(out_fp, "w", encoding="utf-8") as f:
             f.write(page)

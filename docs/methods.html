@@ -4,6 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Methods — A Wiltshire Weather Archive</title>
+<meta name="description" content="How the Marlborough weather series is built: sources, series rules, trend views and how to reproduce every file.">
+<meta name="author" content="Tim Daw, Sarsen.org">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%276%27%20fill%3D%27%231b4965%27%2F%3E%3Cpolyline%20points%3D%274%2C22%2010%2C18%2015%2C20%2021%2C12%2028%2C8%27%20fill%3D%27none%27%20stroke%3D%27%23f4d58d%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="A Wiltshire Weather Archive">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Methods — A Wiltshire Weather Archive">
+<meta property="og:description" content="How the Marlborough weather series is built: sources, series rules, trend views and how to reproduce every file.">
+<meta property="og:url" content="https://timdaw37.github.io/marlborough-weather/methods.html">
+<meta property="og:image" content="https://raw.githubusercontent.com/TimDaw37/marlborough-weather/main/charts/fig5_marlborough_1865_2025.png">
+<meta property="og:image:alt" content="Marlborough annual mean temperature and rainfall, 1865 to 2025">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root {
     --bg: #faf8f4;
@@ -126,7 +138,7 @@
 <main class="doc">
 <p>How the Marlborough series, the WANHM tables and the trend views were put together, how to rebuild them, and what cannot be rebuilt from this repository. Plain language first; the details follow. The file-by-file column guide is in <a href="data-dictionary.html">DATA_DICTIONARY.md</a>; changes over time are in <a href="changelog.html">CHANGELOG.md</a>.</p>
 <h2 id="1-the-main-idea">1. The main idea</h2>
-<p>The series is assembled from several archives, listed in the README and on the interactive page: the Marlborough College observations (Met Office MIDAS Open at CEDA), the Met Office <em>Monthly Weather Report</em>, the Met Office Ten Year Rainfall Sheets via <em>Rainfall Rescue</em>, Met Office HadUK-Grid, neighbouring rural stations and RAF Lyneham, Central England Temperature, and the Victorian <em>Report of the Marlborough College Natural History Society</em>. The key source, and the one not previously brought together, is the set of 25 annual weather reports printed in the <em>Wiltshire Archaeological and Natural History Magazine</em> (WANHM) for 1954–1978, written for the Wiltshire Archaeological and Natural History Society (WANHS) by R. A. U. Jennings (1954–65) and T. E. Rogers (1966–78). They are anchored to the Marlborough College weather station.</p>
+<p>The series is assembled from several archives, listed in the README and on the interactive page: the Marlborough College observations (Met Office MIDAS Open at CEDA), the Met Office <em>Monthly Weather Report</em>, the Met Office Ten Year Rainfall Sheets via <em>Rainfall Rescue</em>, Met Office HadUK-Grid, neighbouring rural stations and RAF Lyneham, Central England Temperature, and the Victorian <em>Report of the Marlborough College Natural History Society</em>. The key source, and the one not previously brought together, is the set of 25 annual weather reports printed in the <em>Wiltshire Archaeological and Natural History Magazine</em> (WANHM) for 1954–1978, written for the Wiltshire Archaeological and Natural History Society (WANHS) by R. A. U. Jennings (1954–65) and T. E. Rogers (1966–78). They are anchored to the Marlborough College weather station.</p>
 <p>Principles: read from the scans or the original source; keep the source of every year in the data; leave gaps empty rather than filling them; say what is not known; keep copyrighted text out of the public files.</p>
 <h2 id="2-sources-and-licences">2. Sources and licences</h2>
 <div class="table-wrap"><table class="data"><thead><tr><th>Source</th><th>Used for</th><th>Licence or status</th></tr></thead><tbody><tr><td><em>Report of the Marlborough College Natural History Society</em> (MCNHS), 1865–1883, Internet Archive scans</td><td>Victorian monthly and annual tables; Preston&#x27;s flowering dates</td><td>Public domain (pre-1929)</td></tr><tr><td>Met Office <em>Monthly Weather Report</em> (MWR), 1884–85 and 1905–20</td><td>Annual and monthly College values</td><td>Open Government Licence v3 (OGL)</td></tr><tr><td>Met Office MIDAS Open, station 00891 Marlborough College, <code>dataset-version-202607</code></td><td>Daily temperature and rainfall, 1875–1996</td><td>OGL v3</td></tr><tr><td>MIDAS Open stations 00819, 00820, 00852, 00883, 00888, 00892</td><td>Six rural neighbours (1921–1996)</td><td>OGL v3</td></tr><tr><td>MIDAS Open station metadata</td><td>Choosing neighbours; capability files</td><td>OGL v3</td></tr><tr><td>Rainfall Rescue (Hawkins et al. 2022), Ten-Year Sheets for Marlborough College and Marlborough–Mildenhall</td><td>Annual rainfall 1886–1960 and gaps</td><td>CC BY 4.0</td></tr><tr><td>Met Office HadUK-Grid v1.3.2.ceda, 1 km monthly, College cell</td><td>1994–2025</td><td>OGL v3</td></tr><tr><td>Met Office HadCET; HadUKP (HadEWP, HadSEEP, HadSWEP, HadCEP)</td><td>Context and sense checks</td><td>OGL v3</td></tr><tr><td>NOAA GHCN-Daily, RAF Lyneham (UKE00102158)</td><td>Reference series and calibration</td><td>NOAA public data; cite NOAA NCEI</td></tr><tr><td>NOAA Global Monitoring Laboratory, Mauna Loa annual mean CO2</td><td>CO2 from 1959</td><td>NOAA public data; cite NOAA GML</td></tr><tr><td>Law Dome ice-core CO2 spline, MacFarling Meure et al. (2006), via NOAA NCEI Paleoclimatology</td><td>CO2 for 1865–1958</td><td>NOAA public data; cite the paper</td></tr><tr><td>WANHM 1954–1978, Internet Archive scans</td><td>The key source, not previously brought together</td><td>Copyright of the Society and authors. Only our own summaries, numbers and short labels are published; at most one short quotation per year (under 25 words)</td></tr></tbody></table></div>
@@ -221,7 +233,7 @@ python scripts/build_interactive_web_explorer.py           # docs/index.html</co
 <h2 id="13-what-cannot-be-rebuilt-from-the-repository">13. What cannot be rebuilt from the repository</h2>
 <ul>
 <li><strong>Transcriptions from scans</strong> (Victorian MCNHS tables, MWR pages, WANHM tables, Preston&#x27;s dates) were read by eye; the scans are on the Internet Archive and the Met Office library. The scripts in <code>scripts/archival_extraction/</code> locate pages but do not reproduce the transcriptions.</li>
-<li>**<code>scripts/build_datasets.py</code>** (WANHM datasets) reads transcribed report text that is held locally and not published.</li>
+<li><strong><code>scripts/build_datasets.py</code></strong> (WANHM datasets) reads transcribed report text that is held locally and not published.</li>
 <li><strong>Raw MIDAS daily files</strong> are not redistributed; the downloaders fetch them. <code>build_college_master_1865_1993.py</code> and the rural scripts need them.</li>
 <li><strong>Known small differences.</strong> The College builder reproduces the published College series exactly except for the annual temperature in three years (1950, 1957 and 1976), where it differs by up to 0.02 °C. The cause is not resolved; the <code>--check</code> option treats this as a tolerance. Nothing else differs.</li>
 </ul>
@@ -230,6 +242,7 @@ python scripts/build_interactive_web_explorer.py           # docs/index.html</co
 </main>
 <footer>
   <p><a class="back" href="index.html">← A Wiltshire Weather Archive</a></p>
+  <p>Compiled by Tim Daw, Sarsen.org.</p>
 </footer>
 </body>
 </html>

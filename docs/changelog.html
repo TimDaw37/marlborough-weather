@@ -4,6 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Changelog — A Wiltshire Weather Archive</title>
+<meta name="description" content="What has changed in A Wiltshire Weather Archive, and what is deliberately left out.">
+<meta name="author" content="Tim Daw, Sarsen.org">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%276%27%20fill%3D%27%231b4965%27%2F%3E%3Cpolyline%20points%3D%274%2C22%2010%2C18%2015%2C20%2021%2C12%2028%2C8%27%20fill%3D%27none%27%20stroke%3D%27%23f4d58d%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="A Wiltshire Weather Archive">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Changelog — A Wiltshire Weather Archive">
+<meta property="og:description" content="What has changed in A Wiltshire Weather Archive, and what is deliberately left out.">
+<meta property="og:url" content="https://timdaw37.github.io/marlborough-weather/changelog.html">
+<meta property="og:image" content="https://raw.githubusercontent.com/TimDaw37/marlborough-weather/main/charts/fig5_marlborough_1865_2025.png">
+<meta property="og:image:alt" content="Marlborough annual mean temperature and rainfall, 1865 to 2025">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root {
     --bg: #faf8f4;
@@ -125,6 +137,13 @@
 </header>
 <main class="doc">
 <p>Changes to the archive, newest first. There has been no public release yet; the entries below describe the content prepared for the first one.</p>
+<h2 id="audit-fixes-2-december-2026-local-not-yet-published">Audit fixes (2 December 2026, local; not yet published)</h2>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>WANHM &quot;figures mentioned&quot; were mis-read in many years.</strong> The numbers quoted in the reports had been taken with a simple pattern that read a year as inches (1963, 1971), lost decimal points and signs, split one value into fragments, and treated range hyphens as minus signs. They are now read by <code>scripts/wanham_figures.py</code> (decimal separators, years, ranges, sign, plausible bounds, and °C/°F and mm/inch pairs must agree), and <code>data/wanham_prose_extremes_1954_1978.csv</code> is regenerated with <code>scripts/refresh_wanham_figures.py</code>. Figures that cannot be read reliably are dropped.</li>
+<li><strong>Methods, report and bug-report pages</strong> showed literal <code>**</code> where bold text contained code; the Markdown converter now handles emphasis around code and links.</li>
+<li><strong>Page:</strong> the model-fit table scrolls inside its card on phones; the Trend view control stacks on narrow screens; the temperature chart legend names the HadCET line, the LOESS curve and the centred 30-year mean; the rainfall chart has hover tooltips; the WANHM heatmap keeps its Year column in view; every page has a description, a favicon and Open Graph tags and <code>lang=&quot;en-GB&quot;</code>; the Preston chart has a text description; &quot;R. A. U. Jennings&quot; no longer breaks across lines.</li>
+</ul>
 <h2 id="first-public-release-prepared-1-december-2026">First public release (prepared 1 December 2026)</h2>
 <h3 id="added">Added</h3>
 <ul>
@@ -161,6 +180,7 @@
 </main>
 <footer>
   <p><a class="back" href="index.html">← A Wiltshire Weather Archive</a></p>
+  <p>Compiled by Tim Daw, Sarsen.org.</p>
 </footer>
 </body>
 </html>

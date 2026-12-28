@@ -444,6 +444,7 @@ PAGE_NAV = (
     ("data-dictionary.html", "Data dictionary"),
     ("wanhm-summaries.html", "Summaries"),
     ("report.html", "Report"),
+    ("https://timdaw37.github.io/marlborough-phenology/", "Phenology"),
 )
 
 READABLE_LABELS = {
@@ -463,7 +464,8 @@ def page_nav(current):
     links = []
     for href, label in PAGE_NAV:
         current_attr = ' aria-current="page"' if href == current else ""
-        links.append(f'<a href="{href}"{current_attr}>{label}</a>')
+        extra = ' target="_blank" rel="noopener"' if href.startswith("http") else ""
+        links.append(f'<a href="{href}"{current_attr}{extra}>{label}</a>')
     return '<nav class="page-nav" aria-label="Site pages">' + "".join(links) + "</nav>"
 
 

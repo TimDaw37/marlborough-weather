@@ -2,6 +2,16 @@
 
 Changes to the archive, newest first.
 
+## Companion phenology site linked from the weather archive (28 December 2026)
+
+### Added
+
+- **Companion site links** to [Marlborough Phenology Explorer & Spring 2027 Forecaster](https://timdaw37.github.io/marlborough-phenology/) ([repository](https://github.com/TimDaw37/marlborough-phenology)): a Flowering-section callout on the main page, a Phenology item in the site navigation, and matching links in the README, methods, and modern-data audit.
+
+### Unchanged
+
+- The historical and modern CSV series.
+
 ## Site layout polish for desktop and phones (28 December 2026)
 
 ### Changed

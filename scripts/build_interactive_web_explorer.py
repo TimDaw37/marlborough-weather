@@ -837,6 +837,7 @@ __SITE_META__
     border: 1px solid transparent;
   }
   nav.site-nav a:hover, nav.site-nav a:focus { background: #fff; border-color: var(--border); }
+  nav.site-nav a.companion { border-color: var(--border); background: #fff; }
   .to-top {
     position: fixed;
     right: 0.9rem;
@@ -874,11 +875,25 @@ __SITE_META__
   #tvNote .lim { color: #6b4a10; }
   details.tv-cmp { margin-top: 0.8rem; font-size: 0.86rem; }
   details.tv-cmp summary { cursor: pointer; font-weight: 700; color: var(--navy); }
+  .companion-callout {
+    border-color: #d4b15a;
+    background: linear-gradient(180deg, #fffaf0 0%, #ffffff 72%);
+    box-shadow: 0 6px 18px rgba(27,73,101,0.08);
+  }
+  .companion-callout .kicker {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.72rem;
+    color: var(--amber);
+    font-weight: 700;
+    margin: 0 0 0.35rem;
+  }
+  .companion-callout h2 { margin-top: 0; }
 
   /* Layout polish */
   .wrap, .kpi-strip, nav.tabs, main, .contents, footer .wrap { max-width: 1120px; }
   header.hero { padding: 1.25rem 1.5rem 1.2rem; }
-  #series, #rainfall, #spring, #wanham-years, #modern-audit, #contents, #sources { scroll-margin-top: 3.4rem; }
+  #series, #rainfall, #spring, #preston124, #phenology-companion, #wanham-years, #modern-audit, #contents, #sources { scroll-margin-top: 3.4rem; }
   #series h2 { margin-bottom: 0.2rem; }
   #series p.desc { margin-bottom: 0.7rem; }
   #series .controls { padding: 0.5rem 0.7rem; margin-bottom: 0.7rem; }
@@ -1008,6 +1023,7 @@ __SITE_META__
     <a href="#wanham-years" data-tab="wanham">Archive reports</a>
     <a href="#modern-audit">Modern data</a>
     <a href="#contents">Downloads</a>
+    <a class="companion" href="https://timdaw37.github.io/marlborough-phenology/">Phenology</a>
   </div>
 </nav>
 
@@ -1092,6 +1108,15 @@ __KPI_HTML__
         <a class="btn-dl alt" href="data/preston_phenology_124_observations.csv" download>Every year (.csv)</a>
       </div>
     </div>
+    <div class="card companion-callout" id="phenology-companion">
+      <p class="kicker">Companion site</p>
+      <h2>Marlborough Phenology Explorer &amp; Spring 2027 Forecaster</h2>
+      <p class="desc">This archive uses Preston’s 1865–73 flowering dates as a check on the early College temperatures. The companion site takes that flowering record further: a 44-year scan-verified series for 1865–1908 from Preston, the Marlborough College Natural History Society, and E. Meyrick’s observations in E. Mawley’s QJRMS reports; a modern 2015–2026 Wiltshire iNaturalist comparison; a 162-year Marlborough Spring Index; and a live Open-Meteo Spring 2027 flowering forecaster.</p>
+      <div class="dl-row">
+        <a class="btn-dl" href="https://timdaw37.github.io/marlborough-phenology/">Open the phenology explorer</a>
+        <a class="btn-dl alt" href="https://github.com/TimDaw37/marlborough-phenology">Phenology repository</a>
+      </div>
+    </div>
     <div class="card" id="modern-audit">
       <h2>The modern data, 1994–__LAST__: HadUK-Grid, not a College thermometer</h2>
       <p class="desc">From 1994 the series is the Met Office HadUK-Grid 1 km cell containing Marlborough College, not a modern station at the College. The College station has no complete year after 1993. The modern values are quality-controlled and gridded, not homogenised; the only adjustment is a small offset from the 1961–1993 overlap, about +0.013 °C on the annual mean. Against HadCET the 1993/94 join is clean: Marlborough minus CET changes by −0.04 °C over 10 complete years either side and −0.02 °C over 15 years. The known non-climatic steps sit inside the College record: about +0.15 to +0.20 °C from 1984, and a Tmax jump of about +0.3 °C in 1990–93. Flowering dates independently confirm spring warming of the order of 1–2 °C: the JNCC UK Spring Index implies 1.3–2.5 °C against +1.36 °C observed for March–April, and Marlborough hawthorn and horse-chestnut imply 1.4–1.7 °C. Full note: <a href="modern-data-audit.html">audit of the modern data</a>.</p>
@@ -1101,7 +1126,7 @@ __KPI_HTML__
 
 <div class="card" id="sources" style="max-width:1120px;margin:0 auto 1.2rem;">
   <h2>Where the record comes from</h2>
-  <p class="desc">This page brings together the Marlborough weather record from several archives: the Marlborough College observations, held as Met Office MIDAS Open at CEDA; the Met Office <em>Monthly Weather Report</em>; the Met Office Ten Year Rainfall Sheets, via <em>Rainfall Rescue</em>; Met Office HadUK-Grid; neighbouring rural stations and RAF Lyneham; Central England Temperature (HadCET); and the Victorian <em>Report of the Marlborough College Natural History Society</em>, from Internet Archive scans. A short section above sets the early College temperatures against Rev. T. A. Preston’s first-flowering dates: a 10-species spring index from 1865–73 moves about seven days earlier for each extra degree, and his tables for all 124 plants, now transcribed in full, show almost every one flowering earlier in warmer years.</p>
+  <p class="desc">This page brings together the Marlborough weather record from several archives: the Marlborough College observations, held as Met Office MIDAS Open at CEDA; the Met Office <em>Monthly Weather Report</em>; the Met Office Ten Year Rainfall Sheets, via <em>Rainfall Rescue</em>; Met Office HadUK-Grid; neighbouring rural stations and RAF Lyneham; Central England Temperature (HadCET); and the Victorian <em>Report of the Marlborough College Natural History Society</em>, from Internet Archive scans. A short section above sets the early College temperatures against Rev. T. A. Preston’s first-flowering dates: a 10-species spring index from 1865–73 moves about seven days earlier for each extra degree, and his tables for all 124 plants, now transcribed in full, show almost every one flowering earlier in warmer years. The longer flowering series, modern Wiltshire comparison and Spring 2027 forecast are on the companion site: <a href="https://timdaw37.github.io/marlborough-phenology/">Marlborough Phenology Explorer &amp; Spring 2027 Forecaster</a>.</p>
   <p class="desc">The key source, and the one not previously brought together, is the set of 25 annual weather reports printed in the <em>Wiltshire Archaeological and Natural History Magazine</em> (WANHM) for 1954–1978, written for the Wiltshire Archaeological and Natural History Society (WANHS) by <strong>R. A. U. Jennings</strong> (1954–1965) and <strong>T. E. Rogers</strong> (1966–1978). They were read from the Internet Archive page scans. Each sets the year against the average and describes it month by month, including the freeze of early 1963 and the drought of 1976. Year-by-year summaries, with links to the scans, are below; the scans are the authority.</p>
 </div>
 
@@ -1247,7 +1272,7 @@ __KPI_HTML__
 <a class="to-top" href="#top" id="toTop">Back to top</a>
 
 <footer>
-  <div class="wrap">Compiled from <em>The Wiltshire Archaeological and Natural History Magazine</em> (1954–1978), <em>Marlborough College Natural History Society Reports</em> (1865–1883), Met Office <em>Monthly Weather Reports</em> (1884–1885, 1905–1920), Met Office Ten-Year Sheets / <em>Rainfall Rescue</em>, and Met Office CEDA MIDAS Open (<code>00891_marlborough</code>). Year-by-year summaries of the WANHM weather reports, with links to the page scans (see also the <a href="#contents">list of every file</a>): <a href="wanhm-summaries.html">WANHM year-by-year summaries</a>. Also on this site: <a href="methods.html">methods</a>, <a href="data-dictionary.html">data dictionary</a>, <a href="modern-data-audit.html">modern data audit</a> and <a href="changelog.html">changelog</a>. The 1984–1996 overlap between Marlborough College (MIDAS 00891) and Eric Gilbert's Windrush Weather station agrees closely (monthly temperature r ≈ 0.997, rainfall r ≈ 0.975) and was used only as an independent check. Thanks to Eric Gilbert, https://www.windrushweather.co.uk/. Compiled by Tim Daw, Sarsen.org.
+  <div class="wrap">Compiled from <em>The Wiltshire Archaeological and Natural History Magazine</em> (1954–1978), <em>Marlborough College Natural History Society Reports</em> (1865–1883), Met Office <em>Monthly Weather Reports</em> (1884–1885, 1905–1920), Met Office Ten-Year Sheets / <em>Rainfall Rescue</em>, and Met Office CEDA MIDAS Open (<code>00891_marlborough</code>). Year-by-year summaries of the WANHM weather reports, with links to the page scans (see also the <a href="#contents">list of every file</a>): <a href="wanhm-summaries.html">WANHM year-by-year summaries</a>. Also on this site: <a href="methods.html">methods</a>, <a href="data-dictionary.html">data dictionary</a>, <a href="modern-data-audit.html">modern data audit</a> and <a href="changelog.html">changelog</a>. Companion archive: <a href="https://timdaw37.github.io/marlborough-phenology/">Marlborough Phenology Explorer &amp; Spring 2027 Forecaster</a>. The 1984–1996 overlap between Marlborough College (MIDAS 00891) and Eric Gilbert's Windrush Weather station agrees closely (monthly temperature r ≈ 0.997, rainfall r ≈ 0.975) and was used only as an independent check. Thanks to Eric Gilbert, https://www.windrushweather.co.uk/. Compiled by Tim Daw, Sarsen.org.
   </div>
 </footer>
 

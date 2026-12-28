@@ -94,6 +94,8 @@ Spring series used: College monthly means where they exist (Victorian adopted me
 
 **Marlborough horse-chestnut.** Flowering change: 13.7 days (earliest), 11.4 days (10th percentile). Sensitivity used: −8.3 d/°C. Implied warming: 1.4–1.7 °C. Observed spring warming, Marlborough series: January–April **+1.9 °C**.
 
+**Companion phenology dataset.** Tim’s full companion dataset and interactive explorer is [Marlborough Phenology Explorer & Spring 2027 Forecaster](https://timdaw37.github.io/marlborough-phenology/): 1865–1908 scan-verified observations against 2015–2026 Wiltshire iNaturalist, and the 162-year Marlborough Spring Index. Source repository: [github.com/TimDaw37/marlborough-phenology](https://github.com/TimDaw37/marlborough-phenology).
+
 Notes:
 - **Büntgen.** The 26-day figure compares all records before and after 1986, and the mix of species and seasons recorded changed. The paper's own subset of continuously recorded species gives 17 days. Even that implies more warming than the thermometers show, so Büntgen is treated as evidence of a large advance, not as a thermometer.
 - **Fitter & Fitter.** The 4.5-day average covers all 385 species. The 16% that changed significantly advanced by 15 days. So 4.5 days understates the advance of responsive species, and the implied warming is a lower bound.
@@ -115,6 +117,6 @@ How the series is built: [METHODS.md](METHODS.md). Column meanings: [DATA_DICTIO
 
 ## Notes on this audit
 
-Read-only audit, 28 December 2026, of this repository at commit `4140f7b` (2 December 2026). The historical and modern CSV files were not changed. Related repository checked: [github.com/TimDaw37/marlborough-phenology](https://github.com/TimDaw37/marlborough-phenology) (commit `2bc1f24`, 8 December 2026), which holds the historical Marlborough flowering dates 1865–1908.
+Read-only audit, 28 December 2026, of this repository at commit `4140f7b` (2 December 2026). The historical and modern CSV files were not changed. Related repository checked: [github.com/TimDaw37/marlborough-phenology](https://github.com/TimDaw37/marlborough-phenology) (commit `2bc1f24`, 8 December 2026), which holds the historical Marlborough flowering dates 1865–1908. The public explorer is [timdaw37.github.io/marlborough-phenology](https://timdaw37.github.io/marlborough-phenology/).
 
 The three-panel chart is [charts/fig11_splice_and_phenology_audit.png](charts/fig11_splice_and_phenology_audit.png), drawn by `scripts/plot_fig11_splice_and_phenology_audit.py`. The verified diagnostics and flowering-date figures are in [data/modern_data_audit.json](data/modern_data_audit.json).

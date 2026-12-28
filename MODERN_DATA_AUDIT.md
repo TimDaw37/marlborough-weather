@@ -1,18 +1,16 @@
 # Audit of the modern data, 1994–2025, and the flowering-date check
 
-Read-only audit, 28 December 2026, of this repository at commit `4140f7b` (2 December 2026). The historical and modern CSV files were not changed. Related repository checked: [github.com/TimDaw37/marlborough-phenology](https://github.com/TimDaw37/marlborough-phenology) (commit `2bc1f24`, 8 December 2026), which holds the historical Marlborough flowering dates 1865–1908.
-
-The three-panel chart is [charts/fig11_splice_and_phenology_audit.png](charts/fig11_splice_and_phenology_audit.png), drawn by `scripts/plot_fig11_splice_and_phenology_audit.py`. The verified diagnostics and flowering-date figures are in [data/modern_data_audit.json](data/modern_data_audit.json).
-
-![Audit of the 1994 HadUK-Grid splice against HadCET, and flowering dates as an independent check](charts/fig11_splice_and_phenology_audit.png)
-
 ## Short answer
 
-1. **What is bolted on.** From **1994 to 2025** (32 years) the series is **Met Office HadUK-Grid v1.3.2, the 1 km grid cell containing Marlborough College**, not a modern station at the College. The College station (MIDAS 00891) has no complete year after 1993. The grid values get a small fixed offset from the 1961–1993 overlap: Tmax +0.03 °C, Tmin −0.006 °C, rainfall ×1.0051. The same join is used for the mean, maximum, minimum and rainfall series.
+**Headline verdict.** From 1994 to 2025 the series is the Met Office HadUK-Grid 1 km cell at Marlborough College, not a College thermometer. The 1993/94 join is clean against HadCET, and flowering dates independently confirm spring warming of about 1–2 °C.
+
+1. **What is added from 1994.** From **1994 to 2025** (32 years) the series is **Met Office HadUK-Grid v1.3.2, the 1 km grid cell containing Marlborough College**, not a modern station at the College. The College station (MIDAS 00891) has no complete year after 1993. The grid values get a small fixed offset from the 1961–1993 overlap: Tmax +0.03 °C, Tmin −0.006 °C, rainfall ×1.0051. The same join is used for the mean, maximum, minimum and rainfall series.
 2. **Same measuring device? No, and it cannot be, because there is no longer a College instrument.** The old record is the College's own thermometers: an open **Glaisher stand** in the Victorian years, later a **Stevenson screen**, read as liquid-in-glass maximum and minimum thermometers. The modern values are a spatial interpolation of whatever stations surrounded Marlborough after 1993. Those are a mixture of manual liquid-in-glass and automatic platinum-resistance (PRT) stations, all in Stevenson-type screens. HadUK-Grid does not say which stations feed one cell in one year, so the modern instrument mix cannot be pinned down year by year from the repo.
 3. **Adjusted? Only slightly, and not homogenised.** The Met Office says of HadUK-Grid: "No attempt was made to homogenise the input data." So the modern part is quality-controlled and gridded, but **not homogenised**. The repo's own adjustment is the tiny offset above, about **+0.013 °C** on the annual mean. It is not a reanalysis (not ERA5 or Open-Meteo). The old data is not entirely unadjusted either: the Victorian means are Preston's "adopted mean", already reduced from the Glaisher stand, and 1884–85 is reduced by 0.369 °C.
 4. **Splice artefact at 1993/94? None detectable.** Across the join, Marlborough minus HadCET changes by −0.04 °C (10 complete years either side) and −0.02 °C (15 years), neither significant. The diurnal range changes by −0.06 °C. The real non-climatic steps are **inside the College record**: about +0.15 to +0.20 °C from 1984 (site or instrument change), and a Tmax jump of about +0.3 °C in 1990–93, which the repo flags and does not adjust. Because the offsets applied from 1994 were averaged over 1961–1993, the modern part sits about 0.05–0.08 °C above the pre-1984 College level. That is small next to the roughly 1.4 °C of warming since the 1860s.
 5. **Flowering dates.** They independently confirm a large spring warming, of the order of 1–2 °C, and give no sign that the modern data exaggerates it. The JNCC UK Spring Index (11.4 days earlier, 1998–2025 against 1891–1947) implies about 1.3–2.5 °C of March–April warming; the Marlborough series shows +1.36 °C. Marlborough's own hawthorn and horse-chestnut (iNaturalist, 2016–2026) are 14–17 days earlier than in 1865–1908, implying about 1.4–1.7 °C against about 1.8 °C observed. Fitter & Fitter (2002) is consistent but loose. Büntgen et al. (2022)'s headline "a month earlier" (26 days) is inflated by a change in which species were recorded, so it should not be turned into a temperature.
+
+![1994–2025 HadUK-Grid splice and flowering-date audit](charts/fig11_splice_and_phenology_audit.png)
 
 ## 1. What is in the repository
 
@@ -30,7 +28,7 @@ The three-panel chart is [charts/fig11_splice_and_phenology_audit.png](charts/fi
 
 ## 2. Measuring devices and stations
 
-| | Old College record | Modern bolted-on data (1994–2025) |
+| | Old College record | Modern HadUK-Grid data (1994–2025) |
 | :--- | :--- | :--- |
 | What is measured | One site, Marlborough College, Kennet valley floor, 129 m | 1 km grid cell at the College location, interpolated from surrounding stations |
 | Exposure | Glaisher stand (open) in the Victorian years; Stevenson screen later. The repo says that before 1921 the thermometers were not in a Stevenson screen | Stevenson-type screens at the contributing stations |
@@ -114,3 +112,9 @@ Notes:
 - The post-1993 values are gridded estimates, not readings from a College thermometer.
 
 How the series is built: [METHODS.md](METHODS.md). Column meanings: [DATA_DICTIONARY.md](DATA_DICTIONARY.md).
+
+## Notes on this audit
+
+Read-only audit, 28 December 2026, of this repository at commit `4140f7b` (2 December 2026). The historical and modern CSV files were not changed. Related repository checked: [github.com/TimDaw37/marlborough-phenology](https://github.com/TimDaw37/marlborough-phenology) (commit `2bc1f24`, 8 December 2026), which holds the historical Marlborough flowering dates 1865–1908.
+
+The three-panel chart is [charts/fig11_splice_and_phenology_audit.png](charts/fig11_splice_and_phenology_audit.png), drawn by `scripts/plot_fig11_splice_and_phenology_audit.py`. The verified diagnostics and flowering-date figures are in [data/modern_data_audit.json](data/modern_data_audit.json).

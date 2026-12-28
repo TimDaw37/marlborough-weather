@@ -107,7 +107,7 @@ def style_ax(ax):
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
     ax.grid(True, ls=":", alpha=0.45)
-    ax.tick_params(labelsize=8.5)
+    ax.tick_params(labelsize=9.2)
 
 
 def draw():
@@ -136,12 +136,12 @@ def draw():
     pos3 = ax3.get_position()
     ax3.set_position([0.27, pos3.y0, 0.97 - 0.27, pos3.height])
 
-    fig.suptitle("Marlborough weather archive: audit of the modern data bolted on from 1994",
-                 fontsize=14.5, fontweight="bold", y=0.978)
+    fig.suptitle("1994–2025 HadUK-Grid Splice & Flowering-Date Audit",
+                 fontsize=15.5, fontweight="bold", y=0.978)
     fig.text(0.08, 0.948,
              "College thermometers to 1993; Met Office HadUK-Grid 1 km cell from 1994.  "
              "Audit 28 December 2026.  HadCET is the Met Office Central England series.",
-             fontsize=8.6, color="#444444")
+             fontsize=9.2, color="#333333")
 
     # ----- panel 1 -----
     style_ax(ax1)
@@ -184,7 +184,7 @@ def draw():
         Line2D([0], [0], color=GREEN, lw=1.2, ls="--", label="Alternative: pre-1984 site datum"),
         Line2D([0], [0], color=BLACK, lw=2.0, label="11-year centred mean, spliced series"),
     ]
-    ax1.legend(handles=handles1, loc="upper left", frameon=False, fontsize=7.4, ncol=2)
+    ax1.legend(handles=handles1, loc="upper left", frameon=False, fontsize=8.0, ncol=2)
 
     # ----- panel 2 -----
     style_ax(ax2)
@@ -212,7 +212,7 @@ def draw():
         Line2D([0], [0], color=ORANGE, marker="o", lw=1.6, ms=4, label="Tmax minus HadCET Tmax"),
         Line2D([0], [0], color=BLUE, marker="o", lw=1.6, ms=4, label="Tmin minus HadCET Tmin"),
         Line2D([0], [0], color=SLATE, marker="o", lw=1.6, ms=4, label="DTR minus HadCET DTR"),
-    ], loc="lower right", frameon=False, fontsize=7.6, ncol=3)
+    ], loc="lower right", frameon=False, fontsize=8.2, ncol=3)
 
     # ----- panel 3 -----
     style_ax(ax3)
@@ -235,11 +235,11 @@ def draw():
         ax3.plot([lo, hi], [yi - bar_h / 2, yi - bar_h / 2], color="#333333", lw=1.3, zorder=4)
         ax3.plot([lo, lo], [yi - bar_h / 2 - 0.08, yi - bar_h / 2 + 0.08], color="#333333", lw=1.3, zorder=4)
         ax3.plot([hi, hi], [yi - bar_h / 2 - 0.08, yi - bar_h / 2 + 0.08], color="#333333", lw=1.3, zorder=4)
-        ax3.text(obs + 0.08, yi + bar_h / 2, f"{obs:.2f} °C", va="center", ha="left", fontsize=8, color=NAVY)
+        ax3.text(obs + 0.08, yi + bar_h / 2, f"{obs:.2f} °C", va="center", ha="left", fontsize=8.6, color=NAVY)
         implied = f"{lo:.1f}–{hi:.1f} °C"
-        ax3.text(hi + 0.08, yi - bar_h / 2, implied, va="center", ha="left", fontsize=8, color="#9a4d00")
+        ax3.text(hi + 0.08, yi - bar_h / 2, implied, va="center", ha="left", fontsize=8.6, color="#9a4d00")
     ax3.set_yticks(y)
-    ax3.set_yticklabels(labels, fontsize=8)
+    ax3.set_yticklabels(labels, fontsize=8.6)
     ax3.set_xlim(0, 6.55)
     ax3.set_ylim(-0.7, 3.7)
     ax3.set_xlabel("Spring warming (°C). Blue: observed in the Marlborough series. Orange: implied by flowering-date advance (whisker = sensitivity range)")
@@ -247,14 +247,20 @@ def draw():
     ax3.legend(handles=[
         Patch(facecolor=NAVY, label="Observed spring warming, Marlborough series (College + HadUK-Grid)"),
         Patch(facecolor="#e08a2c", label="Warming implied by flowering-date advance"),
-    ], loc="upper right", frameon=False, fontsize=7.6)
+    ], loc="upper right", frameon=False, fontsize=8.2)
     ax3.grid(True, axis="x", ls=":", alpha=0.45)
     ax3.grid(False, axis="y")
 
     out = os.path.join(CHARTS, "fig11_splice_and_phenology_audit.png")
-    fig.savefig(out, dpi=160, facecolor="white")
+    fig.savefig(out, dpi=170, facecolor="white")
     plt.close(fig)
     print("wrote", out)
+    docs_charts = os.path.join(BASE, "docs", "charts")
+    os.makedirs(docs_charts, exist_ok=True)
+    docs_out = os.path.join(docs_charts, "fig11_splice_and_phenology_audit.png")
+    with open(out, "rb") as src, open(docs_out, "wb") as dst:
+        dst.write(src.read())
+    print("wrote", docs_out)
 
 
 if __name__ == "__main__":

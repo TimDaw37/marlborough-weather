@@ -2,7 +2,7 @@
 
 Every data file in the repository, with its source, licence and columns. Years are calendar years; temperatures are °C unless a column name says `_f` (°F); rainfall is mm unless `_in` (inches). Empty cells mean "not available", never zero. How the files are made: [METHODS.md](METHODS.md). Licences: code MIT, our transcriptions and derived data CC BY 4.0, Met Office data OGL v3, Rainfall Rescue CC BY 4.0, NOAA data public (cite NOAA). See [LICENSE](LICENSE).
 
-Contents: [WANHM](#wanham-weather-reports-19541978) · [Marlborough series and trends](#the-marlborough-series-and-trends) · [Victorian records and Preston](#victorian-records-and-preston) · [MIDAS, MWR and rural neighbours](#midas-monthly-weather-reports-and-rural-neighbours) · [Reference data](#reference-data) · [Charts](#charts-and-documents) · [Modern-data audit](#modern-data-audit)
+Contents: [WANHM](#wanhm-weather-reports-1954-1978) · [Marlborough series and trends](#the-marlborough-series-and-trends) · [Victorian records and Preston](#victorian-records-and-preston) · [MIDAS, MWR and rural neighbours](#midas-monthly-weather-reports-and-rural-neighbours) · [Reference data](#reference-data) · [Charts](#charts-and-documents) · [Modern-data audit](#modern-data-audit)
 
 ## WANHM weather reports, 1954–1978
 

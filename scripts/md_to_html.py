@@ -20,7 +20,7 @@ def inline_md(text: str) -> str:
     def img_sub(m):
         alt, url = m.group(1), m.group(2)
         return stash(
-            f'<img src="{html.escape(url, quote=True)}" alt="{html.escape(alt, quote=True)}">'
+            f'<img src="{html.escape(url, quote=True)}" alt="{html.escape(alt, quote=True)}" loading="lazy">'
         )
 
     def link_sub(m):
@@ -130,7 +130,7 @@ def md_to_html(src: str, rewrite=None) -> str:
 
         def img(m):
             url, _extra = rewrite(m.group(2))
-            return put(f'<img src="{html.escape(url, quote=True)}" alt="{html.escape(m.group(1), quote=True)}">')
+            return put(f'<img src="{html.escape(url, quote=True)}" alt="{html.escape(m.group(1), quote=True)}" loading="lazy">')
 
         text = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", img, text)
 

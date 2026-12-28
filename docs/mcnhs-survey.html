@@ -6,6 +6,7 @@
 <title>Marlborough College Natural History Society survey — A Wiltshire Weather Archive</title>
 <meta name="description" content="Survey of the Marlborough College Natural History Society reports, 1865–1883, used for Victorian weather and phenology.">
 <meta name="author" content="Tim Daw, Sarsen.org">
+<link rel="canonical" href="https://timdaw37.github.io/marlborough-weather/mcnhs-survey.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%276%27%20fill%3D%27%231b4965%27%2F%3E%3Cpolyline%20points%3D%274%2C22%2010%2C18%2015%2C20%2021%2C12%2028%2C8%27%20fill%3D%27none%27%20stroke%3D%27%23f4d58d%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="A Wiltshire Weather Archive">
@@ -15,18 +16,26 @@
 <meta property="og:url" content="https://timdaw37.github.io/marlborough-weather/mcnhs-survey.html">
 <meta property="og:image" content="https://raw.githubusercontent.com/TimDaw37/marlborough-weather/main/charts/fig5_marlborough_1865_2025.png">
 <meta property="og:image:alt" content="Marlborough annual mean temperature and rainfall, 1865 to 2025">
+<meta property="og:image:width" content="2340">
+<meta property="og:image:height" content="1620">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Marlborough College Natural History Society survey — A Wiltshire Weather Archive">
+<meta name="twitter:description" content="Survey of the Marlborough College Natural History Society reports, 1865–1883, used for Victorian weather and phenology.">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/TimDaw37/marlborough-weather/main/charts/fig5_marlborough_1865_2025.png">
 <style>
   :root {
     --bg: #faf8f4;
     --surface: #ffffff;
     --ink: #1b2430;
-    --muted: #5a6577;
+    --muted: #3f4a5a;
     --border: #e2dcd2;
     --navy: #1b4965;
     --amber: #ca6702;
+    --col: 46rem;
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  html, body { overflow-x: clip; max-width: 100%; }
   body {
     margin: 0;
     background: var(--bg);
@@ -34,11 +43,19 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     line-height: 1.55;
   }
+  body.wide { --col: 72rem; }
   header.hero {
     background: linear-gradient(135deg, #16384f 0%, #1b4965 55%, #245f73 100%);
     color: #fff;
-    padding: 1.15rem 1.5rem 1.25rem;
+    padding: 1.15rem 1.25rem 1.25rem;
     border-bottom: 4px solid var(--amber);
+  }
+  header.hero .hero-inner,
+  main.doc,
+  footer .foot-inner {
+    max-width: var(--col);
+    margin-left: auto;
+    margin-right: auto;
   }
   header.hero a.back {
     color: #f4d58d;
@@ -53,15 +70,25 @@
     margin: 0.45rem 0 0;
     font-weight: 700;
     line-height: 1.25;
-    max-width: 46rem;
   }
   main.doc {
-    max-width: 46rem;
-    margin: 0 auto;
     padding: 1.4rem 1.25rem 3rem;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
-  main.doc img { max-width: 100%; height: auto; }
+  main.doc img {
+    max-width: 100%;
+    height: auto;
+    cursor: zoom-in;
+    border-radius: 8px;
+  }
+  main.doc figure.chart-fig { margin: 1rem 0 1.2rem; }
+  main.doc figure.chart-fig figcaption,
+  .zoom-hint {
+    display: block;
+    margin-top: 0.35rem;
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
   main.doc h1, main.doc h2, main.doc h3, main.doc h4 {
     font-family: Georgia, "Times New Roman", serif;
     color: var(--navy);
@@ -73,11 +100,11 @@
     border-top: 1px solid var(--border);
     padding-top: 1.15rem;
     margin-top: 1.6rem;
-    scroll-margin-top: 0.8rem;
+    scroll-margin-top: 1.1rem;
   }
   main.doc h3 { font-size: 1.12rem; margin-top: 1.2rem; }
   main.doc p, main.doc li { font-size: 1.02rem; }
-  main.doc a { color: var(--navy); overflow-wrap: anywhere; }
+  main.doc a { color: var(--navy); overflow-wrap: break-word; text-underline-offset: 0.14em; }
   main.doc blockquote {
     margin: 1rem 0;
     padding: 0.15rem 0 0.15rem 1rem;
@@ -90,7 +117,7 @@
     background: #efeae2;
     padding: 0.1em 0.3em;
     border-radius: 3px;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
   main.doc pre {
     overflow-x: auto;
@@ -102,10 +129,38 @@
   }
   main.doc pre code { background: none; padding: 0; overflow-wrap: normal; white-space: pre; }
   main.doc pre { max-width: 100%; box-sizing: border-box; }
-  .table-wrap { overflow-x: auto; margin: 1rem 0; -webkit-overflow-scrolling: touch; }
-  table.data { width: max-content; min-width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-  table.data th, table.data td { padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  .table-wrap { margin: 1rem 0; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.data { width: 100%; max-width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 0.88rem; }
+  table.data th, table.data td {
+    padding: 0.45rem 0.6rem;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: break-word;
+    word-break: normal;
+    hyphens: manual;
+  }
+  table.data td.num, table.data th.num, table.data td:first-child { white-space: nowrap; }
   table.data th { background: #f5f2ec; color: var(--navy); font-weight: 700; }
+  nav.page-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin: 0.7rem 0 0;
+  }
+  nav.page-nav a {
+    color: #f4d58d;
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.28rem 0.55rem;
+    border: 1px solid rgba(244,213,141,0.45);
+    border-radius: 999px;
+  }
+  nav.page-nav a:hover, nav.page-nav a[aria-current="page"] {
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+  }
   nav.year-jump { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0 0 1.4rem; }
   nav.year-jump a {
     display: inline-block;
@@ -119,6 +174,44 @@
     font-variant-numeric: tabular-nums;
   }
   nav.year-jump a:hover { background: #f5f2ec; }
+  nav.toc {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.85rem 1rem 0.7rem;
+    margin: 0 0 1.3rem;
+  }
+  nav.toc .toc-label {
+    margin: 0 0 0.4rem;
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 700;
+  }
+  nav.toc ul { margin: 0; padding-left: 1.15rem; }
+  nav.toc li { margin: 0.18rem 0; }
+  nav.toc a { color: var(--navy); text-decoration: none; font-weight: 600; font-size: 0.92rem; }
+  nav.toc a:hover { text-decoration: underline; }
+  .verdict {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--amber);
+    border-radius: 10px;
+    padding: 0.95rem 1.1rem;
+    margin: 0 0 1.2rem;
+    box-shadow: 0 2px 8px rgba(27,36,48,0.04);
+  }
+  .verdict p { margin: 0; }
+  .meta-block {
+    margin-top: 2rem;
+    padding: 0.9rem 1rem;
+    background: #f5f2ec;
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .meta-block p { margin: 0.35rem 0; font-size: 0.9rem; }
   footer {
     text-align: center;
     color: var(--muted);
@@ -128,6 +221,47 @@
   }
   footer a.back { color: var(--navy); font-weight: 600; text-decoration: none; }
   footer a.back:hover { text-decoration: underline; }
+  .to-top {
+    position: fixed;
+    right: 0.9rem;
+    bottom: 0.9rem;
+    z-index: 30;
+    display: none;
+    background: var(--navy);
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.45rem 0.7rem;
+    border-radius: 999px;
+    box-shadow: 0 4px 14px rgba(27,36,48,0.18);
+  }
+  .to-top.show { display: inline-block; }
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: rgba(16, 28, 40, 0.88);
+    align-items: center;
+    justify-content: center;
+    padding: 1.2rem;
+    cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: min(96vw, 1400px);
+    max-height: 92vh;
+    width: auto;
+    height: auto;
+    border-radius: 6px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+    cursor: zoom-out;
+    background: #fff;
+  }
+  @media (max-width: 700px) {
+    table.data { font-size: 0.82rem; table-layout: fixed; width: 44rem; min-width: 44rem; }
+  }
   @media (max-width: 600px) {
     header.hero { padding: 1rem 1.1rem 1.1rem; }
     main.doc { padding: 1.1rem 1.05rem 2.4rem; }
@@ -135,12 +269,16 @@
   }
 </style>
 </head>
-<body>
+<body id="top">
 <header class="hero">
+  <div class="hero-inner">
   <a class="back" href="index.html">← A Wiltshire Weather Archive</a>
   <h1>Marlborough College Natural History Society survey</h1>
+  <nav class="page-nav" aria-label="Site pages"><a href="index.html">Home</a><a href="modern-data-audit.html">Modern data audit</a><a href="methods.html">Methods</a><a href="data-dictionary.html">Data dictionary</a><a href="wanhm-summaries.html">Summaries</a><a href="report.html">Report</a></nav>
+  </div>
 </header>
 <main class="doc">
+<nav class="toc" aria-label="On this page"><p class="toc-label">On this page</p><ul><li><a href="#executive-summary">Executive Summary</a></li><li><a href="#verified-inventory-of-internet-archive-volumes-actual-vs-mislabeled">Verified Inventory of Internet Archive Volumes (Actual vs. Mislabeled)</a></li><li><a href="#variables-found-in-the-marlborough-college-instrumental-tables-1865-1883">Variables Found in the Marlborough College Instrumental Tables (1865–1883)</a></li><li><a href="#where-to-get-the-1884-1965-pre-wanhm-full-marlborough-numerical-series">Where to Get the 1884–1965 Pre-WANHM / Full Marlborough Numerical Series</a></li></ul></nav>
 <blockquote><strong>Digitization Complete (1865–1883):</strong> All 19 annual 90°-rotated meteorological summary tables (<strong>1865–1883</strong>, 228 monthly rows × 21+ variables) plus the 1865–1872 8-year General Summary and 1864–1877 multi-year rainfall cross-check tables have now been rotated upright, visually transcribed, arithmetically validated (<code>0</code> hard errors; <code>0</code> mismatches across 338 rainfall/rain-day cross-check entries), and externally validated against Met Office HadCET (monthly $r = 0.9944$, Glaisher-reduced offset <code>−0.543°C</code>) and HadEWP (monthly $r = 0.8923$). Outputs: <a href="https://github.com/TimDaw37/marlborough-weather/blob/main/data/marlborough_college_1865_1883_monthly.csv" target="_blank" rel="noopener"><code>data/marlborough_college_1865_1883_monthly.csv</code></a>, <a href="https://github.com/TimDaw37/marlborough-weather/blob/main/data/marlborough_college_1865_1883_annual.csv" target="_blank" rel="noopener"><code>data/marlborough_college_1865_1883_annual.csv</code></a>, <a href="https://github.com/TimDaw37/marlborough-weather/blob/main/data/marlborough_college_1865_1883.json" target="_blank" rel="noopener"><code>data/marlborough_college_1865_1883.json</code></a>, and <a href="https://github.com/TimDaw37/marlborough-weather/blob/main/data/marlborough_college_1865_1883_validation.json" target="_blank" rel="noopener"><code>data/marlborough_college_1865_1883_validation.json</code></a>.</blockquote>
 <h2 id="executive-summary">Executive Summary</h2>
 <p>All hard numerical measurements published in the <em>Wiltshire Archaeological and Natural History Magazine</em> (WANHM) weather reports (1954–1978) come from the <strong>Marlborough College meteorological station</strong> (continuous records from <strong>1865</strong>, sunshine from <strong>1882</strong>). At the close of his 1965 report, R. A. U. Jennings pointed readers to the <em>Report of the Marlborough College Natural History Society</em>—specifically noting a <strong>centenary summary (1865–1964)</strong> in the 1964 report.</p>
@@ -181,8 +319,48 @@
 </ol>
 </main>
 <footer>
+  <div class="foot-inner">
   <p><a class="back" href="index.html">← A Wiltshire Weather Archive</a></p>
   <p>Compiled by Tim Daw, Sarsen.org.</p>
+  </div>
 </footer>
+
+<div class="lightbox" id="lightbox" hidden>
+  <img alt="">
+</div>
+<a class="to-top" href="#top" id="toTop">Back to top</a>
+<script>
+(function () {
+  const box = document.getElementById('lightbox');
+  const pic = box.querySelector('img');
+  function openLb(img) {
+    pic.src = img.currentSrc || img.src;
+    pic.alt = img.alt || '';
+    box.hidden = false;
+    box.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLb() {
+    box.classList.remove('open');
+    box.hidden = true;
+    pic.removeAttribute('src');
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('main img').forEach(img => {
+    img.tabIndex = 0;
+    img.setAttribute('role', 'button');
+    img.setAttribute('aria-label', (img.alt ? img.alt + '. ' : '') + 'Click to enlarge');
+    img.addEventListener('click', () => openLb(img));
+    img.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(img); } });
+  });
+  box.addEventListener('click', closeLb);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+  const topBtn = document.getElementById('toTop');
+  const onScroll = () => topBtn.classList.toggle('show', window.scrollY > 600);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+
 </body>
 </html>

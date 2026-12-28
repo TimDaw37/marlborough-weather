@@ -6,6 +6,7 @@
 <title>Methods — A Wiltshire Weather Archive</title>
 <meta name="description" content="How the Marlborough weather series is built: sources, series rules, trend views and how to reproduce every file.">
 <meta name="author" content="Tim Daw, Sarsen.org">
+<link rel="canonical" href="https://timdaw37.github.io/marlborough-weather/methods.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%276%27%20fill%3D%27%231b4965%27%2F%3E%3Cpolyline%20points%3D%274%2C22%2010%2C18%2015%2C20%2021%2C12%2028%2C8%27%20fill%3D%27none%27%20stroke%3D%27%23f4d58d%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="A Wiltshire Weather Archive">
@@ -15,18 +16,26 @@
 <meta property="og:url" content="https://timdaw37.github.io/marlborough-weather/methods.html">
 <meta property="og:image" content="https://raw.githubusercontent.com/TimDaw37/marlborough-weather/main/charts/fig5_marlborough_1865_2025.png">
 <meta property="og:image:alt" content="Marlborough annual mean temperature and rainfall, 1865 to 2025">
+<meta property="og:image:width" content="2340">
+<meta property="og:image:height" content="1620">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Methods — A Wiltshire Weather Archive">
+<meta name="twitter:description" content="How the Marlborough weather series is built: sources, series rules, trend views and how to reproduce every file.">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/TimDaw37/marlborough-weather/main/charts/fig5_marlborough_1865_2025.png">
 <style>
   :root {
     --bg: #faf8f4;
     --surface: #ffffff;
     --ink: #1b2430;
-    --muted: #5a6577;
+    --muted: #3f4a5a;
     --border: #e2dcd2;
     --navy: #1b4965;
     --amber: #ca6702;
+    --col: 46rem;
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  html, body { overflow-x: clip; max-width: 100%; }
   body {
     margin: 0;
     background: var(--bg);
@@ -34,11 +43,19 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     line-height: 1.55;
   }
+  body.wide { --col: 72rem; }
   header.hero {
     background: linear-gradient(135deg, #16384f 0%, #1b4965 55%, #245f73 100%);
     color: #fff;
-    padding: 1.15rem 1.5rem 1.25rem;
+    padding: 1.15rem 1.25rem 1.25rem;
     border-bottom: 4px solid var(--amber);
+  }
+  header.hero .hero-inner,
+  main.doc,
+  footer .foot-inner {
+    max-width: var(--col);
+    margin-left: auto;
+    margin-right: auto;
   }
   header.hero a.back {
     color: #f4d58d;
@@ -53,15 +70,25 @@
     margin: 0.45rem 0 0;
     font-weight: 700;
     line-height: 1.25;
-    max-width: 46rem;
   }
   main.doc {
-    max-width: 46rem;
-    margin: 0 auto;
     padding: 1.4rem 1.25rem 3rem;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
-  main.doc img { max-width: 100%; height: auto; }
+  main.doc img {
+    max-width: 100%;
+    height: auto;
+    cursor: zoom-in;
+    border-radius: 8px;
+  }
+  main.doc figure.chart-fig { margin: 1rem 0 1.2rem; }
+  main.doc figure.chart-fig figcaption,
+  .zoom-hint {
+    display: block;
+    margin-top: 0.35rem;
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
   main.doc h1, main.doc h2, main.doc h3, main.doc h4 {
     font-family: Georgia, "Times New Roman", serif;
     color: var(--navy);
@@ -73,11 +100,11 @@
     border-top: 1px solid var(--border);
     padding-top: 1.15rem;
     margin-top: 1.6rem;
-    scroll-margin-top: 0.8rem;
+    scroll-margin-top: 1.1rem;
   }
   main.doc h3 { font-size: 1.12rem; margin-top: 1.2rem; }
   main.doc p, main.doc li { font-size: 1.02rem; }
-  main.doc a { color: var(--navy); overflow-wrap: anywhere; }
+  main.doc a { color: var(--navy); overflow-wrap: break-word; text-underline-offset: 0.14em; }
   main.doc blockquote {
     margin: 1rem 0;
     padding: 0.15rem 0 0.15rem 1rem;
@@ -90,7 +117,7 @@
     background: #efeae2;
     padding: 0.1em 0.3em;
     border-radius: 3px;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
   main.doc pre {
     overflow-x: auto;
@@ -102,10 +129,38 @@
   }
   main.doc pre code { background: none; padding: 0; overflow-wrap: normal; white-space: pre; }
   main.doc pre { max-width: 100%; box-sizing: border-box; }
-  .table-wrap { overflow-x: auto; margin: 1rem 0; -webkit-overflow-scrolling: touch; }
-  table.data { width: max-content; min-width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-  table.data th, table.data td { padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  .table-wrap { margin: 1rem 0; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.data { width: 100%; max-width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 0.88rem; }
+  table.data th, table.data td {
+    padding: 0.45rem 0.6rem;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: break-word;
+    word-break: normal;
+    hyphens: manual;
+  }
+  table.data td.num, table.data th.num, table.data td:first-child { white-space: nowrap; }
   table.data th { background: #f5f2ec; color: var(--navy); font-weight: 700; }
+  nav.page-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin: 0.7rem 0 0;
+  }
+  nav.page-nav a {
+    color: #f4d58d;
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.28rem 0.55rem;
+    border: 1px solid rgba(244,213,141,0.45);
+    border-radius: 999px;
+  }
+  nav.page-nav a:hover, nav.page-nav a[aria-current="page"] {
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+  }
   nav.year-jump { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0 0 1.4rem; }
   nav.year-jump a {
     display: inline-block;
@@ -119,6 +174,44 @@
     font-variant-numeric: tabular-nums;
   }
   nav.year-jump a:hover { background: #f5f2ec; }
+  nav.toc {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.85rem 1rem 0.7rem;
+    margin: 0 0 1.3rem;
+  }
+  nav.toc .toc-label {
+    margin: 0 0 0.4rem;
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 700;
+  }
+  nav.toc ul { margin: 0; padding-left: 1.15rem; }
+  nav.toc li { margin: 0.18rem 0; }
+  nav.toc a { color: var(--navy); text-decoration: none; font-weight: 600; font-size: 0.92rem; }
+  nav.toc a:hover { text-decoration: underline; }
+  .verdict {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--amber);
+    border-radius: 10px;
+    padding: 0.95rem 1.1rem;
+    margin: 0 0 1.2rem;
+    box-shadow: 0 2px 8px rgba(27,36,48,0.04);
+  }
+  .verdict p { margin: 0; }
+  .meta-block {
+    margin-top: 2rem;
+    padding: 0.9rem 1rem;
+    background: #f5f2ec;
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .meta-block p { margin: 0.35rem 0; font-size: 0.9rem; }
   footer {
     text-align: center;
     color: var(--muted);
@@ -128,6 +221,47 @@
   }
   footer a.back { color: var(--navy); font-weight: 600; text-decoration: none; }
   footer a.back:hover { text-decoration: underline; }
+  .to-top {
+    position: fixed;
+    right: 0.9rem;
+    bottom: 0.9rem;
+    z-index: 30;
+    display: none;
+    background: var(--navy);
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.45rem 0.7rem;
+    border-radius: 999px;
+    box-shadow: 0 4px 14px rgba(27,36,48,0.18);
+  }
+  .to-top.show { display: inline-block; }
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: rgba(16, 28, 40, 0.88);
+    align-items: center;
+    justify-content: center;
+    padding: 1.2rem;
+    cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: min(96vw, 1400px);
+    max-height: 92vh;
+    width: auto;
+    height: auto;
+    border-radius: 6px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+    cursor: zoom-out;
+    background: #fff;
+  }
+  @media (max-width: 700px) {
+    table.data { font-size: 0.82rem; table-layout: fixed; width: 44rem; min-width: 44rem; }
+  }
   @media (max-width: 600px) {
     header.hero { padding: 1rem 1.1rem 1.1rem; }
     main.doc { padding: 1.1rem 1.05rem 2.4rem; }
@@ -135,13 +269,17 @@
   }
 </style>
 </head>
-<body>
+<body id="top">
 <header class="hero">
+  <div class="hero-inner">
   <a class="back" href="index.html">← A Wiltshire Weather Archive</a>
   <h1>Methods</h1>
+  <nav class="page-nav" aria-label="Site pages"><a href="index.html">Home</a><a href="modern-data-audit.html">Modern data audit</a><a href="methods.html" aria-current="page">Methods</a><a href="data-dictionary.html">Data dictionary</a><a href="wanhm-summaries.html">Summaries</a><a href="report.html">Report</a></nav>
+  </div>
 </header>
 <main class="doc">
-<p>How the Marlborough series, the WANHM tables and the trend views were put together, how to rebuild them, and what cannot be rebuilt from this repository. Plain language first; the details follow. The file-by-file column guide is in <a href="data-dictionary.html">DATA_DICTIONARY.md</a>; changes over time are in <a href="changelog.html">CHANGELOG.md</a>.</p>
+<nav class="toc" aria-label="On this page"><p class="toc-label">On this page</p><ul><li><a href="#1-the-main-idea">1. The main idea</a></li><li><a href="#2-sources-and-licences">2. Sources and licences</a></li><li><a href="#3-the-college-series-1865-1993">3. The College series, 1865–1993</a></li><li><a href="#4-rainfall-rescue-first">4. Rainfall Rescue first</a></li><li><a href="#5-site-and-instrument-adjustments">5. Site and instrument adjustments</a></li><li><a href="#6-joining-haduk-grid-1994-2025">6. Joining HadUK-Grid (1994–2025)</a></li><li><a href="#7-gaps">7. Gaps</a></li><li><a href="#8-wanhm-tables-and-summaries">8. WANHM tables and summaries</a></li><li><a href="#9-straight-line-trends">9. Straight-line trends</a></li><li><a href="#10-trend-views-five-ways-to-describe-the-shape">10. Trend views (five ways to describe the shape)</a></li><li><a href="#11-other-analyses">11. Other analyses</a></li><li><a href="#12-rebuilding">12. Rebuilding</a></li><li><a href="#13-what-cannot-be-rebuilt-from-the-repository">13. What cannot be rebuilt from the repository</a></li><li><a href="#14-thanks-and-attribution">14. Thanks and attribution</a></li></ul></nav>
+<p>How the Marlborough series, the WANHM tables and the trend views were put together, how to rebuild them, and what cannot be rebuilt from this repository. Plain language first; the details follow. The file-by-file column guide is in <a href="data-dictionary.html">Data dictionary</a>; changes over time are in <a href="changelog.html">Changelog</a>.</p>
 <h2 id="1-the-main-idea">1. The main idea</h2>
 <p>The series is assembled from several archives, listed in the README and on the interactive page: the Marlborough College observations (Met Office MIDAS Open at CEDA), the Met Office <em>Monthly Weather Report</em>, the Met Office Ten Year Rainfall Sheets via <em>Rainfall Rescue</em>, Met Office HadUK-Grid, neighbouring rural stations and RAF Lyneham, Central England Temperature, and the Victorian <em>Report of the Marlborough College Natural History Society</em>. The key source, and the one not previously brought together, is the set of 25 annual weather reports printed in the <em>Wiltshire Archaeological and Natural History Magazine</em> (WANHM) for 1954–1978, written for the Wiltshire Archaeological and Natural History Society (WANHS) by R. A. U. Jennings (1954–65) and T. E. Rogers (1966–78). They are anchored to the Marlborough College weather station.</p>
 <p>Principles: read from the scans or the original source; keep the source of every year in the data; leave gaps empty rather than filling them; say what is not known; keep copyrighted text out of the public files.</p>
@@ -175,7 +313,7 @@
 <h2 id="6-joining-haduk-grid-1994-2025">6. Joining HadUK-Grid (1994–2025)</h2>
 <p>For 1961–1993 the College and the HadUK-Grid 1 km cell containing it agree closely (monthly r = 0.999 for maximum and 0.996 for minimum temperature, 384 months). Offsets over that overlap are applied from 1994: Tmax +0.03 °C, Tmin −0.006 °C, rainfall ×1.0051. These are in <code>data/haduk_college_overlap_stats.json</code>. Caution: HadUK-Grid used the College&#x27;s own observations until it closed, so the agreement is expected and not independent; after 1993 the grid relies on surrounding stations. Using the 1961–1983 offsets instead would lower 1994–2025 by about 0.03 °C.</p>
 <p>Built by <code>scripts/build_modern_extension_and_trends.py</code>. Labelled in the data as &quot;Met Office HadUK-Grid, adjusted to Marlborough College&quot;.</p>
-<p>The 28 December 2026 audit of this join is in <a href="modern-data-audit.html">MODERN_DATA_AUDIT.md</a>. From 1994 the values are the HadUK-Grid 1 km cell, not readings from a College thermometer. The modern part is quality-controlled and gridded, not homogenised; the annual-mean offset is about +0.013 °C. Against HadCET the 1993/94 join changes Marlborough minus CET by −0.04 °C over 10 complete years either side and −0.02 °C over 15 years. The 1984 step and the 1990–93 Tmax step sit inside the College record. Chart: <code>scripts/plot_fig11_splice_and_phenology_audit.py</code> writes <code>charts/fig11_splice_and_phenology_audit.png</code>.</p>
+<p>The 28 December 2026 audit of this join is in <a href="modern-data-audit.html">Modern data audit</a>. From 1994 the values are the HadUK-Grid 1 km cell, not readings from a College thermometer. The modern part is quality-controlled and gridded, not homogenised; the annual-mean offset is about +0.013 °C. Against HadCET the 1993/94 join changes Marlborough minus CET by −0.04 °C over 10 complete years either side and −0.02 °C over 15 years. The 1984 step and the 1990–93 Tmax step sit inside the College record. Chart: <code>scripts/plot_fig11_splice_and_phenology_audit.py</code> writes <code>charts/fig11_splice_and_phenology_audit.png</code>.</p>
 <h2 id="7-gaps">7. Gaps</h2>
 <p>Years without a complete record are blank, not filled: temperature 1870, 1886–88, 1891, 1894–1904, 1924, 1945, 1951, 1962–64 and 1989 (23 years; 138 of 161 present); rainfall 1962–64 and 1989 (157 of 161 present).</p>
 <h2 id="8-wanhm-tables-and-summaries">8. WANHM tables and summaries</h2>
@@ -210,10 +348,10 @@
 <ul>
 <li><strong>Rural neighbours.</strong> <code>scripts/analyze_rural_neighbours.py</code> and <code>scripts/compare_midas_rural_neighbours.py</code>: a station-and-year fixed-effects composite of six non-airfield MIDAS stations within 40 km, and pairwise SNHT changepoint tests (College minus reference).</li>
 <li><strong>RAF Lyneham.</strong> <code>scripts/build_lyneham_reference.py</code> downloads GHCN-Daily, builds the monthly series and the College-vs-Lyneham calibration (<code>data/lyneham_calibration_results.json</code>).</li>
-<li><strong>MIDAS defects.</strong> <code>scripts/audit_midas_rain_forensic.py</code> compares MIDAS monthly rainfall with the Ten-Year Sheets (514 months, 1889–1960), which found the three defects reported in <a href="ceda-bug-report.html">CEDA_MIDAS_00891_Marlborough_Bug_Report.md</a>.</li>
+<li><strong>MIDAS defects.</strong> <code>scripts/audit_midas_rain_forensic.py</code> compares MIDAS monthly rainfall with the Ten-Year Sheets (514 months, 1889–1960), which found the three defects reported in <a href="ceda-bug-report.html">CEDA MIDAS bug report</a>.</li>
 <li><strong>Days and nights (maximum and minimum).</strong> <code>scripts/build_maxmin_series.py</code> builds <code>data/marlborough_maxmin_annual_1865_2025.csv</code> and <code>data/marlborough_maxmin_summary.json</code>, and the chart on the page (<code>charts/fig10_marlborough_max_min.png</code>). Three series sit side by side. (1) The College series: mean daily maximum and minimum from the Victorian tables (1865–1883), the Monthly Weather Reports (1884–85, 1905–20) and MIDAS 00891 (1875, 1889–93 except 1891, and 1921–1993, 72 complete years in all); from 1994 it is the HadUK-Grid cell plus the College-minus-HadUK offset of the 1961–1993 overlap (Tmax +0.03 °C, Tmin −0.006 °C), exactly as for the mean-temperature series in section 6. Years without a complete record are left blank. (2) The HadUK-Grid 1 km cell at the College for every year 1884–2025, with no gaps: monthly <code>tasmax</code> and <code>tasmin</code> fetched by <code>scripts/download_haduk_maxmin_early.py</code> for 1884–1960 (the repository already held 1961–2025) and averaged over 12 months. The service answers without a token, and a CEDA token sent as a Bearer header made it return an error, so the download is anonymous. Re-fetching three overlap years gave the same values as the repository file to within 0.0005 °C. (3) Met Office HadCET maximum and minimum, 1878–2025, as a national check; it describes central England, not Marlborough. <strong>The 1984 site move.</strong> After 1984 the College readings sit higher against the grid cell than before: by +0.112 °C (standard error 0.028) for the maximum and +0.061 °C (0.035) for the minimum, taking the 1984–93 mean difference minus the 1961–83 mean difference. The College columns without a suffix are as measured, like the mean series. The <code>*_pre1984_site</code> columns remove that step (1984–93 readings minus the step; from 1994 the grid cell plus the 1961–83 offset), so they continue the old site; the page has a tick-box to show them. Trends are straight lines with the same lag-1 interval as section 9; the day-minus-night gap is analysed directly, so its trend is the maximum trend minus the minimum trend. <strong>Limits.</strong> HadUK-Grid used the College readings until the station closed, so agreement before 1994 is a consistency check, not an independent test. Before 1921 the thermometers were not in a Stevenson screen and the maximum and minimum are not adjusted for exposure; College minus grid is within 0.15 °C in both the 1884–85 and 1905–20 samples, but the 1884–85 sample is only two years. In the College&#x27;s own record the mean minimum rose from 4.51 to 4.88 °C between 1921–50 and 1984–93 while the mean maximum fell from 13.63 to 13.46 °C; the grid cell and HadCET show both rising overall, with days warming faster than nights since the 1960s, so the night-led pattern is a feature of the early record, not of recent warming.</li>
 <li><strong>Preston phenology.</strong> In <em>MCNHS Report No. 18</em> (Christmas 1873, pp. 96–166) Rev. T. A. Preston published tables for 124 species, one table each. For each species he recorded the first flowering date in each of the nine years 1865–1873, with the mean temperature, mean daily rainfall and number of rainy days in the six weeks before flowering, and he printed nine-year averages of those figures (p. 96 and the tables from p. 105). He wrote that each table involved more than 150,000 figures and the 124 tables nearly twenty million (p. 96). Duration of flowering was recorded for five years only (p. 96). We transcribed 14 species. <code>scripts/analyze_preston_phenology.py</code> sets those first-flowering dates against the College temperature of the preceding months; the ten-species spring index gives about −7 days per +1 °C (r = −0.83) against the January–March mean.</li>
-<li><strong>Flowering dates as a check on the modern warming.</strong> The same audit compares published and local flowering advances with the spliced Marlborough spring temperatures. JNCC UK Spring Index: 11.4 days earlier, 1998–2025 against 1891–1947, implying 1.3–2.5 °C against +1.36 °C observed for March–April. Fitter &amp; Fitter (2002), Chinnor: 4.5 days earlier, implying 0.6–1.1 °C against +1.18 °C for January–April. Marlborough hawthorn and horse-chestnut, 2016–2026 against 1865–1908: 14–17 days earlier, implying 1.4–1.7 °C against about 1.8 °C observed. Büntgen et al. (2022)&#x27;s 26-day headline is inflated by a change in recorded species (17 days for the 25 species recorded continuously) and is not used as a thermometer. Figures: <a href="modern-data-audit.html">MODERN_DATA_AUDIT.md</a> and <code>data/modern_data_audit.json</code>.</li>
+<li><strong>Flowering dates as a check on the modern warming.</strong> The same audit compares published and local flowering advances with the spliced Marlborough spring temperatures. JNCC UK Spring Index: 11.4 days earlier, 1998–2025 against 1891–1947, implying 1.3–2.5 °C against +1.36 °C observed for March–April. Fitter &amp; Fitter (2002), Chinnor: 4.5 days earlier, implying 0.6–1.1 °C against +1.18 °C for January–April. Marlborough hawthorn and horse-chestnut, 2016–2026 against 1865–1908: 14–17 days earlier, implying 1.4–1.7 °C against about 1.8 °C observed. Büntgen et al. (2022)&#x27;s 26-day headline is inflated by a change in recorded species (17 days for the 25 species recorded continuously) and is not used as a thermometer. Figures: <a href="modern-data-audit.html">Modern data audit</a> and <code>data/modern_data_audit.json</code>.</li>
 </ul>
 <h2 id="12-rebuilding">12. Rebuilding</h2>
 <pre><code>pip install -r requirements.txt
@@ -250,8 +388,48 @@ python scripts/build_interactive_web_explorer.py           # docs/index.html</co
 <p>Met Office data contain public sector information licensed under the Open Government Licence v3.0. HadUK-Grid: Hollis, D., Carlisle, E., Kendon, M., Packman, S., Doherty, A. (2026), v1.3.2.ceda, NERC EDS CEDA, doi:10.5285/789b3065d74a4c948ab05d33556c86d0. Rainfall Rescue: Hawkins et al. (2022). CO2: NOAA GML (Mauna Loa) and MacFarling Meure et al. (2006), <em>Geophys. Res. Lett.</em> 33, L14810 (Law Dome), via NOAA NCEI. RAF Lyneham: NOAA NCEI GHCN-Daily. WANHM and MCNHS scans: Internet Archive and the Biodiversity Heritage Library. Thanks to Eric Gilbert, https://www.windrushweather.co.uk/.</p>
 </main>
 <footer>
+  <div class="foot-inner">
   <p><a class="back" href="index.html">← A Wiltshire Weather Archive</a></p>
   <p>Compiled by Tim Daw, Sarsen.org.</p>
+  </div>
 </footer>
+
+<div class="lightbox" id="lightbox" hidden>
+  <img alt="">
+</div>
+<a class="to-top" href="#top" id="toTop">Back to top</a>
+<script>
+(function () {
+  const box = document.getElementById('lightbox');
+  const pic = box.querySelector('img');
+  function openLb(img) {
+    pic.src = img.currentSrc || img.src;
+    pic.alt = img.alt || '';
+    box.hidden = false;
+    box.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLb() {
+    box.classList.remove('open');
+    box.hidden = true;
+    pic.removeAttribute('src');
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('main img').forEach(img => {
+    img.tabIndex = 0;
+    img.setAttribute('role', 'button');
+    img.setAttribute('aria-label', (img.alt ? img.alt + '. ' : '') + 'Click to enlarge');
+    img.addEventListener('click', () => openLb(img));
+    img.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(img); } });
+  });
+  box.addEventListener('click', closeLb);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+  const topBtn = document.getElementById('toTop');
+  const onScroll = () => topBtn.classList.toggle('show', window.scrollY > 600);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+
 </body>
 </html>

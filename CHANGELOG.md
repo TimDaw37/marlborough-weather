@@ -2,6 +2,22 @@
 
 Changes to the archive, newest first.
 
+## Site layout polish for desktop and phones (28 December 2026)
+
+### Changed
+
+- **Main page:** shorter hero, headline findings nearer the top, sticky section navigation, back-to-top, compact mobile chart controls, and a click-to-enlarge view of the Figure 11 chart.
+- **Reading pages:** headers aligned with the centred text column, wrapping tables, a contents list on long pages, and the same chart lightbox.
+- **Modern-data audit page:** the short answer comes first; commit hashes and file paths sit at the end.
+- **Figure 11** is titled “1994–2025 HadUK-Grid Splice & Flowering-Date Audit”.
+- **Phone charts:** the temperature and rainfall charts now fit a narrow screen, so 1940–2025 is visible without scrolling sideways.
+- **File list:** the repository listing is collapsed by default, housekeeping files are omitted, and file links have larger tap targets.
+- **Subpages:** tables wrap, the data-dictionary WANHM contents link is corrected, pages share a compact site nav, chart images load lazily, and link previews include canonical URLs and image size.
+
+### Unchanged
+
+- The historical and modern CSV series.
+
 ## Audit of the 1994–2025 HadUK-Grid splice, and the flowering-date check (28 December 2026)
 
 ### Added

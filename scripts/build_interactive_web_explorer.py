@@ -106,6 +106,10 @@ import shutil
 os.makedirs(os.path.join(BASE, 'docs', 'data'), exist_ok=True)
 for _fn in ('preston_phenology_124_observations.csv', 'preston_phenology_124_species.csv', 'preston_phenology_124_flags.csv', 'preston_phenology_124.xlsx'):
     shutil.copyfile(os.path.join(DATA_DIR, _fn), os.path.join(BASE, 'docs', 'data', _fn))
+os.makedirs(os.path.join(BASE, 'docs', 'charts'), exist_ok=True)
+_fig11 = os.path.join(BASE, 'charts', 'fig11_splice_and_phenology_audit.png')
+if os.path.isfile(_fig11):
+    shutil.copyfile(_fig11, os.path.join(BASE, 'docs', 'charts', 'fig11_splice_and_phenology_audit.png'))
 
 payload = {
     'p124': p124_sp,
@@ -209,6 +213,7 @@ SITE_HTML = {
     'METHODS.md': 'methods.html',
     'DATA_DICTIONARY.md': 'data-dictionary.html',
     'CHANGELOG.md': 'changelog.html',
+    'MODERN_DATA_AUDIT.md': 'modern-data-audit.html',
     'CEDA_MIDAS_00891_Marlborough_Bug_Report.md': 'ceda-bug-report.html',
     'VERIFY_SAMPLES.md': 'verify-samples.html',
     'README.md': 'readme.html',
@@ -222,6 +227,7 @@ SITE_TITLES = {
     'METHODS.md': 'Methods',
     'DATA_DICTIONARY.md': 'Data dictionary',
     'CHANGELOG.md': 'Changelog',
+    'MODERN_DATA_AUDIT.md': 'Audit of the modern data, 1994–2025',
     'CEDA_MIDAS_00891_Marlborough_Bug_Report.md': 'CEDA MIDAS 00891 bug report',
     'VERIFY_SAMPLES.md': 'Verification samples',
     'README.md': 'About this archive',
@@ -235,6 +241,7 @@ SITE_DESC = {
     'METHODS.md': 'How the Marlborough weather series is built: sources, series rules, trend views and how to reproduce every file.',
     'DATA_DICTIONARY.md': 'Every data file in A Wiltshire Weather Archive and what its columns mean.',
     'CHANGELOG.md': 'What has changed in A Wiltshire Weather Archive, and what is deliberately left out.',
+    'MODERN_DATA_AUDIT.md': 'Audit of the 1994-2025 HadUK-Grid splice, the College instrument steps, and the flowering-date check.',
     'CEDA_MIDAS_00891_Marlborough_Bug_Report.md': 'Report of three rainfall ingestion defects in Met Office MIDAS station 00891 (Marlborough College), written for CEDA.',
     'VERIFY_SAMPLES.md': 'Spot checks of Marlborough values against the original sources.',
     'README.md': 'Overview of A Wiltshire Weather Archive: what is in it, how the series is built and how to reproduce it.',
@@ -307,6 +314,8 @@ DESC = {
     'METHODS.md': 'Methods in one place: sources, series rules, trend views, reproduction',
     'DATA_DICTIONARY.md': 'Every data file and its columns',
     'CHANGELOG.md': 'What changed and when',
+    'MODERN_DATA_AUDIT.md': 'Audit of the 1994-2025 HadUK-Grid splice and the flowering-date check',
+    'data/modern_data_audit.json': 'Verified figures from the modern-data and flowering-date audit',
     'VERIFY_SAMPLES.md': 'Spot checks of values against the original sources',
     'VERIFY_SAMPLES_auto.json': 'The same spot checks, machine-readable',
     'CEDA_MIDAS_00891_Marlborough_Bug_Report.md': 'Report of three rainfall ingestion defects in MIDAS station 00891',
@@ -322,6 +331,8 @@ DESC = {
     'docs/methods.html': 'On-site methods page',
     'docs/data-dictionary.html': 'On-site data dictionary',
     'docs/changelog.html': 'On-site changelog',
+    'docs/modern-data-audit.html': 'On-site audit of the modern data, 1994-2025',
+    'docs/charts/fig11_splice_and_phenology_audit.png': 'On-site copy of the splice and phenology audit chart',
     'docs/ceda-bug-report.html': 'On-site CEDA MIDAS 00891 bug report',
     'docs/verify-samples.html': 'On-site verification samples',
     'docs/readme.html': 'On-site README',
@@ -379,12 +390,13 @@ DESC = {
     'data/reference/lyneham_monthly_1960_2026.csv': 'Monthly Lyneham series derived from GHCN',
     'data/reference_midas_meta/rain_station-metadata.csv': 'MIDAS Open rainfall station metadata (OGL)',
     'data/reference_midas_meta/temp_station-metadata.csv': 'MIDAS Open temperature station metadata (OGL)',
-    'charts/fig5_marlborough_1865_2025.png': 'Annual temperature and rainfall, 1865\u20132025',
+    'charts/fig5_marlborough_1865_2025.png': 'Annual temperature and rainfall, 1865\u20132025: College to 1993, HadUK-Grid 1 km cell from 1994',
     'charts/fig6_preston_phenology_1865_1873.png': 'Preston flowering dates against temperature',
     'charts/fig7_rural_uhi_homogenization_1921_1996.png': 'College against the rural composite',
     'charts/fig8_marlborough_warming_rates.png': 'Warming rates for several periods',
     'charts/fig9_marlborough_trend_views.png': 'Five trend views, each compared with HadCET',
     'charts/fig10_marlborough_max_min.png': 'Days and nights: mean daily maximum and minimum, 1865\u20132025',
+    'charts/fig11_splice_and_phenology_audit.png': 'Audit chart: 1994 splice against HadCET, and flowering-date warming',
 }
 
 SCRIPT_DESC = {
@@ -407,6 +419,7 @@ SCRIPT_DESC = {
     'scripts/generate_charts.py': 'Draws figures 1 and 2 (WANHM heatmap and validation)',
     'scripts/plot_fig6_preston_phenology.py': 'Draws figure 6 (Preston phenology)',
     'scripts/plot_fig7_rural_uhi.py': 'Draws figure 7 (College against the rural composite)',
+    'scripts/plot_fig11_splice_and_phenology_audit.py': 'Draws figure 11 (1994 splice against HadCET, and flowering-date warming)',
     'scripts/validate_datasets.py': 'Consistency checks across the data files and summaries',
     'scripts/build_interactive_web_explorer.py': 'Builds this page (docs/index.html and web/)',
 }
@@ -441,7 +454,7 @@ def group_of(p):
     if p.startswith('data/reference_midas_meta/'): return 'meta'
     if p.startswith('data/reference/'): return 'ref'
     if p.startswith(('docs/', 'web/')) or p in ('requirements.txt', '.gitignore'): return 'site'
-    if n.startswith(('marlborough_master', 'marlborough_college_1865_1993', 'marlborough_trend', 'haduk_', 'lyneham_')): return 'series'
+    if n.startswith(('marlborough_master', 'marlborough_college_1865_1993', 'marlborough_trend', 'haduk_', 'lyneham_', 'modern_data_audit')): return 'series'
     if n.startswith(('marlborough_college_1865_1883', 'marlborough_college_nhs', 'preston_')): return 'vic'
     if n.startswith(('midas_', 'mwr_')): return 'midas'
     return 'other'
@@ -911,6 +924,7 @@ __SITE_META__
       <a class="btn-hero" href="wanhm-summaries.html">Read the year-by-year summaries</a>
       <a class="btn-hero alt" href="#wanham-years">Go to the page scans</a>
       <a class="btn-hero alt" href="#spring">Spring flowering, 1865–73</a>
+      <a class="btn-hero alt" href="modern-data-audit.html">Modern data audit</a>
       <a class="btn-hero alt" href="#contents">All files in this repository (__NFILES__)</a>
     </div>
   </div>
@@ -921,7 +935,7 @@ __SITE_META__
   <section id="tab-explorer" class="series">
     <div class="card" id="series">
       <h2>Marlborough annual temperature, 1865–__LAST__</h2>
-      <p class="desc">Hover a point for its source and value. Choose a period, or a trend view (the default is the smooth curve and 30-year mean).</p>
+      <p class="desc">Hover a point for its source and value. Choose a period, or a trend view (the default is the smooth curve and 30-year mean). Years from 1994 are the Met Office HadUK-Grid 1 km cell at the College, adjusted by a small offset, not readings from a College thermometer. The College record has a site step from 1984 and a maximum-temperature step in 1990–93. See the <a href="modern-data-audit.html">modern data audit</a>.</p>
       <div class="controls">
         <button class="pill active" data-range="1865,__LAST__">All years (1865–__LAST__)</button>
         <button class="pill" data-range="1865,1885">Preston Victorian (1865–1885)</button>
@@ -970,7 +984,7 @@ __KPI_HTML__
     </div>
     <div class="card">
       <h2>Annual rainfall (__NR__ / __NYRS__ years, College-equivalent mm)</h2>
-      <p class="desc">Combines visually digitized MCNHS tables (1865–83), MWR (1884–85), Met Office Ten-Year Sheets via Rainfall Rescue (1886–1924), bug-corrected CEDA MIDAS, and WANHM (1967/68/78), then Met Office HadUK-Grid adjusted to Marlborough College (1994–__LAST__).</p>
+      <p class="desc">Combines visually digitized MCNHS tables (1865–83), MWR (1884–85), Met Office Ten-Year Sheets via Rainfall Rescue (1886–1924), bug-corrected CEDA MIDAS, and WANHM (1967/68/78), then the Met Office HadUK-Grid 1 km cell adjusted to Marlborough College (1994–__LAST__), not a College rain gauge.</p>
       <div class="chart-frame"><svg id="svgRain" class="chart" viewBox="0 0 1120 270" role="img" aria-label="Marlborough annual rainfall, 1865 to __LAST__"></svg></div>
     </div>
     <div class="card" id="spring">
@@ -990,6 +1004,11 @@ __KPI_HTML__
         <a class="btn-dl alt" href="data/preston_phenology_124.xlsx" download>Download the full data (.xlsx)</a>
         <a class="btn-dl alt" href="data/preston_phenology_124_observations.csv" download>Every year (.csv)</a>
       </div>
+    </div>
+    <div class="card" id="modern-audit">
+      <h2>The modern data, 1994–__LAST__: HadUK-Grid, not a College thermometer</h2>
+      <p class="desc">From 1994 the series is the Met Office HadUK-Grid 1 km cell containing Marlborough College, not a modern station at the College. The College station has no complete year after 1993. The modern values are quality-controlled and gridded, not homogenised; the only adjustment is a small offset from the 1961–1993 overlap, about +0.013 °C on the annual mean. Against HadCET the 1993/94 join is clean: Marlborough minus CET changes by −0.04 °C over 10 complete years either side and −0.02 °C over 15 years. The known non-climatic steps sit inside the College record: about +0.15 to +0.20 °C from 1984, and a Tmax jump of about +0.3 °C in 1990–93. Flowering dates independently confirm spring warming of the order of 1–2 °C: the JNCC UK Spring Index implies 1.3–2.5 °C against +1.36 °C observed for March–April, and Marlborough hawthorn and horse-chestnut imply 1.4–1.7 °C. Full note: <a href="modern-data-audit.html">audit of the modern data</a>.</p>
+      <p class="desc"><img src="charts/fig11_splice_and_phenology_audit.png" alt="Three-panel audit chart: annual mean temperature across the 1993/94 splice, Tmax Tmin and daily range against HadCET, and flowering-date implied versus observed spring warming" style="max-width:100%;height:auto;border:1px solid var(--border);border-radius:8px"></p>
     </div>
   </section>
 
@@ -1127,7 +1146,7 @@ __KPI_HTML__
 <div class="tooltip" id="tip"></div>
 
 <footer>
-  <div class="wrap">Compiled from <em>The Wiltshire Archaeological and Natural History Magazine</em> (1954–1978), <em>Marlborough College Natural History Society Reports</em> (1865–1883), Met Office <em>Monthly Weather Reports</em> (1884–1885, 1905–1920), Met Office Ten-Year Sheets / <em>Rainfall Rescue</em>, and Met Office CEDA MIDAS Open (<code>00891_marlborough</code>). Year-by-year summaries of the WANHM weather reports, with links to the page scans (see also the <a href="#contents">list of every file</a>): <a href="wanhm-summaries.html">WANHM year-by-year summaries</a>. Also on this site: <a href="methods.html">methods</a>, <a href="data-dictionary.html">data dictionary</a> and <a href="changelog.html">changelog</a>. The 1984–1996 overlap between Marlborough College (MIDAS 00891) and Eric Gilbert's Windrush Weather station agrees closely (monthly temperature r ≈ 0.997, rainfall r ≈ 0.975) and was used only as an independent check. Thanks to Eric Gilbert, https://www.windrushweather.co.uk/. Compiled by Tim Daw, Sarsen.org.
+  <div class="wrap">Compiled from <em>The Wiltshire Archaeological and Natural History Magazine</em> (1954–1978), <em>Marlborough College Natural History Society Reports</em> (1865–1883), Met Office <em>Monthly Weather Reports</em> (1884–1885, 1905–1920), Met Office Ten-Year Sheets / <em>Rainfall Rescue</em>, and Met Office CEDA MIDAS Open (<code>00891_marlborough</code>). Year-by-year summaries of the WANHM weather reports, with links to the page scans (see also the <a href="#contents">list of every file</a>): <a href="wanhm-summaries.html">WANHM year-by-year summaries</a>. Also on this site: <a href="methods.html">methods</a>, <a href="data-dictionary.html">data dictionary</a>, <a href="modern-data-audit.html">modern data audit</a> and <a href="changelog.html">changelog</a>. The 1984–1996 overlap between Marlborough College (MIDAS 00891) and Eric Gilbert's Windrush Weather station agrees closely (monthly temperature r ≈ 0.997, rainfall r ≈ 0.975) and was used only as an independent check. Thanks to Eric Gilbert, https://www.windrushweather.co.uk/. Compiled by Tim Daw, Sarsen.org.
   </div>
 </footer>
 
@@ -1219,7 +1238,7 @@ function renderLegend(view, showHC, showWmo, cmp) {
   let h = dot('#1b4965', '1865\u201383 Victorian College records (MCNHS)')
     + dot('#7b2cbf', '1884\u201385 &amp; 1905\u201320 Met Office Monthly Weather Report')
     + dot('#0a9396', '1889\u201393 &amp; 1921\u201393 College record (MIDAS at CEDA)')
-    + dot('#d1495b', '1994\u2013__LAST__ Met Office HadUK-Grid, adjusted to Marlborough College');
+    + dot('#d1495b', '1994\u2013__LAST__ Met Office HadUK-Grid 1 km cell, adjusted to Marlborough College');
   if (showHC) h += ln('#b0b8c1', 'HadCET (central England), shifted to match Marlborough', 'solid', 3);
   if (showWmo) h += ln('#16384f', 'Trailing 30-year normal (WMO)', 'solid', 4);
   if (view === 'smooth') h += ln(COL_LOESS, 'Smooth curve (LOESS)', 'solid', 3) + ln(COL_RUN30, 'Centred 30-year running mean', 'dotted', 3);
@@ -1280,7 +1299,7 @@ function renderTvNotes(view) {
     const byk = Object.entries(ST.by_k).map(([k, v]) => `${k} break${k === '1' ? '' : 's'}: ${v.breakpoints.join(', ') || 'none'} (BIC ${v.bic})`).join('; ');
     t = `<p><strong>c. Step changes (\u201cpunctuated\u201d view).</strong> Flat segments with sudden jumps, at breakpoints found by a least-squares search of every possible set of breaks (each segment at least ${ST.min_segment} observed years; the number of breaks chosen by BIC). It picks ${ST.k}: ${bp}. Segment means (\u00b1 standard error): ${seg}. R\u00b2 ${ST.r2}. Shaded bands are 90% bootstrap ranges for each breakpoint year.</p>
          <p>HadCET at the same years picks ${SC.breakpoints.map(b => b.first_year_of_new_segment).join(' and ')}; with a minimum of 20 years, Marlborough picks ${ST.min20.breakpoints.join(' and ') || 'none'}.</p>
-         <p class="lim"><strong>Limits.</strong> The choice of the number of breaks is not clear-cut: ${byk}. A difference of a few BIC units is not decisive, and year-to-year persistence makes extra breaks look better than they are. The 1920 break is poorly located. The raw College series also has a station step near 1990 that the MIDAS audit tab flags (RAF Lyneham did not show it), and HadCET\u2019s matching jump comes a few years later (1994\u20131997), so the 1990 date is not purely climate. Years from 1994 are HadUK-Grid adjusted to the College.</p>`;
+         <p class="lim"><strong>Limits.</strong> The choice of the number of breaks is not clear-cut: ${byk}. A difference of a few BIC units is not decisive, and year-to-year persistence makes extra breaks look better than they are. The 1920 break is poorly located. The raw College series also has a station step near 1990 that the MIDAS audit tab flags (RAF Lyneham did not show it), and HadCET\u2019s matching jump comes a few years later (1994\u20131997), so the 1990 date is not purely climate. Years from 1994 are the HadUK-Grid 1 km cell adjusted to the College, not a College thermometer.</p>`;
   } else if (view === 'hinge') {
     t = `<p><strong>d. Hinge (piecewise-linear).</strong> Two straight lines joined at one year, the year chosen by least squares (each side at least ${ST.min_segment} years): <strong>${H.year}</strong> (90% bootstrap range ${H.year_range90[0]}\u2013${H.year_range90[1]}). Before it the slope is ${sg2(H.slope_before_per_decade)} \u00b0C per decade (range ${sg2(H.slope_before_range90[0])} to ${sg2(H.slope_before_range90[1])}); after it ${sg2(H.slope_after_per_decade)} (range ${sg2(H.slope_after_range90[0])} to ${sg2(H.slope_after_range90[1])}). R\u00b2 ${H.r2}. HadCET: hinge at ${Hc.year}, ${sg2(Hc.slope_before_per_decade)} then ${sg2(Hc.slope_after_per_decade)}.</p>
          <p class="lim"><strong>Limits.</strong> It assumes exactly one bend, and the bend is a modelling choice: a smooth acceleration would also fit. The bend year is only known to within about \u00b115 years. The College station step near 1990 is part of this record too.</p>`;

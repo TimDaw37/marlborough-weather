@@ -2,6 +2,18 @@
 
 Changes to the archive, newest first.
 
+## Audit of the 1994–2025 HadUK-Grid splice, and the flowering-date check (28 December 2026)
+
+### Added
+
+- **Modern-data audit** ([MODERN_DATA_AUDIT.md](MODERN_DATA_AUDIT.md)): what the 1994–2025 values are (HadUK-Grid 1 km cell, not a College thermometer), how they differ from the College instruments, the small unhomogenised offset, splice tests against HadCET, the internal College steps in 1984 and 1990–93, and flowering-date checks (JNCC UK Spring Index, Fitter & Fitter 2002, Büntgen et al. 2022 with the species-mix caveat, and Marlborough hawthorn and horse-chestnut). Verified figures: `data/modern_data_audit.json`.
+- **Chart** `charts/fig11_splice_and_phenology_audit.png`, drawn by `scripts/plot_fig11_splice_and_phenology_audit.py`: annual means across the 1993/94 splice, Tmax/Tmin/DTR against HadCET, and flowering-date implied versus observed spring warming.
+- **README and the site** now say plainly that 1994–2025 is the 1 km grid cell, and they point to the 1984 and 1990–93 College steps.
+
+### Unchanged
+
+- The historical and modern CSV series. The audit is documentation and a chart; it does not rewrite the master files.
+
 ## Wording: tables for 124 species, one table each (2 December 2026)
 
 The main page and the Preston tab now say that he published tables for 124 species, one table each, rather than "124 species tables". The note that he wrote that each table involved more than 150,000 figures and the 124 tables nearly twenty million (p. 96) is unchanged.

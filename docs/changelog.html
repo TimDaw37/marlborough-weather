@@ -103,7 +103,7 @@
   main.doc pre code { background: none; padding: 0; overflow-wrap: normal; white-space: pre; }
   main.doc pre { max-width: 100%; box-sizing: border-box; }
   .table-wrap { overflow-x: auto; margin: 1rem 0; -webkit-overflow-scrolling: touch; }
-  table.data { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  table.data { width: max-content; min-width: 100%; border-collapse: collapse; font-size: 0.88rem; }
   table.data th, table.data td { padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
   table.data th { background: #f5f2ec; color: var(--navy); font-weight: 700; }
   nav.year-jump { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0 0 1.4rem; }
@@ -142,6 +142,17 @@
 </header>
 <main class="doc">
 <p>Changes to the archive, newest first.</p>
+<h2 id="audit-of-the-1994-2025-haduk-grid-splice-and-the-flowering-date-check-28-december-2026">Audit of the 1994–2025 HadUK-Grid splice, and the flowering-date check (28 December 2026)</h2>
+<h3 id="added">Added</h3>
+<ul>
+<li><strong>Modern-data audit</strong> (<a href="modern-data-audit.html">MODERN_DATA_AUDIT.md</a>): what the 1994–2025 values are (HadUK-Grid 1 km cell, not a College thermometer), how they differ from the College instruments, the small unhomogenised offset, splice tests against HadCET, the internal College steps in 1984 and 1990–93, and flowering-date checks (JNCC UK Spring Index, Fitter &amp; Fitter 2002, Büntgen et al. 2022 with the species-mix caveat, and Marlborough hawthorn and horse-chestnut). Verified figures: <code>data/modern_data_audit.json</code>.</li>
+<li><strong>Chart</strong> <code>charts/fig11_splice_and_phenology_audit.png</code>, drawn by <code>scripts/plot_fig11_splice_and_phenology_audit.py</code>: annual means across the 1993/94 splice, Tmax/Tmin/DTR against HadCET, and flowering-date implied versus observed spring warming.</li>
+<li><strong>README and the site</strong> now say plainly that 1994–2025 is the 1 km grid cell, and they point to the 1984 and 1990–93 College steps.</li>
+</ul>
+<h3 id="unchanged">Unchanged</h3>
+<ul>
+<li>The historical and modern CSV series. The audit is documentation and a chart; it does not rewrite the master files.</li>
+</ul>
 <h2 id="wording-tables-for-124-species-one-table-each-2-december-2026">Wording: tables for 124 species, one table each (2 December 2026)</h2>
 <p>The main page and the Preston tab now say that he published tables for 124 species, one table each, rather than &quot;124 species tables&quot;. The note that he wrote that each table involved more than 150,000 figures and the 124 tables nearly twenty million (p. 96) is unchanged.</p>
 <h2 id="preston-phenology-on-the-main-page-and-a-correction-to-what-he-published-2-december-2026-published-as-1a3b802">Preston phenology on the main page, and a correction to what he published (2 December 2026, published as 1a3b802)</h2>

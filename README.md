@@ -29,12 +29,13 @@ Each report sets the year against the average and describes it month by month, i
 - **Interactive page:** [docs/index.html](docs/index.html) (open locally in a browser) or the GitHub Pages copy at [timdaw37.github.io/marlborough-weather](https://timdaw37.github.io/marlborough-weather/). It names the archives first, then the WANHM reports as the key source not previously brought together, offers five trend views of the 160-year series, and links every file below.
 - **Research report:** [WANHM_Weather_Records_Report.md](WANHM_Weather_Records_Report.md)
 - **Methods, data dictionary and change log:** [METHODS.md](METHODS.md), [DATA_DICTIONARY.md](DATA_DICTIONARY.md), [CHANGELOG.md](CHANGELOG.md)
+- **Audit of the 1994–2025 HadUK-Grid splice, and the flowering-date check:** [MODERN_DATA_AUDIT.md](MODERN_DATA_AUDIT.md)
 - **Sample checks of the data against their sources:** [VERIFY_SAMPLES.md](VERIFY_SAMPLES.md)
 - **MIDAS data problems reported to CEDA / Met Office:** [CEDA_MIDAS_00891_Marlborough_Bug_Report.md](CEDA_MIDAS_00891_Marlborough_Bug_Report.md)
 - **Marlborough College Natural History Society survey (1865–1883):** [marlborough_college_nhs_survey.md](marlborough_college_nhs_survey.md)
 - **Licence and citation:** [LICENSE](LICENSE), [CITATION.cff](CITATION.cff)
 
-![Marlborough annual temperature and rainfall, 1865–2025](charts/fig5_marlborough_1865_2025.png)
+![Marlborough annual temperature and rainfall, 1865–2025. College observations to 1993; Met Office HadUK-Grid 1 km cell from 1994.](charts/fig5_marlborough_1865_2025.png)
 
 ## How the series is built
 
@@ -45,13 +46,17 @@ Each report sets the year against the average and describes it month by month, i
 | 1886–1960 (rainfall) | Met Office Ten-Year Sheets via *Rainfall Rescue* (Hawkins et al. 2022) |
 | 1875–1993 | Met Office MIDAS Open, station 00891 Marlborough College (three archive errors corrected, see the bug report) |
 | 1967, 1968, 1978 (rainfall) | Figures printed in WANHM where MIDAS is incomplete |
-| 1994–2025 | **Met Office HadUK-Grid, adjusted to Marlborough College**: the 1 km grid cell containing the College site |
+| 1994–2025 | **Met Office HadUK-Grid, adjusted to Marlborough College**: the 1 km grid cell containing the College site, not a College thermometer |
 
 Where Rainfall Rescue and the Monthly Weather Report differ, we use Rainfall Rescue: it transcribes the Met Office Ten Year Rainfall Sheets, compiled after the Monthly Weather Report and incorporating later corrections, and each value was keyed independently by several volunteers (Hawkins et al. 2022, Geoscience Data Journal, https://doi.org/10.1002/gdj3.107). MWR totals for 1909, 1919 and 1920 differ by up to 0.5 in.
 
 Years without a complete record (for example 1886–1904 temperature, 1962–1964 and 1989) are left empty rather than filled.
 
 **Joining HadUK-Grid to the College record.** Over 1961–1993, 384 months where both exist, the College and its HadUK-Grid cell agree very closely: monthly correlation 0.999 for maximum temperature and 0.996 for minimum; the College averages 0.03 °C warmer in maximum and 0.01 °C cooler in minimum temperature, and receives 1.005 times the grid's rainfall (24 complete years). These small offsets are applied from 1994. Applying them to 1961–1993 reproduces the College's annual mean to within 0.08 °C on average and annual rainfall to within 2 mm. One caution: HadUK-Grid was built partly from the College's own observations until the station closed, so the agreement is expected and is not a fully independent test; after 1993 the grid relies on surrounding stations. The College ran slightly warmer against the grid in 1984–1993 than in 1961–1983 (about 0.1 °C in maximum temperature), consistent with the known site change; using the earlier offsets instead would lower 1994–2025 by about 0.03 °C. Details: [data/haduk_college_overlap_stats.json](data/haduk_college_overlap_stats.json).
+
+**Audit of the modern data (28 December 2026).** From 1994 the series is the HadUK-Grid 1 km cell, not a College thermometer. The College station has no complete year after 1993. The modern values are quality-controlled and gridded, not homogenised; the only adjustment is the small offset above, about +0.013 °C on the annual mean. Against HadCET the 1993/94 join is clean: Marlborough minus CET changes by −0.04 °C over 10 complete years either side (p = 0.45) and −0.02 °C over 15 years (p = 0.63). The known non-climatic steps sit inside the College record: about +0.15 to +0.20 °C from 1984, and a Tmax jump of about +0.3 °C in 1990–93, which is flagged and not adjusted. Flowering dates independently confirm spring warming of the order of 1–2 °C. The JNCC UK Spring Index (11.4 days earlier, 1998–2025 against 1891–1947) implies 1.3–2.5 °C; the Marlborough series shows +1.36 °C for March–April. Marlborough hawthorn and horse-chestnut (2016–2026 against 1865–1908) are 14–17 days earlier, implying 1.4–1.7 °C. Büntgen et al. (2022)'s 26-day headline is inflated by a change in which species were recorded. Full note: [MODERN_DATA_AUDIT.md](MODERN_DATA_AUDIT.md).
+
+![Audit of the 1994 splice against HadCET, and flowering dates as an independent check](charts/fig11_splice_and_phenology_audit.png)
 
 ## Main findings
 
@@ -73,7 +78,7 @@ Years without a complete record (for example 1886–1904 temperature, 1962–196
 
 ![Six-station rural comparison, 1921–1996](charts/fig7_rural_uhi_homogenization_1921_1996.png)
 
-**Method in brief.** Trends are ordinary least-squares straight lines through the annual values, using only years with a complete record. The 95% range is widened for year-to-year persistence (lag-1 autocorrelation of the residuals). Temperatures are as measured at the College (MIDAS), with HadUK-Grid adjusted to that level from 1994. Using the alternative site-adjusted College series instead changes the trends by less than 0.01 °C per decade. Results: [data/marlborough_trends_summary.json](data/marlborough_trends_summary.json). The alternative trend views (smooth curve, step changes, hinge, CO2) are described in [METHODS.md](METHODS.md).
+**Method in brief.** Trends are ordinary least-squares straight lines through the annual values, using only years with a complete record. The 95% range is widened for year-to-year persistence (lag-1 autocorrelation of the residuals). Temperatures are as measured at the College (MIDAS) to 1993, then the HadUK-Grid 1 km cell adjusted to that level from 1994. The College record has a site step from 1984 and a maximum-temperature step in 1990–93. Using the alternative site-adjusted College series instead changes the trends by less than 0.01 °C per decade. Results: [data/marlborough_trends_summary.json](data/marlborough_trends_summary.json). The alternative trend views (smooth curve, step changes, hinge, CO2) are described in [METHODS.md](METHODS.md).
 
 ## Key files
 
@@ -91,7 +96,8 @@ Everything public is listed, with a one-line description of each file, in the gr
 | `data/mwr_marlborough_*.csv`, `data/midas_*.csv`, `data/midas_*.json` | Met Office *Monthly Weather Report* values; MIDAS-derived tables; rural-neighbour audit |
 | `data/reference/` | HadCET, HadUKP, RAF Lyneham, annual CO2 and the Rainfall Rescue sheets |
 | `data/reference_midas_meta/` | MIDAS Open station metadata (OGL v3) |
-| `charts/` | Figures 1, 2 and 5 to 9 |
+| `MODERN_DATA_AUDIT.md`, `data/modern_data_audit.json` | Audit of the 1994–2025 HadUK-Grid splice and the flowering-date check |
+| `charts/` | Figures 1, 2 and 5 to 11 |
 | `scripts/` | Python scripts to download, build, check and chart everything |
 | `METHODS.md`, `DATA_DICTIONARY.md`, `CHANGELOG.md` | How it was made, every column, what changed |
 
@@ -103,6 +109,7 @@ python scripts/validate_datasets.py                   # consistency checks on th
 python scripts/build_college_master_1865_1993.py --check   # rebuild the College series and compare
 python scripts/build_modern_extension_and_trends.py   # master series, trends, fig5, fig8
 python scripts/build_trend_views.py                   # trend views, fig9
+python scripts/plot_fig11_splice_and_phenology_audit.py  # splice and phenology audit chart
 python scripts/build_interactive_web_explorer.py      # docs/index.html
 python scripts/make_verify_samples.py                 # random sample checks
 ```
@@ -121,3 +128,4 @@ Raw MIDAS daily files (`data/midas_*/`) and HadUK-Grid downloads are not include
 - **MIDAS Open station metadata** (`data/reference_midas_meta/`): Met Office, OGL v3.
 - **WANHM (1954–1978) and MCNHS Reports (1865–1883)**: scans via the Biodiversity Heritage Library and Internet Archive; pre-1929 MCNHS volumes are public domain. WANHM is the work of the Wiltshire Archaeological and Natural History Society and its authors: we publish only our own summaries, numbers and short labels, with at most one short quotation per year and a link to the scan of each report.
 - **Independent check**: The 1984–1996 overlap between Marlborough College (MIDAS 00891) and Eric Gilbert's Windrush Weather station agrees closely (monthly temperature r ≈ 0.997, rainfall r ≈ 0.975) and was used only as an independent check. Thanks to Eric Gilbert, https://www.windrushweather.co.uk/.
+- **Flowering-date check**: JNCC UK Spring Index; Fitter, A. H. and Fitter, R. S. R. (2002); Büntgen, U. et al. (2022); Marlborough hawthorn and horse-chestnut from the related phenology archive, historical 1865–1908 and iNaturalist 2016–2026. Details: [MODERN_DATA_AUDIT.md](MODERN_DATA_AUDIT.md).

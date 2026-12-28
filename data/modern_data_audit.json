@@ -1,0 +1,114 @@
+{
+  "about": "Verified figures from the 28 December 2026 audit of the 1994-2025 HadUK-Grid splice and the independent flowering-date check. The annual and max/min series themselves stay in the master CSVs; this file holds the audit diagnostics and the published phenology comparisons used by charts/fig11.",
+  "audit_date": "2026-12-28",
+  "repository_commit_audited": "4140f7b",
+  "modern_source": {
+    "years": "1994-2025",
+    "n_years": 32,
+    "product": "Met Office HadUK-Grid v1.3.2, 1 km grid cell containing Marlborough College",
+    "college_station": "MIDAS 00891",
+    "college_complete_years_stop": 1993,
+    "offsets_from_1961_1993_overlap": {
+      "tmax_c": 0.03,
+      "tmin_c": -0.006,
+      "rain_ratio": 1.0051,
+      "annual_mean_c": 0.013
+    },
+    "homogenised": false,
+    "met_office_note": "No attempt was made to homogenise the input data."
+  },
+  "splice_vs_hadcet": {
+    "join_10_complete_years": {
+      "before": "1983-1993, excluding the 1989 gap (10 complete years)",
+      "after": "1994-2003",
+      "mean_c": -0.04,
+      "mean_p": 0.45,
+      "tmax_c": -0.064,
+      "tmax_p": 0.36,
+      "tmin_c": -0.001,
+      "tmin_p": 0.99,
+      "dtr_c": -0.063,
+      "dtr_p": 0.62
+    },
+    "join_15_complete_years": {
+      "before": "15 complete years before 1994",
+      "after": "15 years after 1994",
+      "mean_c": -0.02,
+      "mean_p": 0.63,
+      "tmax_c": 0.001,
+      "tmin_c": -0.031,
+      "dtr_c": 0.032
+    },
+    "internal_college_steps": {
+      "step_1984_mean_vs_cet_c": 0.20,
+      "step_1984_se_c": 0.10,
+      "tmax_1990_93_c": 0.3,
+      "modern_above_pre_1984_college_c": "0.05-0.08"
+    }
+  },
+  "period_means_marlborough_minus_hadcet_c": [
+    {"period": "1865-83", "mean": -0.54, "tmax": 0.57, "tmin": -0.42, "dtr": 0.99},
+    {"period": "1905-20", "mean": -0.49, "tmax": 0.37, "tmin": -1.35, "dtr": 1.71},
+    {"period": "1921-50", "mean": -0.49, "tmax": 0.47, "tmin": -1.44, "dtr": 1.91},
+    {"period": "1961-83", "mean": -0.52, "tmax": 0.13, "tmin": -1.17, "dtr": 1.31},
+    {"period": "1984-89", "mean": -0.38, "tmax": 0.17, "tmin": -0.94, "dtr": 1.10},
+    {"period": "1990-93", "mean": -0.25, "tmax": 0.48, "tmin": -0.99, "dtr": 1.47},
+    {"period": "1984-93", "mean": -0.33, "tmax": 0.31, "tmin": -0.96, "dtr": 1.27},
+    {"period": "1994-2025", "mean": -0.35, "tmax": 0.31, "tmin": -1.00, "dtr": 1.30},
+    {"period": "1994-2010", "mean": -0.39, "tmax": 0.26, "tmin": -1.04, "dtr": 1.30},
+    {"period": "2011-2025", "mean": -0.30, "tmax": 0.36, "tmin": -0.95, "dtr": 1.31}
+  ],
+  "phenology": [
+    {
+      "id": "jncc",
+      "label": "JNCC UK Spring Index",
+      "detail": "1998-2025 vs 1891-1947; 11.4 days earlier",
+      "flowering_change_days": 11.4,
+      "sensitivity_days_per_c": [4.5, 8.5],
+      "implied_warming_c": [1.3, 2.5],
+      "observed_spring_warming_c": 1.36,
+      "observed_window": "March-April",
+      "hadcet_c": 1.28
+    },
+    {
+      "id": "fitter",
+      "label": "Fitter & Fitter 2002, Chinnor",
+      "detail": "1991-2000 vs 1954-1990; 4.5 days earlier, 385 species",
+      "flowering_change_days": 4.5,
+      "sensitivity_days_per_c": [4, 8],
+      "implied_warming_c": [0.6, 1.1],
+      "observed_spring_warming_c": 1.18,
+      "observed_window": "January-April",
+      "hadcet_c": 1.03
+    },
+    {
+      "id": "buntgen",
+      "label": "Büntgen et al. 2022, UK",
+      "detail": "1987-2019 vs earlier; 26 days earlier (17 d for 25 continuously recorded species)",
+      "flowering_change_days_headline": 26,
+      "flowering_change_days_continuous": 17,
+      "sensitivity_days_per_c": [5, 8],
+      "implied_warming_c": [2.1, 5.2],
+      "observed_spring_warming_c": 1.21,
+      "observed_window": "January-April, 1865-1986 vs 1987-2019",
+      "hadcet_c": 1.05,
+      "caveat": "The 26-day headline is inflated by a change in which species were recorded; use as evidence of a large advance, not as a thermometer."
+    },
+    {
+      "id": "marlborough_local",
+      "label": "Marlborough hawthorn and horse-chestnut",
+      "detail": "iNaturalist 2016-2026 vs 1865-1908; 14-17 days earlier",
+      "hawthorn_days_earlier_earliest": 16.9,
+      "hawthorn_days_earlier_p10": 14.5,
+      "horse_chestnut_days_earlier_earliest": 13.7,
+      "horse_chestnut_days_earlier_p10": 11.4,
+      "hawthorn_sensitivity_days_per_c": -10.1,
+      "horse_chestnut_sensitivity_days_per_c": -8.3,
+      "implied_warming_c": [1.4, 1.7],
+      "observed_spring_warming_c": 1.83,
+      "observed_hawthorn_window_c": 1.8,
+      "observed_horse_chestnut_window_c": 1.9,
+      "observed_window": "January-April"
+    }
+  ]
+}

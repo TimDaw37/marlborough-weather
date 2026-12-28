@@ -2,7 +2,7 @@
 
 Every data file in the repository, with its source, licence and columns. Years are calendar years; temperatures are °C unless a column name says `_f` (°F); rainfall is mm unless `_in` (inches). Empty cells mean "not available", never zero. How the files are made: [METHODS.md](METHODS.md). Licences: code MIT, our transcriptions and derived data CC BY 4.0, Met Office data OGL v3, Rainfall Rescue CC BY 4.0, NOAA data public (cite NOAA). See [LICENSE](LICENSE).
 
-Contents: [WANHM](#wanham-weather-reports-19541978) · [Marlborough series and trends](#the-marlborough-series-and-trends) · [Victorian records and Preston](#victorian-records-and-preston) · [MIDAS, MWR and rural neighbours](#midas-monthly-weather-reports-and-rural-neighbours) · [Reference data](#reference-data) · [Charts](#charts-and-documents)
+Contents: [WANHM](#wanham-weather-reports-19541978) · [Marlborough series and trends](#the-marlborough-series-and-trends) · [Victorian records and Preston](#victorian-records-and-preston) · [MIDAS, MWR and rural neighbours](#midas-monthly-weather-reports-and-rural-neighbours) · [Reference data](#reference-data) · [Charts](#charts-and-documents) · [Modern-data audit](#modern-data-audit)
 
 ## WANHM weather reports, 1954–1978
 
@@ -55,8 +55,8 @@ The assembled annual series.
 | Column | Meaning |
 | :--- | :--- |
 | `year` | Calendar year |
-| `temp_source` | Where the temperature came from (Marlborough College NHS adopted mean; Met Office MWR; MIDAS 00891; or "Met Office HadUK-Grid, adjusted to Marlborough College" from 1994). Empty if there is no value |
-| `mean_temp_c_raw` | Annual mean temperature, (Tmax + Tmin) / 2 as measured at the College, or HadUK-Grid adjusted to the College level from 1994. The series used for trends |
+| `temp_source` | Where the temperature came from (Marlborough College NHS adopted mean; Met Office MWR; MIDAS 00891; or "Met Office HadUK-Grid, adjusted to Marlborough College" from 1994). From 1994 this is the HadUK-Grid 1 km cell, not a College thermometer. Empty if there is no value |
+| `mean_temp_c_raw` | Annual mean temperature, (Tmax + Tmin) / 2 as measured at the College, or HadUK-Grid adjusted to the College level from 1994. The series used for trends. The College record has a site step from 1984 and a maximum-temperature step in 1990–93 |
 | `mean_temp_c_hom_college_1984` | The same series on the College's post-1984 level (identical to `mean_temp_c_raw`) |
 | `mean_temp_c_hom_college_pre1984` | Alternative on the pre-1984 level: 0.145 °C less for 1984–1993, and 0.044 °C less from 1994 |
 | `rain_source` | Where the rainfall came from (including the bug-corrected, WANHM-printed and bridged cases) |
@@ -101,6 +101,12 @@ College vs HadUK-Grid over 1961–1993: `tmax`, `tmin`, `rain` (correlations and
 ### `data/lyneham_calibration_results.json`
 
 College against RAF Lyneham for 1966–1978 and the 1979–1983 bridge; the station and the calibration statistics.
+
+## Modern-data audit
+
+### `data/modern_data_audit.json`
+
+Verified figures from the 28 December 2026 audit ([MODERN_DATA_AUDIT.md](MODERN_DATA_AUDIT.md)): the modern source and offsets; splice tests against HadCET; Marlborough-minus-HadCET period means; and the flowering-date comparisons used by figure 11. The annual series themselves stay in the master CSVs.
 
 ## Victorian records and Preston
 
@@ -152,4 +158,4 @@ All in `data/reference/`; third-party, kept for reproducibility and cited in MET
 
 ## Charts and documents
 
-`charts/` holds the figures: fig1 (WANHM heatmap), fig2 (WANHM validation), fig5 (annual series), fig6 (Preston), fig7 (rural comparison), fig8 (warming rates), fig9 (trend views). `VERIFY_SAMPLES.md` and `VERIFY_SAMPLES_auto.json` record spot checks of values against their sources. The report, bug report and survey are in the top-level folder.
+`charts/` holds the figures: fig1 (WANHM heatmap), fig2 (WANHM validation), fig5 (annual series: College to 1993, HadUK-Grid 1 km cell from 1994), fig6 (Preston), fig7 (rural comparison), fig8 (warming rates), fig9 (trend views), fig10 (days and nights), fig11 (1994 splice against HadCET, and flowering-date warming). `VERIFY_SAMPLES.md` and `VERIFY_SAMPLES_auto.json` record spot checks of values against their sources. The report, bug report, survey and modern-data audit are in the top-level folder.

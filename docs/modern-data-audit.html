@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit of the modern data, 1994–2025 — A Wiltshire Weather Archive</title>
+<meta name="description" content="Audit of the 1994-2025 HadUK-Grid splice, the College instrument steps, and the flowering-date check.">
+<meta name="author" content="Tim Daw, Sarsen.org">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%276%27%20fill%3D%27%231b4965%27%2F%3E%3Cpolyline%20points%3D%274%2C22%2010%2C18%2015%2C20%2021%2C12%2028%2C8%27%20fill%3D%27none%27%20stroke%3D%27%23f4d58d%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="A Wiltshire Weather Archive">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Audit of the modern data, 1994–2025 — A Wiltshire Weather Archive">
+<meta property="og:description" content="Audit of the 1994-2025 HadUK-Grid splice, the College instrument steps, and the flowering-date check.">
+<meta property="og:url" content="https://timdaw37.github.io/marlborough-weather/modern-data-audit.html">
+<meta property="og:image" content="https://raw.githubusercontent.com/TimDaw37/marlborough-weather/main/charts/fig5_marlborough_1865_2025.png">
+<meta property="og:image:alt" content="Marlborough annual mean temperature and rainfall, 1865 to 2025">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    --bg: #faf8f4;
+    --surface: #ffffff;
+    --ink: #1b2430;
+    --muted: #5a6577;
+    --border: #e2dcd2;
+    --navy: #1b4965;
+    --amber: #ca6702;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.55;
+  }
+  header.hero {
+    background: linear-gradient(135deg, #16384f 0%, #1b4965 55%, #245f73 100%);
+    color: #fff;
+    padding: 1.15rem 1.5rem 1.25rem;
+    border-bottom: 4px solid var(--amber);
+  }
+  header.hero a.back {
+    color: #f4d58d;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  header.hero a.back:hover { text-decoration: underline; }
+  header.hero h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.35rem, 4.2vw, 2rem);
+    margin: 0.45rem 0 0;
+    font-weight: 700;
+    line-height: 1.25;
+    max-width: 46rem;
+  }
+  main.doc {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 1.4rem 1.25rem 3rem;
+    overflow-wrap: anywhere;
+  }
+  main.doc img { max-width: 100%; height: auto; }
+  main.doc h1, main.doc h2, main.doc h3, main.doc h4 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--navy);
+    line-height: 1.3;
+  }
+  main.doc h1 { font-size: 1.6rem; }
+  main.doc h2 {
+    font-size: 1.35rem;
+    border-top: 1px solid var(--border);
+    padding-top: 1.15rem;
+    margin-top: 1.6rem;
+    scroll-margin-top: 0.8rem;
+  }
+  main.doc h3 { font-size: 1.12rem; margin-top: 1.2rem; }
+  main.doc p, main.doc li { font-size: 1.02rem; }
+  main.doc a { color: var(--navy); overflow-wrap: anywhere; }
+  main.doc blockquote {
+    margin: 1rem 0;
+    padding: 0.15rem 0 0.15rem 1rem;
+    border-left: 4px solid var(--amber);
+    color: #333;
+    font-style: italic;
+  }
+  main.doc code {
+    font-size: 0.88em;
+    background: #efeae2;
+    padding: 0.1em 0.3em;
+    border-radius: 3px;
+    overflow-wrap: anywhere;
+  }
+  main.doc pre {
+    overflow-x: auto;
+    overflow-wrap: normal;
+    background: #efeae2;
+    padding: 0.8rem 1rem;
+    border-radius: 6px;
+    font-size: 0.82rem;
+  }
+  main.doc pre code { background: none; padding: 0; overflow-wrap: normal; white-space: pre; }
+  main.doc pre { max-width: 100%; box-sizing: border-box; }
+  .table-wrap { overflow-x: auto; margin: 1rem 0; -webkit-overflow-scrolling: touch; }
+  table.data { width: max-content; min-width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  table.data th, table.data td { padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  table.data th { background: #f5f2ec; color: var(--navy); font-weight: 700; }
+  nav.year-jump { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0 0 1.4rem; }
+  nav.year-jump a {
+    display: inline-block;
+    padding: 0.28rem 0.5rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--navy);
+    text-decoration: none;
+    font-size: 0.86rem;
+    font-variant-numeric: tabular-nums;
+  }
+  nav.year-jump a:hover { background: #f5f2ec; }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    padding: 1.4rem 1rem 2.2rem;
+    border-top: 1px solid var(--border);
+  }
+  footer a.back { color: var(--navy); font-weight: 600; text-decoration: none; }
+  footer a.back:hover { text-decoration: underline; }
+  @media (max-width: 600px) {
+    header.hero { padding: 1rem 1.1rem 1.1rem; }
+    main.doc { padding: 1.1rem 1.05rem 2.4rem; }
+    main.doc p, main.doc li { font-size: 1rem; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <a class="back" href="index.html">← A Wiltshire Weather Archive</a>
+  <h1>Audit of the modern data, 1994–2025</h1>
+</header>
+<main class="doc">
+<p>Read-only audit, 28 December 2026, of this repository at commit <code>4140f7b</code> (2 December 2026). The historical and modern CSV files were not changed. Related repository checked: <a href="https://github.com/TimDaw37/marlborough-phenology" target="_blank" rel="noopener">github.com/TimDaw37/marlborough-phenology</a> (commit <code>2bc1f24</code>, 8 December 2026), which holds the historical Marlborough flowering dates 1865–1908.</p>
+<p>The three-panel chart is <a href="charts/fig11_splice_and_phenology_audit.png">charts/fig11_splice_and_phenology_audit.png</a>, drawn by <code>scripts/plot_fig11_splice_and_phenology_audit.py</code>. The verified diagnostics and flowering-date figures are in <a href="https://github.com/TimDaw37/marlborough-weather/blob/main/data/modern_data_audit.json" target="_blank" rel="noopener">data/modern_data_audit.json</a>.</p>
+<p><img src="charts/fig11_splice_and_phenology_audit.png" alt="Audit of the 1994 HadUK-Grid splice against HadCET, and flowering dates as an independent check"></p>
+<h2 id="short-answer">Short answer</h2>
+<ol>
+<li><strong>What is bolted on.</strong> From <strong>1994 to 2025</strong> (32 years) the series is <strong>Met Office HadUK-Grid v1.3.2, the 1 km grid cell containing Marlborough College</strong>, not a modern station at the College. The College station (MIDAS 00891) has no complete year after 1993. The grid values get a small fixed offset from the 1961–1993 overlap: Tmax +0.03 °C, Tmin −0.006 °C, rainfall ×1.0051. The same join is used for the mean, maximum, minimum and rainfall series.</li>
+<li><strong>Same measuring device? No, and it cannot be, because there is no longer a College instrument.</strong> The old record is the College&#x27;s own thermometers: an open <strong>Glaisher stand</strong> in the Victorian years, later a <strong>Stevenson screen</strong>, read as liquid-in-glass maximum and minimum thermometers. The modern values are a spatial interpolation of whatever stations surrounded Marlborough after 1993. Those are a mixture of manual liquid-in-glass and automatic platinum-resistance (PRT) stations, all in Stevenson-type screens. HadUK-Grid does not say which stations feed one cell in one year, so the modern instrument mix cannot be pinned down year by year from the repo.</li>
+<li><strong>Adjusted? Only slightly, and not homogenised.</strong> The Met Office says of HadUK-Grid: &quot;No attempt was made to homogenise the input data.&quot; So the modern part is quality-controlled and gridded, but <strong>not homogenised</strong>. The repo&#x27;s own adjustment is the tiny offset above, about <strong>+0.013 °C</strong> on the annual mean. It is not a reanalysis (not ERA5 or Open-Meteo). The old data is not entirely unadjusted either: the Victorian means are Preston&#x27;s &quot;adopted mean&quot;, already reduced from the Glaisher stand, and 1884–85 is reduced by 0.369 °C.</li>
+<li><strong>Splice artefact at 1993/94? None detectable.</strong> Across the join, Marlborough minus HadCET changes by −0.04 °C (10 complete years either side) and −0.02 °C (15 years), neither significant. The diurnal range changes by −0.06 °C. The real non-climatic steps are <strong>inside the College record</strong>: about +0.15 to +0.20 °C from 1984 (site or instrument change), and a Tmax jump of about +0.3 °C in 1990–93, which the repo flags and does not adjust. Because the offsets applied from 1994 were averaged over 1961–1993, the modern part sits about 0.05–0.08 °C above the pre-1984 College level. That is small next to the roughly 1.4 °C of warming since the 1860s.</li>
+<li><strong>Flowering dates.</strong> They independently confirm a large spring warming, of the order of 1–2 °C, and give no sign that the modern data exaggerates it. The JNCC UK Spring Index (11.4 days earlier, 1998–2025 against 1891–1947) implies about 1.3–2.5 °C of March–April warming; the Marlborough series shows +1.36 °C. Marlborough&#x27;s own hawthorn and horse-chestnut (iNaturalist, 2016–2026) are 14–17 days earlier than in 1865–1908, implying about 1.4–1.7 °C against about 1.8 °C observed. Fitter &amp; Fitter (2002) is consistent but loose. Büntgen et al. (2022)&#x27;s headline &quot;a month earlier&quot; (26 days) is inflated by a change in which species were recorded, so it should not be turned into a temperature.</li>
+</ol>
+<h2 id="1-what-is-in-the-repository">1. What is in the repository</h2>
+<div class="table-wrap"><table class="data"><thead><tr><th>Years</th><th>Temperature source in the master file</th><th>Notes</th></tr></thead><tbody><tr><td>1865–1883</td><td>Marlborough College Natural History Society tables, Preston&#x27;s <strong>adopted mean</strong></td><td>Glaisher stand; adopted mean already corrected</td></tr><tr><td>1884–1885</td><td>Met Office Monthly Weather Report, Glaisher-reduced by 0.369 °C in the homogenised columns</td><td><code>mean_temp_c_raw</code> keeps the unreduced value (9.48 and 8.51)</td></tr><tr><td>1889–1893, 1905–1920, 1921–1993</td><td>College: MIDAS Open 00891, plus MWR annual summaries for 1905–1920</td><td>liquid-in-glass in Stevenson screen for most of this period</td></tr><tr><td><strong>1994–2025</strong></td><td><strong>Met Office HadUK-Grid, adjusted to Marlborough College</strong></td><td>1 km cell at 51.416 N, 1.735 W</td></tr></tbody></table></div>
+<ul>
+<li>Station: MIDAS 00891 Marlborough, 51.416 N, 1.735 W, <strong>129 m</strong>, valid 1875–1996 in the metadata. Complete annual means stop at 1993; 1994–1996 have only partial months.</li>
+<li>Rainfall follows the same join: College and Rainfall Rescue to 1993, HadUK-Grid ×1.0051 from 1994.</li>
+<li>Maximum and minimum (<code>marlborough_maxmin_annual_1865_2025.csv</code>): College to 1993, then HadUK-Grid plus the same offsets. The file also carries the HadUK-Grid cell for 1884–2025 and HadCET max/min as parallel series.</li>
+<li>Historical flowering dates: Preston&#x27;s tables for 124 species, 1865–1873, are in the weather repo. The phenology repo has 545 observations of 20 species, 1865–1883 and 1891–1908.</li>
+</ul>
+<h2 id="2-measuring-devices-and-stations">2. Measuring devices and stations</h2>
+<div class="table-wrap"><table class="data"><thead><tr><th></th><th>Old College record</th><th>Modern bolted-on data (1994–2025)</th></tr></thead><tbody><tr><td>What is measured</td><td>One site, Marlborough College, Kennet valley floor, 129 m</td><td>1 km grid cell at the College location, interpolated from surrounding stations</td></tr><tr><td>Exposure</td><td>Glaisher stand (open) in the Victorian years; Stevenson screen later. The repo says that before 1921 the thermometers were not in a Stevenson screen</td><td>Stevenson-type screens at the contributing stations</td></tr><tr><td>Sensor</td><td>Liquid-in-glass maximum and minimum thermometers, read once a day</td><td>Mix of liquid-in-glass and automatic PRTs; the Met Office says PRTs are used at all automatic stations</td></tr><tr><td>Daily window</td><td>09:00 to 09:00 readings</td><td>HadUK-Grid keeps the 09:00 convention for maxima and minima</td></tr><tr><td>Known site changes</td><td>1984 step (about +0.15 °C); 1990–93 Tmax step (about +0.3 °C)</td><td>Station network changes year by year; not documented per cell</td></tr></tbody></table></div>
+<p>Points that matter:</p>
+<ul>
+<li><strong>Glaisher stand.</strong> The repo&#x27;s own analysis finds raw (Tmax+Tmin)/2 in 1865–83 is 0.369 °C warmer than Preston&#x27;s adopted mean, with the gap larger in summer. The adopted mean is used, so the early annual means are already on a Stevenson-like basis. The early <strong>maximum and minimum</strong> are <em>not</em> exposure-adjusted (METHODS, max/min limits).</li>
+<li><strong>PRT against liquid-in-glass.</strong> PRTs respond faster than mercury thermometers, so swapping them can shift extremes slightly. Strangeways (2019, <em>Weather</em>) discusses designing electronic sensors that mimic the glass thermometers to avoid a discontinuity. A UK parallel-trial figure in °C is not quoted here. For monthly and annual means the effect is generally small, of the order of a tenth of a degree or less, but that is a general expectation, not a measured value for this cell.</li>
+<li><strong>Valley floor.</strong> Against six rural neighbours the College nights average about 0.5 °C colder (cold-air pooling). A grid cell smooths local effects, which is why the overlap offset matters. In practice that offset is almost zero (−0.015 °C on the mean for 1961–83), so the cell represents the valley site well.</li>
+<li><strong>Elevation.</strong> The neighbours named in the brief: Lyneham 145 m, Larkhill 132 m, College 129 m. The differences are small. The bigger contrast is valley floor against open plateau, which shows up in Tmin.</li>
+</ul>
+<h2 id="3-adjustments-and-splice-diagnostics">3. Adjustments and splice diagnostics</h2>
+<p><strong>Offsets applied from 1994</strong> (checked in the data): master modern mean minus raw HadUK cell = +0.013 °C on average; Tmax +0.03 °C; Tmin −0.006 °C.</p>
+<p><strong>Marlborough minus HadCET, period means (°C)</strong></p>
+<div class="table-wrap"><table class="data"><thead><tr><th>Period</th><th>Mean − CET</th><th>Tmax − CET max</th><th>Tmin − CET min</th><th>DTR difference</th></tr></thead><tbody><tr><td>1865–83</td><td>−0.54</td><td>+0.57</td><td>−0.42</td><td>+0.99</td></tr><tr><td>1905–20</td><td>−0.49</td><td>+0.37</td><td>−1.35</td><td>+1.71</td></tr><tr><td>1921–50</td><td>−0.49</td><td>+0.47</td><td>−1.44</td><td>+1.91</td></tr><tr><td>1961–83</td><td>−0.52</td><td>+0.13</td><td>−1.17</td><td>+1.31</td></tr><tr><td>1984–89</td><td>−0.38</td><td>+0.17</td><td>−0.94</td><td>+1.10</td></tr><tr><td>1990–93</td><td>−0.25</td><td>+0.48</td><td>−0.99</td><td>+1.47</td></tr><tr><td>1984–93</td><td>−0.33</td><td>+0.31</td><td>−0.96</td><td>+1.27</td></tr><tr><td><strong>1994–2025 (HadUK)</strong></td><td><strong>−0.35</strong></td><td><strong>+0.31</strong></td><td><strong>−1.00</strong></td><td><strong>+1.30</strong></td></tr><tr><td>1994–2010</td><td>−0.39</td><td>+0.26</td><td>−1.04</td><td>+1.30</td></tr><tr><td>2011–2025</td><td>−0.30</td><td>+0.36</td><td>−0.95</td><td>+1.31</td></tr></tbody></table></div>
+<p>Reading: the modern part continues the <strong>1984–93</strong> College level, not the 1961–83 level. Relative to 1961–83, Marlborough became about 0.17 °C warmer against CET, and it stayed there after 1994.</p>
+<p><strong>Join tests</strong></p>
+<ul>
+<li>10 complete years before 1994 (1983–1993, excluding the 1989 gap) against 10 years after (1994–2003), difference from CET: mean −0.035 °C (p = 0.45); Tmax −0.064 (p = 0.36); Tmin −0.001 (p = 0.99); DTR −0.063 (p = 0.62). The short answer rounds the mean change to −0.04 °C.</li>
+<li>15 complete years either side: mean −0.017 °C (p = 0.63); Tmax +0.001; Tmin −0.031; DTR +0.032. The short answer rounds the mean change to −0.02 °C.</li>
+<li>Regression step at 1994, with a linear trend, 1961–2025, on the difference from CET: −0.15 ± 0.10 °C. This mostly reflects the warm 1984–93 College years ending, not a jump in the grid.</li>
+<li>Step at 1984, 1961–1993, difference from CET: mean +0.20 ± 0.10 °C.</li>
+<li>Pettitt test on the difference series puts its main change in the 1980s (1984–1988), not at 1994.</li>
+</ul>
+<p><strong>Leftover College months after 1993</strong> (not used in the series): College minus HadUK cell, 29 months in 1994–96, Tmax −0.05 °C, Tmin +0.31 °C, with a large scatter (sd 0.63 °C). In 1996 the College Tmin runs about +1 °C above the cell. The station was winding down, so leaving these years out is sensible.</p>
+<p><strong>RAF Lyneham (GHCN-Daily), Marlborough minus Lyneham:</strong> 1961–83 −0.35 °C; 1984–93 −0.20 °C; 1994–2010 −0.28 °C; 2011–2025 −0.32 °C. The modern part sits between the pre-1984 and 1984–93 College levels, closer to pre-1984.</p>
+<p><strong>Spread:</strong> the year-to-year scatter of the modern part matches CET. The sd of annual means is 0.48 °C for Marlborough and 0.51 °C for CET in 1994–2013. The modern DTR is much steadier than the College DTR of 1974–93 (sd 0.34 against 0.61), but CET DTR is similarly steady (0.33), so this is not a splice problem.</p>
+<p><strong>Caveat the repo already makes:</strong> HadUK-Grid used the College&#x27;s own readings until it closed, so the close overlap agreement is not an independent test. After 1993 the cell depends on surrounding stations.</p>
+<h2 id="4-flowering-date-verification">4. Flowering-date verification</h2>
+<p>Spring series used: College monthly means where they exist (Victorian adopted means; 1884–85 reduced by 0.369 °C; MIDAS), otherwise the HadUK-Grid cell. For January–April the College and the cell differ by −0.02 °C on average over 78 overlapping years.</p>
+<p><strong>JNCC UK Spring Index</strong> (2026 update; hawthorn, horse-chestnut, orange-tip, queen wasp). Flowering change: 11.4 days earlier, 1998–2025 vs 1891–1947. Sensitivity used: 4.5 d/°C (cool springs) to 8.5 d/°C (warm springs), March–April CET. Implied warming: 1.3–2.5 °C. Observed spring warming, Marlborough series: March–April <strong>+1.36 °C</strong>. HadCET: +1.28 °C.</p>
+<p><strong>Fitter &amp; Fitter 2002, Chinnor, Oxfordshire, 385 species.</strong> Flowering change: 4.5 days earlier, 1991–2000 vs 1954–1990, averaged over all species, including many that did not change. Sensitivity used: 4–8 d/°C (assumed range). Implied warming: 0.6–1.1 °C. Observed spring warming, Marlborough series: January–April <strong>+1.18 °C</strong>. HadCET: +1.03 °C.</p>
+<p><strong>Büntgen et al. 2022, UK, 406 species.</strong> Flowering change: 26 days earlier, 1987–2019 vs 1753–1986; <strong>17 days</strong> for the 25 species recorded continuously in both periods; trees 15, shrubs 10, herbs 32. Sensitivity used: 5–8 d/°C. Implied warming: 2.1–5.2 °C (17 days at 8 d/°C up to 26 days at 5 d/°C). Observed spring warming, Marlborough series: January–April <strong>+1.21 °C</strong> (1865–1986 vs 1987–2019). HadCET: +1.05 °C.</p>
+<p><strong>Marlborough hawthorn, historical 1865–1908 vs iNaturalist 2016–2026.</strong> Flowering change: 16.9 days earlier (earliest record), 14.5 days (10th percentile). Sensitivity used: −10.1 d/°C, fitted on the historical years. Implied warming: 1.4–1.7 °C. Observed spring warming, Marlborough series: January–April <strong>+1.8 °C</strong>.</p>
+<p><strong>Marlborough horse-chestnut.</strong> Flowering change: 13.7 days (earliest), 11.4 days (10th percentile). Sensitivity used: −8.3 d/°C. Implied warming: 1.4–1.7 °C. Observed spring warming, Marlborough series: January–April <strong>+1.9 °C</strong>.</p>
+<p>Notes:</p>
+<ul>
+<li><strong>Büntgen.</strong> The 26-day figure compares all records before and after 1986, and the mix of species and seasons recorded changed. The paper&#x27;s own subset of continuously recorded species gives 17 days. Even that implies more warming than the thermometers show, so Büntgen is treated as evidence of a large advance, not as a thermometer.</li>
+<li><strong>Fitter &amp; Fitter.</strong> The 4.5-day average covers all 385 species. The 16% that changed significantly advanced by 15 days. So 4.5 days understates the advance of responsive species, and the implied warming is a lower bound.</li>
+<li><strong>Marlborough iNaturalist.</strong> These are opportunistic records, not a fixed survey. Several species (wood anemone, lesser celandine, coltsfoot, harebell) appear <em>later</em> than in Victorian times, which reflects recording effort rather than flowering. Hawthorn and horse-chestnut are conspicuous and well recorded, and the phenology repo reports that hawthorn&#x27;s modern dates fall inside the historical model&#x27;s prediction range. Treat the local comparison as supporting evidence only.</li>
+<li><strong>No modern Marlborough resurvey</strong> of Preston&#x27;s plots on the same method turned up in searching.</li>
+</ul>
+<p><strong>Verdict:</strong> the flowering evidence points to spring warming of roughly 1–2 °C since the late 19th or early 20th century. The spliced Marlborough series shows +1.4 °C for March–April (1891–1947 to 1998–2025) and +1.5 °C for January–April (1865–1908 to 1996–2025). That is consistent. Nothing in the flowering data suggests the HadUK-Grid extension overstates the warming. The possible offset of under 0.1 °C from carrying the 1984–93 College level forward is far too small for flowering dates to detect.</p>
+<h2 id="5-conclusions">5. Conclusions</h2>
+<ul>
+<li>The modern data is <strong>not from the same instrument or even the same station</strong>. It is a gridded estimate for the College site, built from surrounding stations.</li>
+<li>It is <strong>not homogenised</strong>. Its only adjustment is the repo&#x27;s offset of about +0.01 °C on the mean.</li>
+<li>The <strong>1993/94 join is clean</strong> against HadCET and Lyneham.</li>
+<li>The known issues are <strong>inside the College record</strong>: the 1984 step and the 1990–93 Tmax step. The repo already flags both and offers a pre-1984 alternative series, which changes trends by under 0.01 °C per decade.</li>
+<li>If the modern part is wanted on the older College level, the repo&#x27;s <code>*_pre1984_site</code> columns already do that, lowering 1994–2025 by about 0.04 °C.</li>
+<li>The post-1993 values are gridded estimates, not readings from a College thermometer.</li>
+</ul>
+<p>How the series is built: <a href="methods.html">METHODS.md</a>. Column meanings: <a href="data-dictionary.html">DATA_DICTIONARY.md</a>.</p>
+</main>
+<footer>
+  <p><a class="back" href="index.html">← A Wiltshire Weather Archive</a></p>
+  <p>Compiled by Tim Daw, Sarsen.org.</p>
+</footer>
+</body>
+</html>

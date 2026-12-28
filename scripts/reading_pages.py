@@ -135,7 +135,7 @@ DOC_CSS = """
   main.doc pre code { background: none; padding: 0; overflow-wrap: normal; white-space: pre; }
   main.doc pre { max-width: 100%; box-sizing: border-box; }
   .table-wrap { overflow-x: auto; margin: 1rem 0; -webkit-overflow-scrolling: touch; }
-  table.data { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  table.data { width: max-content; min-width: 100%; border-collapse: collapse; font-size: 0.88rem; }
   table.data th, table.data td { padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
   table.data th { background: #f5f2ec; color: var(--navy); font-weight: 700; }
   nav.year-jump { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0 0 1.4rem; }
@@ -171,6 +171,7 @@ DOC_CSS = """
 RAW = "https://raw.githubusercontent.com/TimDaw37/marlborough-weather/main/"
 BLOB = "https://github.com/TimDaw37/marlborough-weather/blob/main/"
 IMG_EXT = (".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp")
+DOCS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "docs")
 
 def _is_image(path):
     return path.lower().split("?", 1)[0].endswith(IMG_EXT)
@@ -198,12 +199,16 @@ def rewrite_url(url, site_html, gh):
         if inner in site_html:
             return site_html[inner] + frag, ""
         if _is_image(inner):
+            if os.path.isfile(os.path.join(DOCS_DIR, inner)):
+                return inner + frag, ""
             return RAW + inner + frag, ""
         return rel + frag, ' target="_blank" rel="noopener"'
     if rel.startswith("http://") or rel.startswith("https://"):
         return rel + frag, ' target="_blank" rel="noopener"'
     if not rel.startswith(("mailto:", "#")):
         if _is_image(rel):
+            if os.path.isfile(os.path.join(DOCS_DIR, rel)):
+                return rel + frag, ""
             return RAW + rel + frag, ""
         return gh + rel + frag, ' target="_blank" rel="noopener"'
     return rel + frag, ""

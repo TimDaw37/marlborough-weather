@@ -259,7 +259,7 @@ for nm in normals["temperature"]:
         a1.text((y1 + y2) / 2, nm["mean"] + 0.12, f"{nm['window']}: {nm['mean']:.2f} °C", ha="center", fontsize=8.5, fontweight="bold",
                 bbox=dict(facecolor="white", edgecolor="none", alpha=0.8, pad=1))
 for lab, c in (("Marlborough College NHS (1865–1883)", "#1b4965"), ("Met Office reports / Rainfall Rescue", "#7b2cbf"),
-               ("Marlborough College, Met Office MIDAS (to 1993)", "#0a9396"), (f"{HADUK_LABEL} (1994–{last_year})", "#d1495b")):
+               ("Marlborough College, Met Office MIDAS (to 1993)", "#0a9396"), (f"{HADUK_LABEL}, 1 km cell (1994–{last_year})", "#d1495b"))
     a1.scatter([], [], c=c, s=25, label=lab)
 a1.set_ylabel("Annual mean temperature (°C)")
 a1.set_title(f"A. Annual mean temperature. Black bars are averages over each period")
